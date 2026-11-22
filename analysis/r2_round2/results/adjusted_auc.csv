@@ -1,0 +1,7 @@
+task,comparison,arm_a,arm_b,seeds_a,seeds_b,unadjusted_favours_a,clean_diff_a_minus_b,within_slope_auc_per_db_clean,adjusted_favours_a,boot_lo,boot_hi,boot_valid_reps
+JSRT,a7b_c0_vs_c1,C0,C1,8,7,1.5389,-0.6944,1.4699,0.5182,-0.4409,1.6841,10000
+JSRT,flat_vs_he,C0,H/E,3,3,0.4804,-0.2013,1.6025,0.1578,-1.7876,2.0585,9883
+JSRT,c0_vs_ee,C0,E/E,3,3,4.3196,0.9687,0.8558,5.1486,3.9036,7.0955,9882
+LoDoPaB-CT,c0_vs_c1_unpaired_a7,C0,C1,5,5,-1.8809,-0.0211,-0.2788,-1.8750,-3.5277,0.0816,10000
+JSRT,"7d a13 - c0 [1001, 1002, 1003]",A13,C0,3,3,1.1647,-0.7967,1.0664,0.3151,-0.8429,1.0836,9869
+JSRT,"7c c0_l1 - ee_l1 [1001, 1002, 1003]",C0-L1,E/E-L1,3,3,1.4661,1.1057,1.3821,2.9944,2.1839,7.1847,9875

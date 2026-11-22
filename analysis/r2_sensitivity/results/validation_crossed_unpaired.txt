@@ -1,0 +1,8 @@
+V1 jsrt_bone C0 - H/E clean: estimate -0.2013 vs CSV -0.2013 (diff 1.8e-05); unpaired boot [-1.31, 1.01] RE [-2.45, 2.04] vs paired boot [-0.72, 0.27] RE [-1.52, 1.12]
+V1 jsrt_bone C0 - H/E deg_auc: estimate +0.4804 vs CSV +0.4804 (diff 2.0e-05); unpaired boot [-1.52, 2.67] RE [-3.47, 4.43] vs paired boot [0.07, 1.19] RE [-1.09, 2.05]
+V1 lodopab_ct_exploratory C0 - H/E clean: estimate -0.2006 vs CSV -0.2006 (diff 2.9e-05); unpaired boot [-0.37, -0.02] RE [-0.59, 0.19] vs paired boot [-0.32, -0.07] RE [-0.48, 0.08]
+V1 lodopab_ct_exploratory C0 - H/E deg_auc: estimate -1.4849 vs CSV -1.4849 (diff 1.7e-05); unpaired boot [-3.40, 0.05] RE [-5.91, 2.94] vs paired boot [-3.34, 0.08] RE [-5.81, 2.84]
+V1 compare() with unshared seeds: estimate nan (NaN means it cannot be used)
+V2a estimate 1.156950 vs 1.156950; RE [0.427844, 1.886055] vs t-interval [0.427844, 1.886055]; df 4.000 vs 4
+V2b mean variance estimate 0.34658 vs analytic 0.34357 (ratio 1.009); RE coverage 0.952 over 4000 datasets
+V2c bootstrap coverage 0.880 over 300 datasets (5 + 5 seeds; nominal 0.95)

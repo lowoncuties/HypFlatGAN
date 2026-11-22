@@ -1,0 +1,16 @@
+arm,seed,below_identity_sigma75,dataset
+he+aug (R1-D),1001,0.0000,jsrt_bone
+he+aug (R1-D),1002,0.0000,jsrt_bone
+he+aug (R1-D),1003,0.0000,jsrt_bone
+ee+aug (R1-A),1001,0.0200,jsrt_bone
+ee+aug (R1-A),1002,0.0000,jsrt_bone
+ee+aug (R1-A),1003,0.0200,jsrt_bone
+flat (C2),1001,0.0000,div2k
+flat (C2),1002,0.0000,div2k
+flat (C2),1003,0.0000,div2k
+he,1001,0.0000,div2k
+he,1002,0.0000,div2k
+he,1003,0.0000,div2k
+ee,1001,0.0000,div2k
+ee,1002,0.0000,div2k
+ee,1003,0.0000,div2k

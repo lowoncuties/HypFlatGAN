@@ -1,0 +1,4 @@
+test,counts,fisher_p,fisher_p_by_hand,cp_first,cp_second,status
+JSRT H/E vs E/E,0/3 vs 3/3,0.1000,0.1000,"[0.000, 0.708]","[0.292, 1.000]",post hoc (r2 sensitivity); not a protocol verdict
+LoDoPaB-CT H/E vs E/E,0/3 vs 2/3,0.4000,0.4000,"[0.000, 0.708]","[0.094, 0.992]",post hoc (r2 sensitivity); not a protocol verdict
+JSRT C0 vs A4,0/3 vs 3/3,0.1000,0.1000,"[0.000, 0.708]","[0.292, 1.000]",post hoc (r2 sensitivity); not a protocol verdict

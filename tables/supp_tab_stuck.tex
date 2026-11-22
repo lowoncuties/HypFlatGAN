@@ -1,0 +1,16 @@
+\begin{table}[!htbp]
+\caption{Stalled Starts by Initialization, from the Training Logs of the First 115 Runs (Post Hoc)}
+\label{tab:supp-stuck}
+\centering\footnotesize
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Initialization} & \textbf{Runs} & \textbf{Stalled at start} & \textbf{Never recovered}\\
+\midrule
+Calibrated hyperbolic & 74 & 12 & 2\\
+Euclidean with biases & 23 & 0 & 0\\
+Euclidean zero-bias control & 3 & 3 & 0\\
+Kaiming (A3, A4, A13, A23) & 15 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\par\smallskip\begin{minipage}{0.95\linewidth}\footnotesize A run stalls if, at a logged update after the first within the 5{,}000-update reconstruction warm-up, the $L_1$ loss is at least 0.1 while the generator gradient norm is below 10; it recovers at the first later logged update with $L_1<0.06$. The criterion was set after the logs had been seen.\end{minipage}
+\end{table}

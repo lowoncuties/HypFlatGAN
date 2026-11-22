@@ -1,0 +1,5 @@
+set,mode,n,auc_min,auc_max
+"JSRT robust family, all valid seeds",clean >= 34.5,15,6.585,9.557
+"JSRT robust family, all valid seeds",clean < 34.5,24,4.271,5.939
+"JSRT robust family, valid non-collapsed seeds",clean >= 34.5,14,6.585,8.328
+"JSRT robust family, valid non-collapsed seeds",clean < 34.5,24,4.271,5.939

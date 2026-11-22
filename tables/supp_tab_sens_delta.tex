@@ -1,0 +1,83 @@
+\begin{table}[!htbp]
+\caption{Sensitivity to the Margin and to the Robustness Measure (Post Hoc)}
+\label{tab:supp-sens-delta}
+\label{tab:supp-sens-measures}
+\centering
+{\footnotesize\itshape (a) JSRT readings at the prespecified margin ($\delta=1.9$~dB) and at $\delta=1.10$~dB, under the bootstrap and the random-effects intervals}\par\smallskip
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrllllll@{}}
+\toprule
+& & & & \multicolumn{2}{c}{$\delta=1.9$~dB} & \multicolumn{2}{c}{$\delta=1.10$~dB}\\
+\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+\textbf{Contrast} & \textbf{Est.} & \textbf{Bootstrap} & \textbf{RE} & \textbf{Boot.} & \textbf{RE} & \textbf{Boot.} & \textbf{RE}\\
+\midrule
+C0 vs H/E & +0.48 & [0.07, 1.19] & ($-$1.09, 2.05) & retained, equiv. & retained & retained & retained\\
+C0 vs E/E & +4.32 & [3.45, 5.04] & (2.23, 6.41) & --- & --- & --- & ---\\
+C0 vs C1 & +0.21 & [$-$0.46, 0.88] & ($-$1.52, 1.94) & retained, equiv. & retained & retained, equiv. & inconcl.\\
+C1 vs H/E & +0.27 & [$-$0.11, 0.61] & ($-$0.64, 1.18) & matched & matched & matched & not matched\\
+A1 vs C0 & +0.99 & [$-$0.28, 2.74] & ($-$3.05, 5.02) & not necessary & inconcl. & not necessary & inconcl.\\
+A2 vs C0 & +0.16 & [$-$1.35, 1.80] & ($-$18.40, 18.72) & not necessary & inconcl. & inconcl. & inconcl.\\
+A3 vs C0 & +0.56 & [$-$0.18, 1.85] & ($-$2.45, 3.56) & not necessary & inconcl. & not necessary & inconcl.\\
+A4 vs C0 & $-$1.99 & [$-$4.87, $-$0.22] & ($-$8.34, 4.37) & necessary$^{a}$ & necessary$^{a}$ & necessary$^{a}$ & necessary$^{a}$\\
+A4 vs E/E & +2.33 & [0.17, 3.70] & ($-$2.44, 7.10) & outside $\pm\delta$ & outside $\pm\delta$ & outside $\pm\delta$ & outside $\pm\delta$\\
+E/E+aug vs H/E & +4.44 & [2.61, 6.67] & ($-$0.73, 9.61) & at least as robust & at least as robust & at least as robust & at least as robust\\
+C1+aug vs E/E+aug & +0.08 & [$-$0.33, 0.52] & ($-$1.01, 1.18) & subsumed & subsumed & subsumed & inconcl.\\
+H/E vs E/E & +3.84 & [2.20, 4.93] & (0.21, 7.47) & --- & --- & --- & ---\\
+\bottomrule
+\end{tabular}\par}
+\smallskip\parbox{\linewidth}{\scriptsize Degradation AUC in dB; positive values mean that the first-named arm degraded less. $\delta=1.10$~dB is half the lower bootstrap bound of H/E vs E/E. The protocol reads each rule with the bootstrap interval; the random-effects columns apply the same rule to that interval. Equiv.: retained, and the interval lies within $\pm\delta$. Outside $\pm\delta$: the A4 vs E/E interval does not lie within $\pm\delta$ (descriptive; the rule for A4 in Table~\ref{tab:supp-blocks} uses its contrast with C0 and the collapse count). ``---'': reference contrast without a rule. $^{a}$Reproduction of E/E inconclusive.}\par
+\medskip
+{\footnotesize\itshape (b) The contrasts of Table~\ref{tab:supp-comparisons} under two alternative robustness measures (dB)}\par\smallskip
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrllrllc@{}}
+\toprule
+& & \multicolumn{3}{c}{\textbf{AUC, levels at $\sigma/75$}} & \multicolumn{3}{c}{\textbf{Mean PSNR over $\sigma>0$}} &\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+\textbf{Task} & \textbf{Comparison} & \textbf{Est.} & \textbf{Bootstrap} & \textbf{RE} & \textbf{Est.} & \textbf{Bootstrap} & \textbf{RE} & \textbf{Seeds}\\
+\midrule
+JSRT & C0 vs H/E & +0.87 & [0.10, 2.25] & ($-$2.17, 3.91) & +0.41 & [$-$0.56, 1.82] & ($-$2.73, 3.55) & 3\\
+JSRT & C0 vs E/E & +8.04 & [6.87, 9.10] & (5.20, 10.87) & +6.46 & [5.99, 7.00] & (5.30, 7.61) & 3\\
+JSRT & C0 vs C1 & +0.56 & [$-$0.41, 1.79] & ($-$2.30, 3.41) & +0.06 & [$-$1.34, 1.34] & ($-$3.37, 3.49) & 3\\
+JSRT & C1 vs H/E & +0.32 & [$-$0.18, 0.67] & ($-$0.82, 1.45) & +0.35 & [$-$0.22, 0.79] & ($-$0.96, 1.66) & 3\\
+JSRT & A1 vs C0 & +1.03 & [$-$0.30, 2.93] & ($-$3.36, 5.43) & +0.23 & [$-$0.74, 0.82] & ($-$1.91, 2.37) & 3\\
+JSRT & A2 vs C0 & $-$0.15 & [$-$1.62, 1.44] & ($-$18.06, 17.76) & $-$0.76 & [$-$1.40, $-$0.15] & ($-$8.18, 6.66) & 2\\
+JSRT & A3 vs C0 & +0.50 & [$-$0.30, 1.90] & ($-$2.68, 3.68) & +0.12 & [$-$0.04, 0.25] & ($-$0.28, 0.51) & 3\\
+JSRT & A4 vs C0 & $-$3.97 & [$-$7.95, $-$1.83] & ($-$12.64, 4.70) & $-$3.44 & [$-$5.31, $-$1.73] & ($-$7.97, 1.10) & 3\\
+JSRT & A4 vs E/E & +4.07 & [1.23, 6.17] & ($-$2.37, 10.50) & +3.02 & [1.71, 4.33] & ($-$0.27, 6.32) & 3\\
+JSRT & E/E+aug vs H/E & +5.70 & [2.83, 8.98] & ($-$2.10, 13.50) & +4.33 & [2.66, 6.33] & ($-$0.28, 8.95) & 3\\
+JSRT & E/E+aug vs E/E & +12.87 & [10.94, 14.45] & (8.83, 16.91) & +10.38 & [8.76, 11.74] & (7.00, 13.75) & 3\\
+JSRT & C1+aug vs E/E+aug & +0.26 & [$-$0.56, 1.24] & ($-$2.07, 2.60) & +0.05 & [$-$0.49, 0.58] & ($-$1.27, 1.36) & 3\\
+JSRT & C1+aug vs H/E & +5.97 & [3.98, 9.18] & ($-$0.99, 12.93) & +4.38 & [3.11, 6.32] & (0.01, 8.75) & 3\\
+JSRT & C1+aug vs E/E & +13.13 & [12.01, 14.09] & (11.29, 14.98) & +10.42 & [9.36, 11.34] & (8.36, 12.49) & 3\\
+JSRT & H/E vs E/E & +7.16 & [4.58, 8.91] & (1.43, 12.90) & +6.05 & [4.44, 7.58] & (2.09, 10.00) & 3\\
+JSRT & C0 vs C1, eight seeds & +2.25 & [0.72, 3.96] & (0.06, 4.45) & +1.11 & [$-$0.01, 2.30] & ($-$0.47, 2.68) & 7\\
+JSRT & C0 vs H/E, all C0 seeds & +0.95 & [$-$1.17, 3.80] & ($-$5.00, 6.89) & +0.51 & [$-$0.57, 2.22] & ($-$3.24, 4.26) & 8\,/\,3\\
+JSRT & C0\,(L1) vs E/E\,(L1) & +2.53 & [1.55, 3.98] & ($-$0.74, 5.79) & +3.03 & [2.38, 3.56] & (1.55, 4.51) & 3\\
+JSRT & C0\,(L1) vs C0 & $-$2.58 & [$-$4.10, $-$0.43] & ($-$7.22, 2.05) & $-$0.84 & [$-$1.43, 0.03] & ($-$2.79, 1.10) & 3\\
+JSRT & E/E\,(L1) vs E/E & +2.93 & [0.83, 4.80] & ($-$2.11, 7.96) & +2.58 & [1.05, 3.54] & ($-$0.79, 5.95) & 3\\
+JSRT & A12 vs C0, all valid seeds & $-$1.99 & [$-$3.76, 0.20] & ($-$5.81, 1.84) & $-$1.26 & [$-$1.90, $-$0.40] & ($-$2.63, 0.11) & 4\\
+JSRT & A13 vs C0 & +0.96 & [0.33, 1.81] & ($-$1.09, 3.01) & +0.33 & [0.09, 0.65] & ($-$0.40, 1.05) & 3\\
+JSRT & A23 vs C0, all valid seeds & $-$1.73 & [$-$3.11, $-$0.25] & ($-$4.46, 1.00) & $-$1.70 & [$-$2.32, $-$1.09] & ($-$2.79, $-$0.61) & 4\\
+JSRT & C0.5 vs C0 & +0.83 & [$-$0.28, 2.47] & ($-$3.02, 4.67) & +0.38 & [$-$0.35, 0.79] & ($-$1.20, 1.95) & 3\\
+JSRT & C0.5 vs C1 & +1.38 & [$-$0.24, 4.33] & ($-$5.13, 7.89) & +0.44 & [$-$0.68, 2.12] & ($-$3.29, 4.17) & 3\\
+JSRT & C2 vs C0 & +0.28 & [$-$0.17, 0.73] & ($-$4.59, 5.15) & +0.02 & [$-$0.74, 0.78] & ($-$9.03, 9.06) & 2\\
+JSRT & C2 vs C1 & +1.33 & [0.11, 2.56] & ($-$13.15, 15.81) & +0.80 & [$-$0.53, 2.16] & ($-$15.58, 17.18) & 2\\
+JSRT & E/E\,(aff.) vs E/E & +0.84 & [$-$0.50, 2.44] & ($-$2.96, 4.63) & +0.91 & [$-$0.93, 3.22] & ($-$4.38, 6.21) & 3\\
+JSRT & E/E\,(aff.) vs C0 & $-$7.20 & [$-$7.66, $-$6.64] & ($-$8.24, $-$6.16) & $-$5.54 & [$-$7.15, $-$3.85] & ($-$9.67, $-$1.42) & 3\\
+\addlinespace[3pt]
+LoDoPaB-CT & C0 vs H/E & $-$1.91 & [$-$4.21, 0.01] & ($-$7.24, 3.43) & $-$1.81 & [$-$3.86, $-$0.04] & ($-$6.63, 3.00) & 3\\
+LoDoPaB-CT & C0 vs E/E & +4.01 & [1.35, 6.56] & ($-$2.52, 10.53) & +2.99 & [0.39, 5.26] & ($-$3.14, 9.12) & 3\\
+LoDoPaB-CT & H/E vs E/E & +5.91 & [5.52, 6.55] & (4.52, 7.31) & +4.80 & [4.29, 5.31] & (3.52, 6.08) & 3\\
+LoDoPaB-CT & C0 vs C1 & $-$2.72 & [$-$4.73, $-$0.68] & ($-$5.39, $-$0.06) & $-$2.16 & [$-$3.78, $-$0.57] & ($-$4.27, $-$0.04) & 5\,/\,5\\
+LoDoPaB-CT & C0.5 vs C0 & +3.05 & [$-$0.23, 5.74] & ($-$4.50, 10.60) & +2.58 & [$-$0.30, 4.83] & ($-$3.96, 9.13) & 3\\
+LoDoPaB-CT & C0.5 vs C1 & +0.07 & [$-$1.47, 1.86] & ($-$2.35, 2.50) & +0.03 & [$-$1.22, 1.38] & ($-$1.91, 1.98) & 3\,/\,5\\
+LoDoPaB-CT & C2 vs C0 & +3.15 & [0.61, 5.96] & ($-$3.58, 9.88) & +2.65 & [0.59, 4.77] & ($-$2.59, 7.89) & 3\\
+LoDoPaB-CT & C2 vs C1 & +0.17 & [$-$0.92, 1.78] & ($-$2.00, 2.34) & +0.10 & [$-$0.70, 1.22] & ($-$1.43, 1.63) & 3\,/\,5\\
+\addlinespace[3pt]
+DIV2K & C0 vs H/E & +0.06 & [$-$1.21, 1.39] & ($-$3.27, 3.38) & +0.79 & [0.45, 1.37] & ($-$0.49, 2.06) & 3\\
+DIV2K & C0 vs E/E & $-$1.89 & [$-$3.14, $-$1.06] & ($-$4.70, 0.91) & $-$0.34 & [$-$0.74, 0.12] & ($-$1.44, 0.76) & 3\\
+DIV2K & H/E vs E/E & $-$1.95 & [$-$2.48, $-$1.45] & ($-$3.15, $-$0.75) & $-$1.13 & [$-$1.32, $-$0.86] & ($-$1.70, $-$0.55) & 3\\
+\bottomrule
+\end{tabular}\par}
+\smallskip\parbox{\linewidth}{\scriptsize Positive values favor the first-named arm: less degradation, or a higher mean PSNR under noise. The AUC with levels at $\sigma/75$ places each noise level at its physical value instead of $j/L$. For reference, half the H/E vs E/E difference on the two measures is JSRT 3.58 and 3.02~dB; LoDoPaB-CT 2.96 and 2.40~dB; DIV2K 0.98 and 0.56~dB. Seeds: paired seeds, or the seeds of each arm (X\,/\,Y) for the unpaired contrasts. All contrasts of Table~\ref{tab:supp-comparisons} are included except the failed zero-bias control, the two-seed A12 and A23 rows of the first set (replaced by the rows on all valid seeds), the one-seed LoDoPaB-CT C0 vs C1 contrast and fastMRI, whose Rician levels are already placed at $\sigma/50$.}\par
+\end{table}

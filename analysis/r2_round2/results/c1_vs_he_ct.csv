@@ -1,0 +1,5 @@
+task,comparison,endpoint,estimate,boot_lo,boot_hi,re_lo,re_hi,re_df,re_se,seeds,units,design,arm_a,arm_b,c1_seeds,he_seeds
+LoDoPaB-CT,c1_vs_he_unpaired_ct,deg_auc,0.6488,-0.3407,1.3386,-0.7059,2.0035,4.0819,0.4918,5+3,60,unpaired,C1,H/E,1004 1006 1007 1008 1009,1001 1002 1003
+LoDoPaB-CT,c1_vs_he_unpaired_ct,clean,-0.0559,-0.2512,0.1462,-0.3553,0.2436,4.6329,0.1137,5+3,60,unpaired,C1,H/E,1004 1006 1007 1008 1009,1001 1002 1003
+LoDoPaB-CT,c1_vs_he_unpaired_ct,abs_mean,0.7400,-0.3895,1.5270,-0.7910,2.2711,4.2050,0.5621,5+3,60,unpaired,C1,H/E,1004 1006 1007 1008 1009,1001 1002 1003
+LoDoPaB-CT,c1_vs_he_unpaired_ct,p75,2.0032,-1.0907,4.4419,-2.0994,6.1057,5.7749,1.6608,5+3,60,unpaired,C1,H/E,1004 1006 1007 1008 1009,1001 1002 1003

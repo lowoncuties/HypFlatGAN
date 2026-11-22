@@ -1,0 +1,36 @@
+set,n,pearson_clean_deg_auc,spearman_clean_deg_auc,pearson_clean_p75,spearman_clean_p75,pearson_clean_abs_mean,spearman_clean_abs_mean
+JSRT H/E,3,0.998,1.000,-0.986,-1.000,-0.994,-1.000
+JSRT E/E,3,-0.175,0.500,0.842,1.000,0.702,0.500
+JSRT E/E non-collapsed,0,,,,,,
+JSRT C0,8,0.969,0.857,-0.840,-0.714,-0.632,-0.381
+JSRT C1,7,0.824,0.714,-0.493,-0.714,-0.634,-0.643
+JSRT C1 non-collapsed,6,0.945,0.886,-0.879,-0.886,-0.862,-0.771
+JSRT A1,3,0.387,0.500,-0.028,-0.500,0.081,-0.500
+JSRT A2,2,,,,,,
+JSRT A3,3,-0.634,-0.500,1.000,1.000,0.809,1.000
+JSRT A4,3,0.611,0.500,-0.425,-0.500,-0.469,-0.500
+JSRT A4 non-collapsed,0,,,,,,
+JSRT A12,2,,,,,,
+JSRT A13,3,-0.349,0.500,0.563,0.500,0.668,0.500
+JSRT A23,2,,,,,,
+JSRT A23 non-collapsed,0,,,,,,
+JSRT R=0.5,3,0.729,0.500,0.916,0.500,0.075,0.500
+JSRT C0-L1,3,0.531,0.500,-0.769,-1.000,-0.326,-0.500
+JSRT E/E-L1,3,0.962,1.000,-0.958,-0.500,-0.773,-1.000
+JSRT E/E-L1 non-collapsed,0,,,,,,
+JSRT E/E+aug,3,0.987,1.000,-0.960,-1.000,-0.961,-1.000
+JSRT C1+aug,3,-0.981,-0.500,0.981,0.500,0.992,1.000
+JSRT zero-bias,0,,,,,,
+LoDoPaB-CT H/E,3,0.527,0.500,0.868,0.500,0.603,0.500
+LoDoPaB-CT E/E,3,-0.315,-0.500,-0.905,-1.000,0.141,0.500
+LoDoPaB-CT E/E non-collapsed,1,,,,,,
+LoDoPaB-CT C0,5,-0.532,-0.100,0.507,0.100,0.614,0.500
+LoDoPaB-CT C0 non-collapsed,4,-0.273,0.400,0.203,-0.400,0.502,0.200
+LoDoPaB-CT C1,5,0.453,0.800,-0.324,-0.200,-0.277,0.000
+LoDoPaB-CT R=0.5,3,-0.998,-1.000,0.802,1.000,0.993,1.000
+"JSRT robust family (H/E, C0, C1, A1-A3, A12, A13, R=0.5, C0-L1), valid",37,0.896,0.796,-0.461,-0.486,-0.601,-0.508
+"JSRT robust family, valid non-collapsed",36,0.926,0.796,-0.568,-0.466,-0.658,-0.489
+JSRT all non-augmented valid non-collapsed seeds (incl. E/E family),36,0.926,0.796,-0.568,-0.466,-0.658,-0.489
+"JSRT E/E family (E/E, E/E-L1, E/E+aug, zero-bias), valid",9,0.021,-0.117,0.229,0.533,0.168,0.500
+"LoDoPaB-CT robust family (H/E, C0, C1, R=0.5), valid",16,-0.066,0.162,0.024,-0.074,0.170,0.038
+"LoDoPaB-CT robust family, valid non-collapsed",15,0.212,0.354,-0.176,-0.254,-0.063,-0.125

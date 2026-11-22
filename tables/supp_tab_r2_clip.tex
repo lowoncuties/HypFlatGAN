@@ -1,0 +1,20 @@
+{\footnotesize\itshape (c) Clipping of the noisy condition to the 8-bit range}\par\smallskip
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Task} & \textbf{$\sigma$} & \textbf{Clipped fraction} & \textbf{Mean shift (gray levels)} & \textbf{Share of input MSE} & \textbf{PSNR cap of the shift (dB)}\\
+\midrule
+JSRT & 5 & 0.017 & 0.0 & 0.000 & 77.6\\
+JSRT & 25 & 0.113 & 1.5 & 0.004 & 44.7\\
+JSRT & 50 & 0.208 & 5.9 & 0.019 & 32.7\\
+JSRT & 75 & 0.281 & 11.9 & 0.039 & 26.6\\
+LoDoPaB-CT & 5 & 0.046 & 0.1 & 0.001 & 64.7\\
+LoDoPaB-CT & 25 & 0.140 & 2.4 & 0.011 & 40.5\\
+LoDoPaB-CT & 50 & 0.224 & 7.5 & 0.031 & 30.7\\
+LoDoPaB-CT & 75 & 0.295 & 14.6 & 0.060 & 24.8\\
+\bottomrule
+\end{tabular}\par}
+\smallskip\parbox{0.95\linewidth}{\scriptsize Closed form over the test intensity histograms; it agrees with the values measured by the evaluation code
+(clipped fraction within 0.008, shift within 0.7 gray levels). The last column is the PSNR of an output that differs
+from the target only by the uniform mean shift. Brightening by a factor of 1.5 shifts the mean more than clipping does;
+under it, E/E, H/E and C0 all scored about 17.5~dB on JSRT, and none collapsed.}\par

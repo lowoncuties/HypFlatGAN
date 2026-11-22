@@ -1,0 +1,26 @@
+{
+ "jsrt_bone": [
+  "JPCLN032",
+  "JPCLN041",
+  "JPCLN047",
+  "JPCLN050",
+  "JPCLN118",
+  "JPCNN014",
+  "JPCNN018",
+  "JPCNN034",
+  "JPCNN055",
+  "JPCNN082"
+ ],
+ "lodopab_ct_exploratory": [
+  "test-00003",
+  "test-00011",
+  "test-00122",
+  "test-00763",
+  "test-00956",
+  "test-02539",
+  "test-02632",
+  "test-02698",
+  "test-03409",
+  "test-03522"
+ ]
+}

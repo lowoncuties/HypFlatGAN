@@ -1,0 +1,13 @@
+contrast,estimate,boot_lo,boot_hi,re_lo,re_hi,boot_delta1.9,re_delta1.9,boot_delta1.10,re_delta1.10,status
+C0 - H/E,0.4804,0.0743,1.1874,-1.0865,2.0473,retained (equivalent),retained,retained,retained,post hoc (r2 sensitivity); not a protocol verdict
+C0 - E/E,4.3196,3.4493,5.0381,2.2331,6.4062,reference,reference,reference,reference,post hoc (r2 sensitivity); not a protocol verdict
+C0 - C1,0.2123,-0.4622,0.8762,-1.5166,1.9412,retained (equivalent),retained,retained (equivalent),inconclusive,post hoc (r2 sensitivity); not a protocol verdict
+C1 - H/E,0.2681,-0.1051,0.6054,-0.6433,1.1795,matched (interval within +-delta),matched (interval within +-delta),matched (interval within +-delta),not shown matched,post hoc (r2 sensitivity); not a protocol verdict
+A1 - C0,0.9876,-0.2847,2.7407,-3.0485,5.0238,not necessary,inconclusive,not necessary,inconclusive,post hoc (r2 sensitivity); not a protocol verdict
+A2 - C0,0.1607,-1.3493,1.7953,-18.3961,18.7174,not necessary,inconclusive,inconclusive,inconclusive,post hoc (r2 sensitivity); not a protocol verdict
+A3 - C0,0.5570,-0.1829,1.8549,-2.4494,3.5634,not necessary,inconclusive,not necessary,inconclusive,post hoc (r2 sensitivity); not a protocol verdict
+A4 - C0,-1.9873,-4.8680,-0.2224,-8.3430,4.3685,necessary; E/E reproduction inconclusive,necessary; E/E reproduction inconclusive,necessary; E/E reproduction inconclusive,necessary; E/E reproduction inconclusive,post hoc (r2 sensitivity); not a protocol verdict
+A4 - E/E,2.3324,0.1719,3.6971,-2.4376,7.1023,not within +-delta of E/E,not within +-delta of E/E,not within +-delta of E/E,not within +-delta of E/E,post hoc (r2 sensitivity); not a protocol verdict
+E/E+aug - H/E,4.4399,2.6095,6.6685,-0.7288,9.6086,at least as robust (non-inferior within delta),at least as robust (non-inferior within delta),at least as robust (non-inferior within delta),at least as robust (non-inferior within delta),post hoc (r2 sensitivity); not a protocol verdict
+H/E+aug - E/E+aug,0.0840,-0.3267,0.5237,-1.0126,1.1806,subsumed,subsumed,subsumed,inconclusive,post hoc (r2 sensitivity); not a protocol verdict
+H/E - E/E,3.8392,2.2006,4.9164,0.2134,7.4651,reference,reference,reference,reference,post hoc (r2 sensitivity); not a protocol verdict

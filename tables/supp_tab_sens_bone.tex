@@ -1,0 +1,44 @@
+\begin{table}[!htbp]
+\caption{Bone-Residual Ratio Inside the Bone Region, JSRT (Post Hoc)}
+\label{tab:supp-sens-bone}
+\label{tab:supp-sens-bone-contrasts}
+\centering
+{\footnotesize\itshape (a) Bone-residual ratio inside the bone region}\par\smallskip
+{\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Arm} & \textbf{Clean} & \textbf{$\sigma=75$} & \textbf{Seeds}\\
+\midrule
+Identity map (the input) & 1.00 & 5.53 & ---\\
+\addlinespace[2pt]
+E/E & 0.61 & 18.51 & 3\\
+H/E & 0.45 & 2.51 & 3\\
+C0 & 0.50 & 1.93 & 3\\
+C1 & 0.45 & 2.37 & 3\\
+A1 & 0.57 & 1.87 & 3\\
+A2$^{*}$ & 0.54 & 2.50 & 2\\
+A3 & 0.50 & 1.97 & 3\\
+A4 & 0.57 & 8.61 & 3\\
+E/E+aug & \textbf{0.44} & 1.78 & 3\\
+C1+aug & 0.45 & \textbf{0.80} & 3\\
+Zero-bias control$^{\dagger}$ & 0.98 & 7.88 & 3\\
+\bottomrule
+\end{tabular}\par}
+\smallskip\parbox{\linewidth}{\scriptsize Bold: best (lowest) mean per column, excluding the identity map and the flagged arm; not a significance claim. Summed absolute error inside the bone region divided by the summed absolute bone signal there, averaged over the 50 test images and the seeds: 1 for the identity map, 0 for perfect suppression. Region: bone map above its 80th training percentile. $^{*}$Invalid seed excluded (Section~\ref{supp:validity}). $^{\dagger}$Fails the validity criterion; reported with a flag.}\par
+\medskip
+{\footnotesize\itshape (b) Differences in the bone-residual ratio}\par\smallskip
+{\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrllrll@{}}
+\toprule
+& \multicolumn{3}{c}{\textbf{Clean}} & \multicolumn{3}{c}{\textbf{$\sigma=75$}}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+\textbf{Contrast} & \textbf{Est.} & \textbf{Bootstrap} & \textbf{RE} & \textbf{Est.} & \textbf{Bootstrap} & \textbf{RE}\\
+\midrule
+H/E $-$ E/E & $-$0.16 & [$-$0.24, $-$0.11] & ($-$0.34, 0.02) & $-$15.99 & [$-$18.36, $-$13.37] & ($-$20.92, $-$11.07)\\
+C0 $-$ E/E & $-$0.11 & [$-$0.15, $-$0.06] & ($-$0.22, 0.00) & $-$16.58 & [$-$18.28, $-$14.80] & ($-$18.96, $-$14.19)\\
+C0 $-$ H/E & +0.05 & [$-$0.00, 0.09] & ($-$0.07, 0.16) & $-$0.58 & [$-$1.88, 0.16] & ($-$3.45, 2.28)\\
+E/E+aug $-$ H/E & $-$0.01 & [$-$0.05, 0.02] & ($-$0.11, 0.10) & $-$0.73 & [$-$2.57, 0.96] & ($-$5.18, 3.71)\\
+\bottomrule
+\end{tabular}\par}
+\smallskip\parbox{\linewidth}{\scriptsize Negative values mean that the first-named arm leaves less bone signal and noise in the bone region. Paired crossed bootstrap [brackets] and crossed random-effects interval (parentheses).}\par
+\end{table}

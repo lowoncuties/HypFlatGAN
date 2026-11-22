@@ -1,0 +1,3 @@
+comparison,endpoint,estimate,boot_lo,boot_hi,re_lo,re_hi,re_df,seed_means,seeds,units
+flat_vs_r1_matched,clean,0.2944,0.2294,0.3623,,,,0.29,1,60
+flat_vs_r1_matched,deg_auc,-2.1330,-2.2180,-2.0541,,,,-2.13,1,60

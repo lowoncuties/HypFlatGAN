@@ -1,0 +1,20 @@
+c0_set,kind,effect,estimate,boot_lo,boot_hi,note
+"C0 seeds 1001-1003, A12/A23 seeds 1001-1006",pattern,collapse iff neither d nor i,23.0000,,,23 of 25 valid seeds consistent
+"C0 seeds 1001-1003, A12/A23 seeds 1001-1006",pattern,collapse iff no i,17.0000,,,17 of 25 valid seeds consistent
+"C0 seeds 1001-1003, A12/A23 seeds 1001-1006",pattern,collapse iff no d,17.0000,,,17 of 25 valid seeds consistent
+"C0 seeds 1001-1003, A12/A23 seeds 1001-1006",pattern,collapse iff no b,13.0000,,,13 of 25 valid seeds consistent
+"C0 seeds 1001-1003, A12/A23 seeds 1001-1006",fisher,collapse: neither d nor i vs d or i,0.0004,,,"table [[5, 2], [0, 18]]"
+"C0 seeds 1001-1003, A12/A23 seeds 1001-1006",effect_deg_auc,b,-0.3711,-1.0592,0.3238,with factor minus without (unweighted cell means); AUC: positive = more degradation
+"C0 seeds 1001-1003, A12/A23 seeds 1001-1006",effect_deg_auc,d,-1.7304,-2.4240,-1.0398,with factor minus without (unweighted cell means); AUC: positive = more degradation
+"C0 seeds 1001-1003, A12/A23 seeds 1001-1006",effect_deg_auc,i,0.0046,-0.6897,0.6770,with factor minus without (unweighted cell means); AUC: positive = more degradation
+"C0 seeds 1001-1003, A12/A23 seeds 1001-1006",effect_deg_auc,bd,1.1688,0.5065,1.8629,with factor minus without (unweighted cell means); AUC: positive = more degradation
+"C0 seeds 1001-1003, A12/A23 seeds 1001-1006",effect_deg_auc,bi,0.0803,-0.5765,0.7898,with factor minus without (unweighted cell means); AUC: positive = more degradation
+"C0 seeds 1001-1003, A12/A23 seeds 1001-1006",effect_deg_auc,di,0.3625,-0.3112,1.0687,with factor minus without (unweighted cell means); AUC: positive = more degradation
+"C0 seeds 1001-1003, A12/A23 seeds 1001-1006",effect_deg_auc,bdi,0.1097,-0.5875,0.7904,with factor minus without (unweighted cell means); AUC: positive = more degradation
+"C0 seeds 1001-1003, A12/A23 seeds 1001-1006",effect_p75,b,1.6615,0.6466,2.6786,with factor minus without (unweighted cell means); AUC: positive = more degradation
+"C0 seeds 1001-1003, A12/A23 seeds 1001-1006",effect_p75,d,5.4116,4.3870,6.3838,with factor minus without (unweighted cell means); AUC: positive = more degradation
+"C0 seeds 1001-1003, A12/A23 seeds 1001-1006",effect_p75,i,3.5732,2.5398,4.5771,with factor minus without (unweighted cell means); AUC: positive = more degradation
+"C0 seeds 1001-1003, A12/A23 seeds 1001-1006",effect_p75,bd,-1.2284,-2.2405,-0.2236,with factor minus without (unweighted cell means); AUC: positive = more degradation
+"C0 seeds 1001-1003, A12/A23 seeds 1001-1006",effect_p75,bi,-0.9648,-1.9611,0.0304,with factor minus without (unweighted cell means); AUC: positive = more degradation
+"C0 seeds 1001-1003, A12/A23 seeds 1001-1006",effect_p75,di,-2.6262,-3.6143,-1.5983,with factor minus without (unweighted cell means); AUC: positive = more degradation
+"C0 seeds 1001-1003, A12/A23 seeds 1001-1006",effect_p75,bdi,0.4914,-0.5216,1.4980,with factor minus without (unweighted cell means); AUC: positive = more degradation

@@ -1,0 +1,13 @@
+arm,seed,below_identity_sigma75
+ee (confirmatory),1001,1.0000
+ee (confirmatory),1002,1.0000
+ee (confirmatory),1003,1.0000
+he (confirmatory),1001,0.0000
+he (confirmatory),1002,0.0000
+he (confirmatory),1003,0.0000
+noiseaug,1001,0.0200
+noiseaug,1002,0.0000
+noiseaug,1003,0.0200
+biasfree,1001,1.0000
+biasfree,1002,1.0000
+biasfree,1003,1.0000

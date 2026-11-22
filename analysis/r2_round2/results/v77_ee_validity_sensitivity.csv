@@ -1,0 +1,2 @@
+task,comparison,endpoint,estimate,boot_lo,boot_hi,re_lo,re_hi,re_df,seeds,units,seed_means,design
+JSRT,JSRT H/E vs E/E (valid E/E seeds),deg_auc,3.2958,2.0358,4.5422,-10.9668,17.5584,1.0055,2,50,2.16 4.43,paired 2 seeds

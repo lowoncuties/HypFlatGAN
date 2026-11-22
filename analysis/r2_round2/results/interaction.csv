@@ -1,0 +1,5 @@
+endpoint,jsrt_c0_minus_c1,ct_c0_minus_c1,interaction_jsrt_minus_ct,boot_lo,boot_hi,re_lo,re_hi,re_df,note
+deg_auc,1.3952,-1.8809,3.2761,1.5673,5.0859,1.1627,5.3895,13.5583,positive = removing curvature helps more (hurts less) on JSRT than on CT
+abs_mean,1.1071,-2.1579,3.2650,1.2923,5.2784,0.8599,5.6701,12.9364,positive = removing curvature helps more (hurts less) on JSRT than on CT
+p75,3.7378,-3.6046,7.3423,3.0011,11.8994,1.8117,12.8730,12.7332,positive = removing curvature helps more (hurts less) on JSRT than on CT
+clean,-0.5978,-0.0211,-0.5767,-1.3338,0.0732,-1.4808,0.3273,8.0122,positive = removing curvature helps more (hurts less) on JSRT than on CT

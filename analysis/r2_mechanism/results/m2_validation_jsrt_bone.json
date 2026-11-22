@@ -1,0 +1,11 @@
+{
+ "s_two_ways": {
+  "layer": "enc0.second input",
+  "max_abs_diff": 1.1620543338697331e-07,
+  "max_s": 0.7751451271064294,
+  "median_s": 0.7086943879745167
+ },
+ "rep_err_max_seed1001": 2.24833669904001e-07,
+ "rep_err_max_seed1002": 2.561541236900666e-07,
+ "rep_err_max_seed1003": 7.597293461003574e-07
+}

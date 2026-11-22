@@ -1,0 +1,16 @@
+run,init,step1_grad_norm,min_warmup_grad_norm,stuck_start,first_dead_step,recovered_step,final_step,final_l1
+jsrt_bone_ee_followup_r1c_affineln_fold0_seed1001,euclidean,1696.1,32.0466,False,,,100000,0.0039
+jsrt_bone_ee_followup_r1c_affineln_fold0_seed1002,euclidean,115.8,14.738,False,,,100000,0.0132
+jsrt_bone_ee_followup_r1c_affineln_fold0_seed1003,euclidean,921.3,20.8864,False,,,100000,0.0096
+jsrt_bone_he_followup_r1c_a12freebiasstdscale_fold0_seed1004,hyperbolic_calibrated,2486.5,0.0501,True,200,800,100000,0.005
+jsrt_bone_he_followup_r1c_a12freebiasstdscale_fold0_seed1005,hyperbolic_calibrated,3277.9,0.0006,True,200,,100000,0.1767
+jsrt_bone_he_followup_r1c_a12freebiasstdscale_fold0_seed1006,hyperbolic_calibrated,986.3,56.3038,False,,,100000,0.0053
+jsrt_bone_he_followup_r1c_a23stdscalekaiming_fold0_seed1004,kaiming,2253.8,25.084,False,,,100000,0.01
+jsrt_bone_he_followup_r1c_a23stdscalekaiming_fold0_seed1005,kaiming,1618.2,76.7587,False,,,100000,0.0113
+jsrt_bone_he_followup_r1c_a23stdscalekaiming_fold0_seed1006,kaiming,1866.4,114.3117,False,,,100000,0.0063
+jsrt_bone_he_followup_r1c_r2_fold0_seed1001,hyperbolic_calibrated,133992.9,0.0082,True,800,7800,100000,0.008
+jsrt_bone_he_followup_r1c_r2_fold0_seed1002,hyperbolic_calibrated,3173.5,215.5599,False,,,100000,0.0066
+jsrt_bone_he_followup_r1c_r2_fold0_seed1003,hyperbolic_calibrated,471.2,203.3931,False,,,100000,0.0117
+lodopab_ct_exploratory_he_followup_r1c_r2_seed1001,hyperbolic_calibrated,47666.1,63.8982,False,,,100000,0.0135
+lodopab_ct_exploratory_he_followup_r1c_r2_seed1002,hyperbolic_calibrated,1348.1,30.6673,False,,,100000,0.0115
+lodopab_ct_exploratory_he_followup_r1c_r2_seed1003,hyperbolic_calibrated,364.8,35.8805,False,,,100000,0.0101

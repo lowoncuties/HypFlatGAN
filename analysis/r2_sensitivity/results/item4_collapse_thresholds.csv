@@ -1,0 +1,37 @@
+task,arm,sigma,seeds,rates,collapsed_gt0.25,collapsed_gt0.5,collapsed_gt0.75,status
+JSRT,he,75,3,0.00 0.00 0.00,"0/3 [0.00, 0.71]","0/3 [0.00, 0.71]","0/3 [0.00, 0.71]",post hoc (r2 sensitivity); not a protocol verdict
+JSRT,he,50,3,0.00 0.00 0.00,"0/3 [0.00, 0.71]","0/3 [0.00, 0.71]","0/3 [0.00, 0.71]",post hoc (r2 sensitivity); not a protocol verdict
+JSRT,ee,75,3,1.00 1.00 1.00,"3/3 [0.29, 1.00]","3/3 [0.29, 1.00]","3/3 [0.29, 1.00]",post hoc (r2 sensitivity); not a protocol verdict
+JSRT,ee,50,3,1.00 1.00 1.00,"3/3 [0.29, 1.00]","3/3 [0.29, 1.00]","3/3 [0.29, 1.00]",post hoc (r2 sensitivity); not a protocol verdict
+JSRT,c0,75,3,0.00 0.00 0.00,"0/3 [0.00, 0.71]","0/3 [0.00, 0.71]","0/3 [0.00, 0.71]",post hoc (r2 sensitivity); not a protocol verdict
+JSRT,c0,50,3,0.00 0.00 0.00,"0/3 [0.00, 0.71]","0/3 [0.00, 0.71]","0/3 [0.00, 0.71]",post hoc (r2 sensitivity); not a protocol verdict
+JSRT,c1,75,3,0.00 0.00 0.00,"0/3 [0.00, 0.71]","0/3 [0.00, 0.71]","0/3 [0.00, 0.71]",post hoc (r2 sensitivity); not a protocol verdict
+JSRT,c1,50,3,0.00 0.00 0.00,"0/3 [0.00, 0.71]","0/3 [0.00, 0.71]","0/3 [0.00, 0.71]",post hoc (r2 sensitivity); not a protocol verdict
+JSRT,a1,75,3,0.00 0.00 0.00,"0/3 [0.00, 0.71]","0/3 [0.00, 0.71]","0/3 [0.00, 0.71]",post hoc (r2 sensitivity); not a protocol verdict
+JSRT,a1,50,3,0.00 0.00 0.00,"0/3 [0.00, 0.71]","0/3 [0.00, 0.71]","0/3 [0.00, 0.71]",post hoc (r2 sensitivity); not a protocol verdict
+JSRT,a2,75,2,0.00 0.00,"0/2 [0.00, 0.84]","0/2 [0.00, 0.84]","0/2 [0.00, 0.84]",post hoc (r2 sensitivity); not a protocol verdict
+JSRT,a2,50,2,0.00 0.00,"0/2 [0.00, 0.84]","0/2 [0.00, 0.84]","0/2 [0.00, 0.84]",post hoc (r2 sensitivity); not a protocol verdict
+JSRT,a3,75,3,0.00 0.00 0.00,"0/3 [0.00, 0.71]","0/3 [0.00, 0.71]","0/3 [0.00, 0.71]",post hoc (r2 sensitivity); not a protocol verdict
+JSRT,a3,50,3,0.00 0.00 0.00,"0/3 [0.00, 0.71]","0/3 [0.00, 0.71]","0/3 [0.00, 0.71]",post hoc (r2 sensitivity); not a protocol verdict
+JSRT,a4,75,3,1.00 1.00 0.98,"3/3 [0.29, 1.00]","3/3 [0.29, 1.00]","3/3 [0.29, 1.00]",post hoc (r2 sensitivity); not a protocol verdict
+JSRT,a4,50,3,1.00 0.06 0.00,"1/3 [0.01, 0.91]","1/3 [0.01, 0.91]","1/3 [0.01, 0.91]",post hoc (r2 sensitivity); not a protocol verdict
+JSRT,eeaug,75,3,0.02 0.00 0.02,"0/3 [0.00, 0.71]","0/3 [0.00, 0.71]","0/3 [0.00, 0.71]",post hoc (r2 sensitivity); not a protocol verdict
+JSRT,eeaug,50,3,0.02 0.02 0.02,"0/3 [0.00, 0.71]","0/3 [0.00, 0.71]","0/3 [0.00, 0.71]",post hoc (r2 sensitivity); not a protocol verdict
+JSRT,heaug,75,3,0.00 0.00 0.00,"0/3 [0.00, 0.71]","0/3 [0.00, 0.71]","0/3 [0.00, 0.71]",post hoc (r2 sensitivity); not a protocol verdict
+JSRT,heaug,50,3,0.00 0.00 0.00,"0/3 [0.00, 0.71]","0/3 [0.00, 0.71]","0/3 [0.00, 0.71]",post hoc (r2 sensitivity); not a protocol verdict
+JSRT,zerobias,75,3,1.00 1.00 1.00,"3/3 [0.29, 1.00]","3/3 [0.29, 1.00]","3/3 [0.29, 1.00]",post hoc (r2 sensitivity); not a protocol verdict
+JSRT,zerobias,50,3,1.00 1.00 1.00,"3/3 [0.29, 1.00]","3/3 [0.29, 1.00]","3/3 [0.29, 1.00]",post hoc (r2 sensitivity); not a protocol verdict
+LoDoPaB-CT,he,75,3,0.00 0.00 0.00,"0/3 [0.00, 0.71]","0/3 [0.00, 0.71]","0/3 [0.00, 0.71]",post hoc (r2 sensitivity); not a protocol verdict
+LoDoPaB-CT,he,50,3,0.00 0.00 0.00,"0/3 [0.00, 0.71]","0/3 [0.00, 0.71]","0/3 [0.00, 0.71]",post hoc (r2 sensitivity); not a protocol verdict
+LoDoPaB-CT,ee,75,3,1.00 1.00 0.23,"2/3 [0.09, 0.99]","2/3 [0.09, 0.99]","2/3 [0.09, 0.99]",post hoc (r2 sensitivity); not a protocol verdict
+LoDoPaB-CT,ee,50,3,1.00 1.00 1.00,"3/3 [0.29, 1.00]","3/3 [0.29, 1.00]","3/3 [0.29, 1.00]",post hoc (r2 sensitivity); not a protocol verdict
+LoDoPaB-CT,c0,75,5,1.00 0.00 0.00 0.00 0.00,"1/5 [0.01, 0.72]","1/5 [0.01, 0.72]","1/5 [0.01, 0.72]",post hoc (r2 sensitivity); not a protocol verdict
+LoDoPaB-CT,c0,50,5,1.00 0.00 0.00 0.00 0.00,"1/5 [0.01, 0.72]","1/5 [0.01, 0.72]","1/5 [0.01, 0.72]",post hoc (r2 sensitivity); not a protocol verdict
+LoDoPaB-CT,c1,75,5,0.00 0.00 0.36 0.00 0.00,"1/5 [0.01, 0.72]","0/5 [0.00, 0.52]","0/5 [0.00, 0.52]",post hoc (r2 sensitivity); not a protocol verdict
+LoDoPaB-CT,c1,50,5,0.00 0.00 0.00 0.00 0.00,"0/5 [0.00, 0.52]","0/5 [0.00, 0.52]","0/5 [0.00, 0.52]",post hoc (r2 sensitivity); not a protocol verdict
+DIV2K,he,75,3,0.00 0.00 0.00,"0/3 [0.00, 0.71]","0/3 [0.00, 0.71]","0/3 [0.00, 0.71]",post hoc (r2 sensitivity); not a protocol verdict
+DIV2K,he,50,3,0.00 0.00 0.00,"0/3 [0.00, 0.71]","0/3 [0.00, 0.71]","0/3 [0.00, 0.71]",post hoc (r2 sensitivity); not a protocol verdict
+DIV2K,ee,75,3,0.00 0.00 0.00,"0/3 [0.00, 0.71]","0/3 [0.00, 0.71]","0/3 [0.00, 0.71]",post hoc (r2 sensitivity); not a protocol verdict
+DIV2K,ee,50,3,0.00 0.00 0.00,"0/3 [0.00, 0.71]","0/3 [0.00, 0.71]","0/3 [0.00, 0.71]",post hoc (r2 sensitivity); not a protocol verdict
+DIV2K,c0,75,3,0.00 0.00 0.00,"0/3 [0.00, 0.71]","0/3 [0.00, 0.71]","0/3 [0.00, 0.71]",post hoc (r2 sensitivity); not a protocol verdict
+DIV2K,c0,50,3,0.00 0.00 0.00,"0/3 [0.00, 0.71]","0/3 [0.00, 0.71]","0/3 [0.00, 0.71]",post hoc (r2 sensitivity); not a protocol verdict

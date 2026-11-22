@@ -1,0 +1,14 @@
+{\footnotesize\itshape (b) Low-noise cost: paired differences in PSNR lost relative to the model's own clean output (dB)}\par\smallskip
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+\textbf{Task} & \textbf{Contrast} & \textbf{$\sigma=5$} & \textbf{$\sigma=10$} & \textbf{$\sigma=15$} & \textbf{$\sigma=25$} & \textbf{AUC over $\sigma\le25$}\\
+\midrule
+JSRT & H/E vs E/E & $-$0.61 [$-$1.13, $-$0.28] & $-$0.67 [$-$1.22, $-$0.31] & $-$0.26 [$-$0.58, 0.01] & 1.42 [0.97, 1.91] & $-$0.12 [$-$0.35, 0.04]\\
+JSRT & C0 vs E/E & $-$0.66 [$-$1.59, $-$0.09] & $-$0.79 [$-$1.82, $-$0.14] & $-$0.37 [$-$0.97, 0.10] & 1.81 [1.37, 2.23] & $-$0.13 [$-$0.46, 0.11]\\
+LoDoPaB-CT & H/E vs E/E & $-$0.02 [$-$0.17, 0.17] & 0.03 [$-$0.35, 0.36] & 0.77 [$-$0.34, 1.57] & 6.05 [3.60, 7.46] & 0.54 [0.25, 0.73]\\
+LoDoPaB-CT & C0 vs E/E & $-$0.32 [$-$0.45, $-$0.17] & $-$0.19 [$-$0.42, 0.02] & $-$0.22 [$-$2.73, 1.69] & 3.16 [$-$3.77, 7.50] & 0.12 [$-$0.75, 0.69]\\
+\bottomrule
+\end{tabular}\par}
+\smallskip\parbox{0.95\linewidth}{\scriptsize Positive values favor the first-named arm (it lost less). Bootstrap intervals over three paired seeds. In
+absolute PSNR, H/E stayed above E/E at every level on JSRT (e.g., $+0.56$ [0.09, 1.18] dB at $\sigma=5$).}\par

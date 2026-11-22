@@ -1,0 +1,61 @@
+\begin{table}[!htbp]
+\caption{Per-Seed Results on JSRT (50 Test Radiographs)}
+\label{tab:supp-seeds-jsrt}
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}[t]{@{}lrrrrrl@{}}
+\toprule
+\textbf{Arm} & \textbf{Seed} & \textbf{Clean} & \textbf{AUC} & \textbf{PSNR$_{75}$} & \textbf{Below} & \textbf{Collapse}\\
+\midrule
+E/E & 1001 & 32.25 & 10.19 & 2.36 & 1.00 & collapse$^{\dagger}$\\
+E/E & 1002 & 33.26 & 10.49 & 3.04 & 1.00 & collapse\\
+E/E & 1003 & 33.12 & 9.19 & 2.59 & 1.00 & collapse\\
+\addlinespace[2pt]
+H/E & 1001 & 33.81 & 5.27 & 20.11 & 0.00 & no\\
+H/E & 1002 & 34.80 & 8.33 & 14.60 & 0.00 & no\\
+H/E & 1003 & 33.54 & 4.76 & 20.31 & 0.00 & no\\
+\addlinespace[2pt]
+C0 & 1001 & 33.05 & 5.14 & 20.04 & 0.00 & no\\
+C0 & 1002 & 35.09 & 7.12 & 19.49 & 0.00 & no\\
+C0 & 1003 & 33.40 & 4.66 & 20.43 & 0.00 & no\\
+\addlinespace[2pt]
+C1 & 1001 & 33.92 & 4.65 & 21.25 & 0.00 & no\\
+C1 & 1002 & 34.92 & 8.03 & 15.36 & 0.00 & no\\
+C1 & 1003 & 33.45 & 4.88 & 19.92 & 0.00 & no\\
+\addlinespace[2pt]
+A1 & 1001 & 33.21 & 4.68 & 20.18 & 0.00 & no\\
+A1 & 1002 & 32.88 & 4.31 & 20.39 & 0.00 & no\\
+A1 & 1003 & 32.99 & 4.97 & 19.52 & 0.00 & no\\
+\addlinespace[2pt]
+A2 & 1001 & 32.05 & 3.09 & 18.86 & 0.00 & \textbf{invalid}\\
+A2 & 1002 & 33.35 & 5.52 & 17.15 & 0.00 & no\\
+A2 & 1003 & 33.46 & 5.94 & 18.74 & 0.00 & no\\
+\bottomrule
+\end{tabular}\hfill
+\begin{tabular}[t]{@{}lrrrrrl@{}}
+\toprule
+\textbf{Arm} & \textbf{Seed} & \textbf{Clean} & \textbf{AUC} & \textbf{PSNR$_{75}$} & \textbf{Below} & \textbf{Collapse}\\
+\midrule
+A3 & 1001 & 33.42 & 5.31 & 19.55 & 0.00 & no\\
+A3 & 1002 & 33.29 & 5.17 & 19.30 & 0.00 & no\\
+A3 & 1003 & 33.51 & 4.76 & 19.70 & 0.00 & no\\
+\addlinespace[2pt]
+A4 & 1001 & 33.62 & 10.05 & 6.50 & 1.00 & collapse\\
+A4 & 1002 & 32.69 & 7.35 & 8.52 & 1.00 & collapse\\
+A4 & 1003 & 33.13 & 5.47 & 11.54 & 0.98 & collapse\\
+\addlinespace[2pt]
+Zero-bias & 1001 & 27.89 & 15.96 & 10.35 & 1.00 & collapse$^{\dagger}$\\
+Zero-bias & 1002 & 27.37 & 15.40 & 10.33 & 1.00 & collapse$^{\dagger}$\\
+Zero-bias & 1003 & 26.86 & 14.94 & 10.34 & 1.00 & collapse$^{\dagger}$\\
+\addlinespace[2pt]
+E/E+aug & 1001 & 33.36 & 1.32 & 26.56 & 0.02 & no\\
+E/E+aug & 1002 & 33.51 & 1.51 & 25.77 & 0.00 & no\\
+E/E+aug & 1003 & 33.78 & 2.20 & 17.68 & 0.02 & no\\
+\addlinespace[2pt]
+C1+aug & 1001 & 33.32 & 1.67 & 24.74 & 0.00 & no\\
+C1+aug & 1002 & 33.49 & 1.45 & 25.95 & 0.00 & no\\
+C1+aug & 1003 & 33.29 & 1.66 & 24.84 & 0.00 & no\\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{\linewidth}{\scriptsize Clean: PSNR without corruption (dB); AUC: degradation AUC over the Gaussian levels (dB, smaller is more robust); PSNR$_{75}$: mean test PSNR at $\sigma=75$ (noisy input: 12.52~dB); Below: fraction of test radiographs whose output PSNR is below that of the noisy input at $\sigma=75$; collapse if Below $>0.5$. Invalid: clean PSNR not above the identity map (32.58~dB), the validity criterion of the follow-up arms (Section~\ref{supp:validity}); invalid runs are excluded from all summaries and counts. $^{\dagger}$Clean PSNR not above the identity map in a run whose rules had no validity criterion (original arms and the zero-bias control); kept and flagged. A1--A4: ablations; Zero-bias: zero-bias control.}
+\end{table}

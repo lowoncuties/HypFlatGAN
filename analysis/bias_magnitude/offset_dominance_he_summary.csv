@@ -1,0 +1,13 @@
+arm,task,seed,run_id,condition,offset_dominance_median_inner_median,offset_dominance_median_first,offset_dominance_median_head,source
+HE,jsrt_bone,1001,jsrt_bone_he_seed1001,clean,0.1821897944598508,1.2395227520837633,0.9206241847256216,"manuscript_v2/reduced_form/data/full_v1/mechanism_layers.csv (copied, not recomputed)"
+HE,jsrt_bone,1001,jsrt_bone_he_seed1001,gauss75,0.1905595313979158,0.672551950289534,2.023116945802436,"manuscript_v2/reduced_form/data/full_v1/mechanism_layers.csv (copied, not recomputed)"
+HE,jsrt_bone,1002,jsrt_bone_he_seed1002,clean,0.1419049807495863,0.4832327512121536,0.0394105075470037,"manuscript_v2/reduced_form/data/full_v1/mechanism_layers.csv (copied, not recomputed)"
+HE,jsrt_bone,1002,jsrt_bone_he_seed1002,gauss75,0.1367194796052253,0.3043579449260328,0.0506856676624897,"manuscript_v2/reduced_form/data/full_v1/mechanism_layers.csv (copied, not recomputed)"
+HE,jsrt_bone,1003,jsrt_bone_he_seed1003,clean,0.2102193407240365,0.6120398170257304,0.063810253963534,"manuscript_v2/reduced_form/data/full_v1/mechanism_layers.csv (copied, not recomputed)"
+HE,jsrt_bone,1003,jsrt_bone_he_seed1003,gauss75,0.2278779727216192,0.4050961196402513,0.1173714645989271,"manuscript_v2/reduced_form/data/full_v1/mechanism_layers.csv (copied, not recomputed)"
+HE,lodopab_ct,1001,lodopab_ct_he_seed1001,clean,0.1770886418271061,9.622607324871751,0.1198583268686833,"manuscript_v2/reduced_form/data/full_v1/mechanism_layers.csv (copied, not recomputed)"
+HE,lodopab_ct,1001,lodopab_ct_he_seed1001,gauss75,0.1626487595045117,1.3293332237086508,0.1151420911403522,"manuscript_v2/reduced_form/data/full_v1/mechanism_layers.csv (copied, not recomputed)"
+HE,lodopab_ct,1002,lodopab_ct_he_seed1002,clean,0.177500691190096,4.00228123054011,0.1265866576166485,"manuscript_v2/reduced_form/data/full_v1/mechanism_layers.csv (copied, not recomputed)"
+HE,lodopab_ct,1002,lodopab_ct_he_seed1002,gauss75,0.1591101696754869,1.1906516853639664,0.1264122684490239,"manuscript_v2/reduced_form/data/full_v1/mechanism_layers.csv (copied, not recomputed)"
+HE,lodopab_ct,1003,lodopab_ct_he_seed1003,clean,0.1856112569573553,8.68047507585565,0.2522262915684182,"manuscript_v2/reduced_form/data/full_v1/mechanism_layers.csv (copied, not recomputed)"
+HE,lodopab_ct,1003,lodopab_ct_he_seed1003,gauss75,0.1653796893615127,1.5753616816181613,0.2392352381536278,"manuscript_v2/reduced_form/data/full_v1/mechanism_layers.csv (copied, not recomputed)"

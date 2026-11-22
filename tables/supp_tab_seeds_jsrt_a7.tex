@@ -1,0 +1,67 @@
+\begin{table}[!htbp]
+\caption{Per-Seed Results of the Later Follow-Up Runs on JSRT}
+\label{tab:supp-seeds-jsrt-a7}
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}[t]{@{}lrrrrrl@{}}
+\toprule
+\textbf{Arm} & \textbf{Seed} & \textbf{Clean} & \textbf{AUC} & \textbf{PSNR$_{75}$} & \textbf{Below} & \textbf{Collapse}\\
+\midrule
+C0 & 1004 & 34.94 & 6.65 & 18.60 & 0.00 & no\\
+C0 & 1005 & 33.16 & 4.51 & 20.47 & 0.00 & no\\
+C0 & 1006 & 33.44 & 5.00 & 20.00 & 0.00 & no\\
+C0 & 1007 & 32.84 & 4.46 & 20.03 & 0.00 & no\\
+C0 & 1008 & 34.80 & 6.59 & 18.77 & 0.00 & no\\
+\addlinespace[2pt]
+C1 & 1004 & 34.73 & 9.56 & 4.80 & 1.00 & collapse\\
+C1 & 1005 & 32.58 & 3.59 & 21.07 & 0.00 & \textbf{invalid}\\
+C1 & 1006 & 34.98 & 7.58 & 16.69 & 0.00 & no\\
+C1 & 1007 & 35.03 & 8.05 & 15.22 & 0.00 & no\\
+C1 & 1008 & 34.70 & 6.64 & 17.97 & 0.00 & no\\
+\addlinespace[2pt]
+C0\,(L1) & 1001 & 35.49 & 8.31 & 16.87 & 0.00 & no\\
+C0\,(L1) & 1002 & 35.38 & 7.27 & 18.48 & 0.00 & no\\
+C0\,(L1) & 1003 & 35.14 & 7.58 & 18.51 & 0.00 & no\\
+\addlinespace[2pt]
+E/E\,(L1) & 1001 & 34.64 & 9.40 & 10.18 & 1.00 & collapse\\
+E/E\,(L1) & 1002 & 33.27 & 7.90 & 10.76 & 1.00 & collapse\\
+E/E\,(L1) & 1003 & 34.79 & 10.26 & 10.30 & 1.00 & collapse\\
+\addlinespace[2pt]
+A12 & 1001 & 32.30 & 3.74 & 19.23 & 0.00 & \textbf{invalid}\\
+A12 & 1002 & 33.37 & 5.36 & 16.61 & 0.00 & no\\
+A12 & 1003 & 34.98 & 7.96 & 16.97 & 0.00 & no\\
+A12 & 1004 & 35.15 & 8.09 & 15.64 & 0.00 & no\\
+A12 & 1005 & 10.21 & 0.00$^{\ddagger}$ & 10.21 & 1.00 & \textbf{invalid}\\
+A12 & 1006 & 35.11 & 7.78 & 16.81 & 0.00 & no\\
+\bottomrule
+\end{tabular}\hfill
+\begin{tabular}[t]{@{}lrrrrrl@{}}
+\toprule
+\textbf{Arm} & \textbf{Seed} & \textbf{Clean} & \textbf{AUC} & \textbf{PSNR$_{75}$} & \textbf{Below} & \textbf{Collapse}\\
+\midrule
+A13 & 1001 & 32.90 & 4.27 & 19.13 & 0.00 & no\\
+A13 & 1002 & 32.97 & 4.87 & 16.88 & 0.00 & no\\
+A13 & 1003 & 33.28 & 4.28 & 19.82 & 0.00 & no\\
+\addlinespace[2pt]
+A23 & 1001 & 33.32 & 6.89 & 10.45 & 0.98 & collapse\\
+A23 & 1002 & 31.50 & 5.82 & 15.68 & 0.00 & \textbf{invalid}\\
+A23 & 1003 & 33.14 & 6.13 & 10.59 & 0.98 & collapse\\
+A23 & 1004 & 32.95 & 5.72 & 15.11 & 0.00 & no\\
+A23 & 1005 & 32.22 & 6.16 & 13.68 & 0.00 & \textbf{invalid}\\
+A23 & 1006 & 33.35 & 5.72 & 16.64 & 0.00 & no\\
+\addlinespace[2pt]
+C0.5 & 1001 & 33.50 & 4.88 & 20.25 & 0.00 & no\\
+C0.5 & 1002 & 33.24 & 4.65 & 19.94 & 0.00 & no\\
+C0.5 & 1003 & 33.40 & 5.00 & 20.25 & 0.00 & no\\
+\addlinespace[2pt]
+C2 & 1001 & 32.19 & 4.52 & 19.84 & 0.00 & \textbf{invalid}\\
+C2 & 1002 & 34.85 & 6.03 & 17.46 & 0.00 & no\\
+C2 & 1003 & 32.91 & 4.86 & 20.01 & 0.00 & no\\
+\addlinespace[2pt]
+E/E\,(aff.) & 1001 & 34.93 & 10.08 & 11.42 & 1.00 & collapse\\
+E/E\,(aff.) & 1002 & 32.73 & 10.88 & 2.28 & 1.00 & collapse\\
+E/E\,(aff.) & 1003 & 33.67 & 9.72 & 8.99 & 0.98 & collapse\\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{\linewidth}{\scriptsize Columns and validity as in Table~\ref{tab:supp-seeds-jsrt}. C0 and C1: the five added seeds of each. (L1): trained on the $L_1$ loss alone, the discriminator never updated. A12, A13 and A23 keep one property (A12 the calibrated initialization, A13 the feature down-scaling, A23 the bias tie); seeds 1004--1006 of A12 and A23 were added later. C0.5 and C2: curvature knob $R=0.5$ and $R=2$. E/E\,(aff.): E/E with affine layer normalization (learnable per-channel scale and shift, identity-initialized). $^{\ddagger}$The AUC is near 0 because the output barely changes with the noise; the run never trained (Section~\ref{supp:deadstart}).}
+\end{table}

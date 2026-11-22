@@ -1,0 +1,89 @@
+delta_low = 1.1003
+V2 abs_mean identity JSRT C0: max abs diff 7.1e-15
+V2 hand physical AUC JSRT C0 seed 1001 unit JPCLN001: 9.142827 vs 9.142827
+V1 reproduce JSRT C0 - H/E clean: max abs diff 3.7e-05
+V1 reproduce JSRT C0 - H/E deg_auc: max abs diff 4.8e-05
+V1 reproduce JSRT C0 - E/E clean: max abs diff 4.7e-05
+V1 reproduce JSRT C0 - E/E deg_auc: max abs diff 3.7e-05
+V1 reproduce JSRT C0 - C1 clean: max abs diff 4.1e-05
+V1 reproduce JSRT C0 - C1 deg_auc: max abs diff 2.9e-05
+V1 reproduce JSRT C1 - H/E clean: max abs diff 1.3e-05
+V1 reproduce JSRT C1 - H/E deg_auc: max abs diff 5.0e-05
+V1 reproduce JSRT A1 - C0 clean: max abs diff 2.6e-05
+V1 reproduce JSRT A1 - C0 deg_auc: max abs diff 4.6e-05
+V1 reproduce JSRT A2 - C0 clean: max abs diff 4.3e-05
+V1 reproduce JSRT A2 - C0 deg_auc: max abs diff 2.8e-05
+V1 reproduce JSRT A3 - C0 clean: max abs diff 3.7e-05
+V1 reproduce JSRT A3 - C0 deg_auc: max abs diff 4.9e-05
+V1 reproduce JSRT A4 - C0 clean: max abs diff 4.6e-05
+V1 reproduce JSRT A4 - C0 deg_auc: max abs diff 3.3e-05
+V1 reproduce JSRT A4 - E/E clean: max abs diff 4.3e-05
+V1 reproduce JSRT A4 - E/E deg_auc: max abs diff 4.5e-05
+V1 reproduce JSRT E/E+aug - H/E clean: max abs diff 3.4e-05
+V1 reproduce JSRT E/E+aug - H/E deg_auc: max abs diff 3.9e-05
+V1 reproduce JSRT H/E+aug - E/E+aug clean: max abs diff 4.1e-05
+V1 reproduce JSRT H/E+aug - E/E+aug deg_auc: max abs diff 4.3e-05
+V1 reproduce JSRT H/E - E/E clean: max abs diff 3.4e-05
+V1 reproduce JSRT H/E - E/E deg_auc: max abs diff 4.3e-05
+V1 reproduce LoDoPaB-CT C0 - H/E clean: max abs diff 3.4e-05
+V1 reproduce LoDoPaB-CT C0 - H/E deg_auc: max abs diff 4.9e-05
+V1 reproduce LoDoPaB-CT C0 - E/E clean: max abs diff 4.9e-05
+V1 reproduce LoDoPaB-CT C0 - E/E deg_auc: max abs diff 4.9e-05
+V1 reproduce DIV2K C0 - H/E clean: max abs diff 4.5e-05
+V1 reproduce DIV2K C0 - H/E deg_auc: max abs diff 4.9e-05
+V1 reproduce DIV2K C0 - E/E clean: max abs diff 2.6e-05
+V1 reproduce DIV2K C0 - E/E deg_auc: max abs diff 4.1e-05
+V1 reproduce DIV2K H/E - E/E clean: max abs diff 4.3e-05
+V1 reproduce DIV2K H/E - E/E deg_auc: max abs diff 4.3e-05
+V1 physical AUC JSRT H/E - E/E: +7.163 [1.431, 12.896] vs seed_robust_inference +7.163 [1.431, 12.896]
+V1 physical AUC LoDoPaB-CT H/E - E/E: +5.915 [4.524, 7.306] vs seed_robust_inference +5.915 [4.524, 7.306]
+V1 physical AUC DIV2K H/E - E/E: -1.953 [-3.154, -0.753] vs seed_robust_inference -1.953 [-3.154, -0.753]
+V1 collapse rates JSRT c0 sigma75 vs amendment6_collapse.csv: max abs diff 0.0e+00 over 3 seeds
+V1 collapse rates JSRT c1 sigma75 vs amendment6_collapse.csv: max abs diff 0.0e+00 over 3 seeds
+V1 collapse rates JSRT a1 sigma75 vs a1a2_collapse.csv: max abs diff 0.0e+00 over 3 seeds
+V1 collapse rates JSRT a2 sigma75 vs a1a2_collapse.csv: max abs diff 0.0e+00 over 2 seeds
+V1 collapse rates JSRT a3 sigma75 vs a1a2_collapse.csv: max abs diff 0.0e+00 over 3 seeds
+V1 collapse rates JSRT a4 sigma75 vs a1a2_collapse.csv: max abs diff 0.0e+00 over 3 seeds
+V1 collapse rates JSRT he sigma75 vs r1_controls_collapse.csv: max abs diff 0.0e+00 over 3 seeds
+V1 collapse rates JSRT ee sigma75 vs r1_controls_collapse.csv: max abs diff 0.0e+00 over 3 seeds
+V1 collapse rates JSRT eeaug sigma75 vs r1_controls_collapse.csv: max abs diff 0.0e+00 over 3 seeds
+V1 collapse rates JSRT zerobias sigma75 vs r1_controls_collapse.csv: max abs diff 0.0e+00 over 3 seeds
+V1 collapse rates JSRT heaug sigma75 vs r1d_c2_collapse.csv: max abs diff 0.0e+00 over 3 seeds
+V1 collapse rates DIV2K c0 sigma75 vs r1d_c2_collapse.csv: max abs diff 0.0e+00 over 3 seeds
+V1 collapse rates DIV2K he sigma75 vs r1d_c2_collapse.csv: max abs diff 0.0e+00 over 3 seeds
+V1 collapse rates DIV2K ee sigma75 vs r1d_c2_collapse.csv: max abs diff 0.0e+00 over 3 seeds
+V1 collapse rates LoDoPaB-CT c0 sigma75 vs l0_extension_collapse.csv: max abs diff 0.0e+00 over 5 seeds
+V1 collapse rates LoDoPaB-CT he sigma75 vs l0_extension_collapse.csv: max abs diff 0.0e+00 over 3 seeds
+V1 collapse rates LoDoPaB-CT ee sigma75 vs l0_extension_collapse.csv: max abs diff 0.0e+00 over 3 seeds
+V1 collapse rates LoDoPaB-CT c1 sigma75 vs l0_extension_collapse.csv: max abs diff 3.3e-05 over 5 seeds
+V2 Fisher JSRT H/E vs E/E: scipy 0.1000, hypergeometric sum 0.1000
+V2 Fisher LoDoPaB-CT H/E vs E/E: scipy 0.4000, hypergeometric sum 0.4000
+V2 Fisher JSRT C0 vs A4: scipy 0.1000, hypergeometric sum 0.1000
+V2 Clopper-Pearson 0/3: beta [0.0000, 0.7076], binomtest [0.0000, 0.7076]
+V2 Clopper-Pearson 3/3: beta [0.2924, 1.0000], binomtest [0.2924, 1.0000]
+V2 Clopper-Pearson 2/3: beta [0.0943, 0.9916], binomtest [0.0943, 0.9916]
+V2 Clopper-Pearson 1/5: beta [0.0051, 0.7164], binomtest [0.0051, 0.7164]
+V2 Clopper-Pearson 0/5: beta [0.0000, 0.5218], binomtest [0.0000, 0.5218]
+V1 reproduce confirmatory JSRT H/E - E/E poisson: max abs diff 5.6e-17
+V1 reproduce confirmatory JSRT H/E - E/E speckle: max abs diff 2.8e-17
+V1 reproduce confirmatory JSRT H/E - E/E brightness_brightening: max abs diff 2.2e-16
+V1 reproduce confirmatory JSRT H/E - E/E brightness_darkening: max abs diff 2.2e-16
+V1 reproduce confirmatory JSRT H/E - E/E contrast_increase: max abs diff 4.2e-17
+V1 reproduce confirmatory JSRT H/E - E/E contrast_decrease: max abs diff 2.2e-16
+V1 reproduce confirmatory JSRT H/E - E/E gaussian: max abs diff 8.9e-16
+V1 reproduce confirmatory LoDoPaB-CT H/E - E/E poisson: max abs diff 4.4e-16
+V1 reproduce confirmatory LoDoPaB-CT H/E - E/E speckle: max abs diff 1.1e-16
+V1 reproduce confirmatory LoDoPaB-CT H/E - E/E brightness_brightening: max abs diff 6.9e-17
+V1 reproduce confirmatory LoDoPaB-CT H/E - E/E brightness_darkening: max abs diff 5.6e-17
+V1 reproduce confirmatory LoDoPaB-CT H/E - E/E contrast_increase: max abs diff 7.3e-17
+V1 reproduce confirmatory LoDoPaB-CT H/E - E/E contrast_decrease: max abs diff 5.6e-17
+V1 reproduce confirmatory LoDoPaB-CT H/E - E/E gaussian: max abs diff 4.4e-16
+V1 reproduce confirmatory DIV2K H/E - E/E poisson: max abs diff 0.0e+00
+V1 reproduce confirmatory DIV2K H/E - E/E speckle: max abs diff 2.2e-16
+V1 reproduce confirmatory DIV2K H/E - E/E brightness_brightening: max abs diff 8.3e-17
+V1 reproduce confirmatory DIV2K H/E - E/E brightness_darkening: max abs diff 1.1e-16
+V1 reproduce confirmatory DIV2K H/E - E/E contrast_increase: max abs diff 8.3e-17
+V1 reproduce confirmatory DIV2K H/E - E/E contrast_decrease: max abs diff 6.2e-17
+V1 reproduce confirmatory DIV2K H/E - E/E gaussian: max abs diff 0.0e+00
+V2 hand trapezoid JSRT C0 seed 1001 poisson: 4.934374 vs 4.934374
+secondary below-input rows: 342

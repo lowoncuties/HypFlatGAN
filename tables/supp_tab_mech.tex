@@ -1,0 +1,28 @@
+\begin{table}[!htbp]
+\caption{Nonlinearity Use in C1 and Task Statistics (Post Hoc)}
+\label{tab:supp-mech-m2}\label{tab:supp-mech-m3}
+\centering
+{\footnotesize\itshape (a) Use of the curvature-dependent nonlinearity in C1: mean over the inner convolutions, mean over seeds [range]}\par\smallskip
+{\footnotesize\begin{tabular}{@{}lrll@{}}
+\toprule
+\textbf{Task} & $\sigma$ & \textbf{$s$, 90th percentile} & \textbf{Departure from the flat map}\\
+\midrule
+JSRT & 0 & 0.83 [0.79, 0.90] & 0.53 [0.43, 0.70]\\
+JSRT & 75 & 0.79 [0.72, 0.88] & 0.52 [0.42, 0.69]\\
+LoDoPaB-CT & 0 & 0.79 [0.79, 0.80] & 0.38 [0.37, 0.40]\\
+LoDoPaB-CT & 75 & 0.76 [0.74, 0.77] & 0.37 [0.34, 0.40]\\
+\bottomrule
+\end{tabular}\par}
+\smallskip\parbox{0.95\linewidth}{\scriptsize $s=\sqrt{c}\lVert q\rVert$ is the normalized patch radius of Proposition~1; the departure is the relative difference, after the layer normalization, between the curvature-dependent output of a convolution and its $R\to0$ linearization. The input convolution (linear on both tasks, $s\le0.02$) and the head are excluded.}\par
+\medskip
+{\footnotesize\itshape (b) Task statistics of the diagnostic subset (medians over images)}\par\smallskip
+{\footnotesize\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\textbf{Task} & \textbf{99th pct.} & \textbf{Std} & \textbf{$\sigma_{75}$/range} & \textbf{Near-flat $5\times5$} & \textbf{HF RMS input; target}\\
+\midrule
+JSRT & 255 & 45 & 0.29 & 94\% & 2.4; 2.6\\
+LoDoPaB-CT & 94 & 29 & 0.81 & 39\% & 3.3; 4.7\\
+\bottomrule
+\end{tabular}\par}
+\smallskip\parbox{0.95\linewidth}{\scriptsize Intensities on the 8-bit scale. Range: 1st to 99th percentile. Near-flat: share of $5\times5$ neighborhoods with local standard deviation below 2/255. HF RMS: high-pass root mean square of the condition image and of the target; the LoDoPaB-CT inputs are low-dose reconstructions that already contain noise.}\par
+\end{table}

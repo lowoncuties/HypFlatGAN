@@ -1,0 +1,28 @@
+\begin{table}[!htbp]
+\caption{The $2^3$ Property Design on JSRT: Collapse and Cell Means (Post Hoc Reading)}
+\label{tab:supp-r2-factorial}
+\centering\footnotesize
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+\textbf{Arm} & \textbf{Bias tie} & \textbf{Down-scaling} & \textbf{Calibration} & \textbf{Valid seeds} & \textbf{Collapsed} & \textbf{AUC} & \textbf{PSNR, $\sigma=75$} & \textbf{Clean PSNR}\\
+\midrule
+C0 & $\checkmark$ & $\checkmark$ & $\checkmark$ & 3 & 0 & 5.64 & 19.99 & 33.85\\
+A1 (no bias tie) & -- & $\checkmark$ & $\checkmark$ & 3 & 0 & 4.65 & \textbf{20.03} & 33.02\\
+A2 (no down-scaling) & $\checkmark$ & -- & $\checkmark$ & 2 & 0 & 5.73 & 17.94 & 33.41\\
+A3 (no calibration) & $\checkmark$ & $\checkmark$ & -- & 3 & 0 & 5.08 & 19.52 & 33.41\\
+A12 (calibration only) & -- & -- & $\checkmark$ & 4 & 0 & 7.30 & 16.51 & \textbf{34.65}\\
+A13 (down-scaling only) & -- & $\checkmark$ & -- & 3 & 0 & \textbf{4.47} & 18.61 & 33.05\\
+A23 (bias tie only) & $\checkmark$ & -- & -- & 4 & 2 & 6.12 & 13.20 & 33.19\\
+A4 (none) & -- & -- & -- & 3 & 3 & 7.63 & 8.85 & 33.15\\
+\bottomrule
+\end{tabular}
+\par\smallskip\begin{minipage}{0.95\linewidth}\footnotesize Bold: best cell mean per column (lowest AUC, highest
+PSNR); not a significance claim. C0 on seeds 1001--1003; A12 and A23 on seeds 1001--1006 (1004--1006 added later); invalid runs excluded. Collapse occurred only in the two cells lacking both
+the down-scaling and the calibration (5 of 7 valid seeds) and never in a cell
+with either (0 of 18; descriptive Fisher exact $p=4.0\times10^{-4}$, not a test of a
+prespecified hypothesis, because the rule was read after the data were seen), nor in the five C0 seeds 1004--1008.
+The rule ``collapse if and only if both are absent'' fits 23 of 25 valid seeds. Two added A23 seeds did not collapse, so the rule fails the check fixed before those seeds ran. Rules
+based on one property fit fewer seeds: 17 (calibration), 17 (down-scaling) and 13 of 25 (bias tie). Effects (with the factor minus without,
+unweighted cell means, bootstrap over seeds within cells; b bias tie, d down-scaling, i calibration, bd and di
+interactions; for the AUC negative means less degradation): AUC: b: $-$0.37 [$-$1.06, 0.32]; d: $-$1.73 [$-$2.42, $-$1.04]; i: 0.00 [$-$0.69, 0.68]; bd: 1.17 [0.51, 1.86]; di: 0.36 [$-$0.31, 1.07]; PSNR at $\sigma=75$: b: 1.66 [0.65, 2.68]; d: 5.41 [4.39, 6.38]; i: 3.57 [2.54, 4.58]; bd: $-$1.23 [$-$2.24, $-$0.22]; di: $-$2.63 [$-$3.61, $-$1.60].\end{minipage}
+\end{table}
