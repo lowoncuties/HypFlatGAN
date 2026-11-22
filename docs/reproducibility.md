@@ -1,0 +1,157 @@
+# Reproducibility notes
+
+## 1. Code used by the runs
+
+- `src/hypergan_exp/` is the code the runs executed, reduced to the modules the trainers (`training.phase1`, `training.lodopab_phase1`), the evaluator (`evaluation.phase1`, `evaluation.fastmri_locked`), the reduced form and the data preparation import.
+  - Training modules come from the training code tree.
+  - The evaluation-only modules for fastMRI and locked-test materialization (`evaluation/frozen.py`, `evaluation/fastmri_locked.py`, `data/fastmri_knee_locked.py`, `frozen_test_materialization.py` and their imports) come from the evaluation code tree.
+  - `evaluation/phase1.py`, which evaluated every follow-up run, is identical in both trees.
+- **Only absolute storage paths were changed.** They now read from repository-relative paths or from `HYPERGAN_SHARED_ROOT`. No numerical code was changed.
+- **HyperJAX** (`third_party/hyperjax/`) is the source the runs used.
+  - Its source-tree hash over `src`, `pyproject.toml` and `uv.lock` is `332c5f488440f02f8116e7ca964c8c562b8d63a7430e390d9716aebbf26ac7b8`, the value recorded in every configuration (`software.hyperjax_source_hash`).
+  - The trainer verifies this hash before training; `scripts/train.py` prepares the copy it checks.
+- **Generator options added for the follow-up study** (`model.generator`):
+  - `implementation: hyperjax | reduced`;
+  - `radial_scale_R` (the curvature knob R);
+  - `flat_ablation: none | free_bias | standard_scaling | free_bias_standard_scaling`;
+  - and, in `initialization`, the Kaiming option used by A3, A13 and A23;
+  - `layer_norm_affine` (Euclidean generator only): a learnable per-channel scale and shift after every layer normalization, initialized to the identity (`models/euclidean_affine.py`);
+  - for the R = 2 runs, the bound on `radial_scale_R` is [0, 2] instead of [0, 1];
+  - for the Euclidean baselines (Euclidean generator only, `models/euclidean_controls.py`):
+    - `residual_output`: the standard U-Net returns clip(input + head, 0, 1), with the head initialized to zero, so it is
+      the identity map at initialization;
+    - `feature_down_scaling`: the flat network's fixed input scale (0.1) and normalized-feature factor
+      min(1, m / (sqrt(c) sqrt(C)));
+    - `euclidean_calibration`: every kernel is rescaled so that the mean squared per-pixel norm of a layer's output
+      equals that of its input on the calibration batch of H/E.
+  - With their defaults, the original configurations resolve exactly as before: `tests/test_generator_options.py`
+    loads every shipped configuration and checks that it resolves to itself byte for byte.
+- Code comments and the analysis file names refer to the protocol records in `docs/protocol/` by their record
+  numbers (Section 5 maps them to the paper).
+
+## 2. Environments
+
+| Use | Python | Key packages |
+|---|---|---|
+| Training, evaluation | 3.11.16 | JAX/jaxlib 0.5.3 (CUDA 12), optax 0.2.4, numpy 1.26.4, scipy 1.13.1, pandas 2.2.3, pyarrow 17.0.0, pydantic 2.11.7 |
+| LoDoPaB-CT runs | 3.11.16 | as above plus h5py 3.11.0 |
+| Analyses, figures | 3.11 | `requirements-analysis.txt` (CPU) |
+
+Training ran on single NVIDIA RTX A6000 GPUs in float32. The trainers require exactly one visible CUDA device and stop otherwise; model construction, forward passes and gradients can be checked on a CPU with `tests/`. Wall times (from the trainers' logs):
+- H/E, original implementation: 33.4–33.5 h;
+- C1, reduced form: 4.4 h;
+- C0 and the property arms: 2.4–2.5 h;
+- E/E: 2.5 h.
+
+## 3. Configurations
+
+`configs/runs/<run_id>.yaml` are the resolved configurations the trainers wrote at the start of each run.
+
+Storage prefixes were replaced as follows:
+- the local data root → `data/raw/`;
+- the shared manifest root → `data/manifests/`;
+- derived fastMRI data → `data/derived/`;
+- other shared paths → `shared/`.
+
+The `config_hash` stored with a run was computed with the original paths, so it differs from a hash of the edited file. All other fields are unchanged.
+
+## 4. Statistics
+
+- **Robustness measure.** The degradation AUC is the trapezoidal area of the PSNR lost relative to the clean input, over the noise levels σ ∈ {5, 10, 15, 25, 35, 50, 75} (8-bit scale), placed at j/7.
+- **Intervals.** Paired crossed bootstrap with 10,000 replicates over test units and seeds. The bootstrap random streams are derived from fixed names, so reruns reproduce the shipped tables bit for bit. The seed-level random-effects interval is reported next to it. Unpaired designs use `analysis/r2_sensitivity/crossed_unpaired.py`.
+- **Collapse.** A seed collapses when more than half of the test units fall below the noisy input's PSNR at σ = 75 (LoDoPaB-CT: fixed 5-slice-per-patient sample, replicate 0). Counts have exact Clopper–Pearson bounds.
+- **Validity.** A run is valid when its clean PSNR exceeds that of the identity map. Invalid runs are reported and excluded.
+
+### Learning-rate selection of the standard U-Net
+
+The standard U-Net's learning rate was chosen before its main runs, on training data only:
+- `data/manifests/jsrt_bone/a10_lr_tuning_fold0_v1.parquet` splits the 191 training radiographs into 153 for training
+  and 38 for validation, stratified, with a fixed seed; `analysis/euclidean_baselines/make_tuning_split.py` rebuilds it
+  byte for byte from the training manifest.
+- One tuning run per candidate (0.3, 1 and 3 times the E/E rate) was scored by its mean clean PSNR on the 38
+  validation radiographs; candidates not above the identity map were excluded. The record is
+  `results/euclidean_baselines/lr_selection.json`, the tuning runs' validation outputs are next to it, and
+  `analysis/euclidean_baselines/select_learning_rate.py` applies the rule to them (0.3 times was selected).
+
+## 5. Protocol records
+
+`docs/protocol/original_comparison/` holds the evaluation plan and the statistical analysis plan of the 28-model comparison.
+
+`docs/protocol/followup/` holds the follow-up protocol, its amendments and the deviation log. Each record was written,
+with its timestamp, before the runs it governs; only host names, local paths and the name of the internal study log
+were replaced. The records map to the blocks of runs as follows (`protocol/study_history.md`, Section 11, lists
+the blocks with their readings and outcomes; Supplementary Table S6 groups them into sets):
+
+| Record | Blocks |
+|---|---|
+| `r1_jsrt_noise_augmentation_control_v1.md` | noise augmentation: E/E+aug |
+| `r1_jsrt_biasfree_control_v1.md` | zero-bias control |
+| `r1c_flat_endpoint_radial_sweep_v1.md` | flat network C0 (JSRT, DIV2K), C1 as implementation check; its Section 7 (record 1): augmented retrained generator C1+aug |
+| `r1c_amendment2_ingredient_ablation.md` | ablations A1, A2 |
+| `r1c_amendment3_lodopab_flat.md` | flat network on CT: C0 vs H/E |
+| `r1c_amendment4_lodopab_extra_seeds.md` | more CT seeds |
+| `r1c_amendment5_reinstate_a2.md` | A2 reinstated |
+| `r1c_amendment6_c1_seeds_and_init.md` | trainer and initialization: C1 seeds, A3, A4 |
+| `r1c_amendment7_r2_runs.md` | curvature on CT in the same implementation; more JSRT seeds; no adversarial term; one property kept (A12, A13, A23); half knob C0.5 |
+| `r1c_amendment9_revision_controls.md` | higher curvature (R = 2); affine normalization; property rule (more A12, A23 seeds) |
+| `r1c_amendment10_euclidean_baselines.md` | standard U-Net with learning-rate selection; E/E + down-scaling; E/E + calibrated initialization; more E/E, E/E+aug and CT E/E seeds |
+| `r1c_deviations.md` | deviations from the written plans (`protocol/study_history.md`, Section 2) |
+
+No record numbered 8 was issued.
+
+The follow-up is exploratory. Each block's readings were fixed before its runs, but blocks were added after interim results on the same test sets; the records state what had been seen when each was written.
+
+`protocol/study_history.md` holds the account of the study that the supplement gives only in brief: how the blocks
+were added, the deviations with their timing and reasons, the acceptance of the reduced-form trainer, the zero-bias
+control, stalled starts, and the Euclidean generators added after the main results.
+
+## 6. Generated tables and figures
+
+| Paper | File in `tables/` or `figures/out/` | Generator in `figures/` |
+|---|---|---|
+| Tables II, III, IV, V | `tab_arms.tex`, `tab_rules.tex`, `tab_contrasts.tex`, `tab_properties.tex` | `make_main_tables.py` |
+| Fig. 2 | `fig_noise_curves.pdf` | `make_fig_noise_curves.py` |
+| Supplementary Fig. S1 | `fig_lodopab_seeds.pdf` | `make_figures_tnnls.py` |
+| Table S4 | `supp_tab_lr_selection.tex` | `make_supplement_assembled.py` |
+| Table S6, last four rows | `supp_tab_sets_euclid.tex` | `make_supplement_assembled.py` |
+| Table S7 | `supp_tab_levels.tex`, `supp_tab_r2_levels.tex`, `supp_tab_r2_clip.tex` | `make_supplement_tables.py`, `make_supplement_round2.py` |
+| Table S8 | `supp_tab_arms.tex` | `make_supplement_assembled.py` |
+| Tables S9, S10, S11 | `supp_tab_seeds_jsrt.tex`, `supp_tab_seeds_jsrt_a7.tex`, `supp_tab_seeds_lodopab.tex` | `make_supplement_tables.py` |
+| Table S12 | `supp_tab_comparisons_all.tex` | `make_supplement_assembled.py` (from `supp_tab_comparisons.tex` and `supp_tab_sens_delta.tex`) |
+| Table S13 | `supp_tab_r2_factorial.tex` | `make_supplement_round2.py` |
+| Tables S14, S15, S16 | `supp_tab_euclid_seeds.tex`, `supp_tab_euclid_more.tex`, `supp_tab_euclid_comp.tex` | `make_euclidean_tables.py`, cut out by `make_supplement_assembled.py` |
+| Tables S17, S18, S19, S20 | `supp_tab_sens_delta.tex`, `supp_tab_sens_collapse.tex`, `supp_tab_sens_secondary.tex`, `supp_tab_sens_bone.tex` | `make_supplement_sensitivity.py` |
+| Table S21 | `supp_tab_r2_key.tex` | `make_supplement_round2.py` |
+| Table S22 | `supp_tab_mech_transfer.tex`, `supp_tab_r2_holm.tex` | `make_supplement_mechanism.py`, `make_supplement_round2.py` |
+| Table S23 | `supp_tab_mech.tex` | `make_supplement_mechanism.py` |
+| Table S24 | `supp_tab_stuck.tex` | `make_supplement_tables.py` |
+
+- Tables S1–S3 and S5 are written by hand in the supplement (data, arm definitions, training settings, numerical checks).
+- `supp_tab_sens_numbers.tex` and `supp_euclid_numbers.tex` define the numbers that the supplement's text quotes.
+- `supp_s_euclid.tex`, `supp_tab_blocks_euclid.tex` and `supp_tab_comparisons.tex` are intermediate files that `make_supplement_assembled.py` reads.
+- `make_complete_tables.py` writes the complete arm summary and comparison rows (`glance_summary.csv`, `keycomp_rows.csv`) from which the main-text and supplement tables select.
+- The figure PDFs are written without a creation date, so reruns reproduce them.
+
+## 7. Analyses that need checkpoints or predictions
+
+`analysis/reproduce_paper.py` needs only the per-run metrics. The following analyses also need trained checkpoints, stored predictions or raw data. Their outputs ship in the repository, and their scripts are included for completeness:
+
+| Analysis | Script | Needs |
+|---|---|---|
+| Per-image failure-mode table of the original comparison | `analysis/failure_modes_extract.py` | evaluation outputs of the 28 runs |
+| Secondary-corruption inputs | `analysis/r2_sensitivity/server_secondary_inputs.py` | evaluation outputs |
+| Bone-region residual | `analysis/r2_bone_metric/server_bone_metric.py` | stored JSRT predictions and data |
+| Noise transfer, nonlinearity use, task statistics | `analysis/r2_mechanism/scripts/` | checkpoints, data |
+| Bias magnitude | `analysis/bias_magnitude/scripts/` | checkpoints |
+| Stalled starts | `analysis/stalled_starts/scan_saturated_starts_v2.py` | the runs' `training_log.jsonl` |
+
+Set `HYPERGAN_SHARED_ROOT` to a folder with:
+- `evaluation/original_comparison/<run_id>/artifacts/`;
+- `evaluation/followup/<run_id>/artifacts/`;
+- the training folders of the runs.
+
+## 8. Archive
+
+The per-run test metrics, training logs, environment and provenance records, and checkpoints are too large for this repository.
+- Archive DOI: [added after review].
+- `data/metrics_SHA256SUMS.txt` lists the SHA-256 of the 120 metric files the analyses read.

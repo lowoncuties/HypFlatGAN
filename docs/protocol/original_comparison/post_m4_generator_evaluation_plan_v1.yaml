@@ -1,0 +1,119 @@
+schema: hypergan-post-m4-generator-evaluation-plan-v1
+status: FROZEN_BEFORE_TRAINING_AND_LOCKED_TEST_ACCESS
+protocol_version: 1.0.0
+governing_amendment: 0022-post-m4-generator-focused-confirmation
+scope: generator_focused_core_plus_fastmri
+frozen_at_utc: '2026-10-14T17:27:24Z'
+review:
+  reviewer_identity: Luke
+  reviewer_role: MLE
+  project_owner_approval: true
+  implementation_basis: user_reported_completed_review
+test_boundary:
+  locked_test_payload_accessed: false
+  test_evaluation_performed: false
+  model_selection_from_test_outcomes: prohibited
+  one_shot_evaluation_per_training: true
+comparison:
+  reference_model: ee
+  candidate_model: he
+  effect_label: H/E minus E/E
+  discriminator_geometry_both_arms: euclidean
+  discriminator_head_both_arms: euclidean_linear
+  checkpoint_policy: terminal_ema_at_100000_updates
+datasets:
+  div2k:
+    seeds: [1001, 1002, 1003]
+    independent_unit: original_image
+    expected_test_independent_units: 100
+    corruption_profile: paper
+    primary_corruption_axis: gaussian
+  jsrt_bone:
+    seeds: [1001, 1002, 1003]
+    independent_unit: original_radiograph
+    expected_test_independent_units: 50
+    corruption_profile: paper
+    primary_corruption_axis: gaussian
+  lodopab_ct_exploratory:
+    seeds: [1001, 1002, 1003]
+    independent_unit: patient
+    expected_test_independent_units: 60
+    nested_unit: slice
+    nested_aggregation: mean_within_patient_before_inference
+    sensitivity_aggregation: median_within_patient
+    corruption_profile: paper
+    primary_corruption_axis: gaussian
+  fastmri:
+    seeds: [2001, 2002, 2003, 2004, 2005]
+    independent_unit: volume
+    nested_unit: slice
+    nested_aggregation: mean_within_volume_before_inference
+    patient_disjoint_claim: false
+    corruption_profile: fastmri_rician
+    primary_corruption_axis: rician
+evaluation:
+  data_range: 1.0
+  tile_size: 256
+  tile_overlap: 128
+  stochastic_replicates_nonzero_severity: 5
+  deterministic_replicates_zero_severity: 1
+  save_predictions: true
+  primary_metric: psnr
+  required_secondary_metrics:
+    - ssim
+    - ms_ssim
+    - mae
+    - sobel_mae
+  qualified_secondary_metrics:
+    - lpips
+  core_corruption_profiles:
+    gaussian_sigma_8bit: [0, 5, 10, 15, 25, 35, 50, 75]
+    poisson_peak: [256, 128, 64, 32, 16, 8]
+    speckle_sigma: [0.02, 0.05, 0.10, 0.20, 0.30]
+    brightness_darkening_factor: [1.0, 0.80, 0.65, 0.50]
+    brightness_brightening_factor: [1.0, 1.20, 1.35, 1.50]
+    contrast_decrease_factor: [1.0, 0.80, 0.65, 0.50]
+    contrast_increase_factor: [1.0, 1.20, 1.35, 1.50]
+  fastmri_rician_sigma_8bit: [0, 5, 10, 15, 25, 35, 50]
+primary_endpoints:
+  clean_psnr:
+    effect_definition: mean_psnr_he_minus_mean_psnr_ee_db
+    noninferiority_margin_db: -0.20
+    support_rule: bootstrap_ci95_lower_bound_greater_than_margin
+  normalized_clean_relative_psnr_degradation_auc:
+    effect_definition: degradation_auc_ee_minus_degradation_auc_he
+    direction: positive_favors_he
+    support_rule: bootstrap_ci95_lower_bound_greater_than_zero
+aggregation:
+  corruption_replicates: mean_within_independent_unit_seed_severity
+  slices: mean_within_patient_or_volume_seed_severity
+  training_seeds: crossed_random_factor
+  independent_units: crossed_random_factor
+  datasets: report_separately_no_pooled_primary_claim
+inference:
+  procedure: paired_crossed_seed_independent_unit_bootstrap
+  bootstrap_replicates: 10000
+  bootstrap_seed: 314159
+  preserve_model_pairing: true
+  shared_independent_unit_draw_across_sampled_seeds: true
+  confidence_interval: percentile_95
+  point_estimate: complete_seed_by_independent_unit_mean
+  multiplicity: no_within_dataset_candidate_family_only_one_candidate
+failure_policy:
+  all_launched_seeds_reported: true
+  failed_runs_retained: true
+  no_metric_outlier_exclusion: true
+  technical_exclusions_only_if_predeclared_and_proven: true
+  no_replacement_seed_after_outcome_observation: true
+qualitative_selection:
+  - median_by_primary_metric
+  - worst_decile_by_primary_metric
+  - largest_ee_he_disagreement
+  - largest_anatomy_or_edge_metric_degradation
+  - largest_boundary_saturation_diagnostic
+claim_boundary:
+  - benchmark_bounded_generator_side_poincare_effects_only
+  - no_general_advantage_claim_for_hyperbolic_discriminators
+  - no_clinical_utility_claim
+  - no_prospective_mri_acceleration_claim
+  - no_patient_level_fastmri_generalization_claim
