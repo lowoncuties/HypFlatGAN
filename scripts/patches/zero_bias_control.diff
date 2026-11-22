@@ -1,0 +1,43 @@
+diff -ru a/src/hypergan_exp/phase1_config.py b/src/hypergan_exp/phase1_config.py
+--- a/src/hypergan_exp/phase1_config.py
++++ b/src/hypergan_exp/phase1_config.py
+@@ -43,6 +43,7 @@
+ 
+ 
+ class Phase1GeneratorConfig(_StrictModel):
++    bias_free: bool = False  # Follow-up R1-B: constrain all generator biases to zero.
+     geometry: Literal["euclidean", "poincare"]
+     initialization: Literal["kaiming", "poincare_kaiming", "newton_scaled_kaiming"]
+     calibration_batch_size: int = Field(ge=0)
+diff -ru a/src/hypergan_exp/training/phase1_step.py b/src/hypergan_exp/training/phase1_step.py
+--- a/src/hypergan_exp/training/phase1_step.py
++++ b/src/hypergan_exp/training/phase1_step.py
+@@ -143,12 +143,23 @@
+ def _optimizers(
+     config: Phase1Config,
+ ) -> tuple[optax.GradientTransformation, optax.GradientTransformation]:
++    generator_adam = optax.adam(
++        config.optimizer.learning_rate_generator,
++        b1=config.optimizer.beta1,
++        b2=config.optimizer.beta2,
++    )
++    if config.model.generator.bias_free:
++        # Follow-up R1-B: keep every generator bias exactly at its zero initialization.
++        def _bias_mask(params):
++            return jax.tree_util.tree_map_with_path(
++                lambda path, _: jax.tree_util.keystr(path).endswith(".bias"), params
++            )
++
++        generator_adam = optax.chain(
++            optax.masked(optax.set_to_zero(), _bias_mask), generator_adam
++        )
+     return (
+-        optax.adam(
+-            config.optimizer.learning_rate_generator,
+-            b1=config.optimizer.beta1,
+-            b2=config.optimizer.beta2,
+-        ),
++        generator_adam,
+         optax.adam(
+             config.optimizer.learning_rate_discriminator,
+             b1=config.optimizer.beta1,

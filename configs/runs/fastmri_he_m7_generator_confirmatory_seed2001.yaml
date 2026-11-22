@@ -1,0 +1,93 @@
+protocol:
+  name: pattern_recognition_hypergan
+  version: 1.0.0
+  mode: confirmatory
+software:
+  hyperjax_version: 0.1.0.dev0
+  hyperjax_commit: e6bf3aa54412d6089562c86822fbc5955af8f002
+  hyperjax_source_hash: 332c5f488440f02f8116e7ca964c8c562b8d63a7430e390d9716aebbf26ac7b8
+  dirty_worktree_allowed: false
+experiment:
+  id: fastmri_he_m7_generator_confirmatory_seed2001
+  dataset: fastmri
+  model_id: he
+  seed: 2001
+  precision: float32
+  devices: 1
+data:
+  root: data/derived/fastmri_knee_development_v1
+  manifest: data/manifests/fastmri_knee_development_v2/development_manifest.parquet
+  crop_size: 256
+  channels: 1
+  fold: null
+  gaussian_sigma_max_8bit: 0.0
+model:
+  generator:
+    geometry: poincare
+    initialization: newton_scaled_kaiming
+    calibration_batch_size: 8
+    calibration_max_steps: 8
+    features:
+    - 32
+    - 64
+    - 128
+    - 256
+    - 256
+    kernel_size: 3
+    activation: relu
+    curvature: 0.1
+    max_radial_argument: 1.0
+    input_tangent_scale: 0.1
+    weight_scale: 1.4142135623730951
+    offset_scale: 0.0
+  discriminator:
+    geometry: euclidean
+    head: euclidean_linear
+    features:
+    - 64
+    - 128
+    - 256
+    - 512
+    strides:
+    - 2
+    - 2
+    - 2
+    - 1
+    kernel_size: 4
+    score_kernel_size: 4
+    curvature: 0.1
+    max_radial_argument: 1.0
+    input_tangent_scale: 0.1
+    weight_scale: 0.25
+    offset_scale: 0.0
+    transfer_policy: preserve_origin_distance
+    r1_gamma: 0.0
+    r1_interval: 16
+    spectral_norm_target: null
+    spectral_norm_power_iterations: 16
+loss:
+  adversarial: hinge
+  lambda_adversarial: 1.0
+  lambda_reconstruction: 100.0
+  lambda_gradient: 0.0
+optimizer:
+  learning_rate_generator: 0.0002
+  learning_rate_discriminator: 0.0002
+  beta1: 0.5
+  beta2: 0.999
+training:
+  batch_size: 8
+  microbatch_size: 2
+  reconstruction_warmup_updates: 5000
+  adversarial_updates: 95000
+  log_interval: 200
+  checkpoint_interval: 5000
+  ema_decay: 0.999
+loader:
+  decode_workers: 24
+  host_prefetch_batches: 32
+  device_prefetch_batches: 4
+  cache_decoded_images: true
+runtime:
+  required_backend: gpu
+  required_device_substring: NVIDIA RTX A6000
