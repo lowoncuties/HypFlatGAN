@@ -1,0 +1,33 @@
+task,arm,configuration,runs,valid,total,collapsed,auc,p75,clean,planned,table,block,contrast,n,estimate,boot_lo,boot_hi,re_lo,re_hi,verdict
+jsrt_bone,E/E,Euclidean generator,"P, A$^a$",7.0000,8.0000,6.0000,9.7057,6.1137,32.9718,8.0000,II,,,,,,,,,
+jsrt_bone,H/E,hyperbolic generator,P,3.0000,3.0000,0.0000,6.1189,18.3366,34.0484,3.0000,II,,,,,,,,,
+jsrt_bone,C1,"H/E retrained in reduced form, knob $R=1$","F, A",7.0000,8.0000,1.0000,7.0540,15.8854,34.5342,8.0000,II,,,,,,,,,
+jsrt_bone,C0,"flat network, knob $R=0$","F, A",8.0000,8.0000,0.0000,5.5151,19.7294,33.8398,8.0000,II,,,,,,,,,
+jsrt_bone,E/E+scal.,E/E with the feature down-scaling of C0,A,5.0000,5.0000,0.0000,5.2874,16.9129,33.3096,5.0000,II,,,,,,,,,
+jsrt_bone,E/E (std.),"standard U-Net: affine normalization, residual output, tuned rate",A,5.0000,5.0000,0.0000,11.8925,12.7140,34.9515,5.0000,II,,,,,,,,,
+jsrt_bone,E/E+aug,E/E trained with Gaussian noise,"F, A",8.0000,8.0000,0.0000,1.7699,23.4875,33.7387,8.0000,II,,,,,,,,,
+jsrt_bone,C1+aug,C1 trained with Gaussian noise,A,3.0000,3.0000,0.0000,1.5949,25.1774,33.3669,3.0000,II,,,,,,,,,
+lodopab_ct_exploratory,E/E,Euclidean generator,"P, A",8.0000,8.0000,4.0000,11.8454,11.1020,34.8325,8.0000,II,,,,,,,,,
+lodopab_ct_exploratory,H/E,hyperbolic generator,P,3.0000,3.0000,0.0000,7.5919,16.3221,35.4481,3.0000,II,,,,,,,,,
+lodopab_ct_exploratory,C1,"H/E retrained in reduced form, knob $R=1$",A,5.0000,6.0000,0.0000,6.9431,18.3253,35.3922,6.0000,II,,,,,,,,,
+lodopab_ct_exploratory,C0,"flat network, knob $R=0$",A,5.0000,5.0000,1.0000,8.8240,14.7207,35.3712,5.0000,II,,,,,,,,,
+,,,,,,,,,,,III,"Curvature, bone suppression",C0 vs H/E,3,0.4804,0.0743,1.1874,-1.0865,2.0473,retained
+,,,,,,,,,,,III,"Curvature, bone suppression",C0 vs C1,7,1.3952,0.3326,2.5156,-0.0880,2.8785,retained
+,,,,,,,,,,,III,"Curvature, bone suppression",C1 vs H/E,3,0.2681,-0.1051,0.6054,-0.6433,1.1795,equivalent
+,,,,,,,,,,,III,"Curvature, low-dose CT (exploratory)",C0 vs H/E,3,-1.4849,-3.3383,0.0842,-5.8072,2.8373,inconclusive
+,,,,,,,,,,,III,"Curvature, low-dose CT (exploratory)",C0 vs C1,5+5,-1.8809,-3.2641,-0.5636,-3.6739,-0.0878,C1 more robust$^a$
+,,,,,,,,,,,III,"Euclidean generators, bone suppression",C0 vs E/E,7,4.1169,3.5694,4.6507,3.4228,4.8111,--
+,,,,,,,,,,,III,"Euclidean generators, bone suppression",E/E+scal.\ vs E/E,5,4.3439,3.3946,5.3379,2.8073,5.8805,robust
+,,,,,,,,,,,III,"Euclidean generators, bone suppression",E/E+scal.\ vs C0,5,0.3277,-0.6002,1.4252,-1.3047,1.9602,--
+,,,,,,,,,,,III,"Euclidean generators, bone suppression",E/E (std.) vs C0,5,-6.2774,-7.2882,-5.2831,-7.6890,-4.8658,--
+,,,,,,,,,,,III,"Controls, bone suppression","C0 vs E/E, $L_1$ only",3,1.4661,0.6399,2.6279,-1.1781,4.1104,--$^b$
+,,,,,,,,,,,III,"Controls, bone suppression",E/E (aff.) vs C0,3,-4.5901,-5.2312,-3.8134,-6.3673,-2.8129,--$^b$
+,,,,,,,,,,,III,"Controls, bone suppression",C1+aug vs E/E+aug,3,0.0840,-0.3267,0.5237,-1.0126,1.1806,equivalent
+,C0,,,3.0000,3.0000,0.0000,,,,,IV,,,,,,,,,--
+,A1,,,3.0000,3.0000,0.0000,,,,,IV,,,,0.9876,,,,,retained$^a$
+,A2,,,2.0000,3.0000,0.0000,,,,,IV,,,,0.1607,,,,,retained$^a$
+,A3,,,3.0000,3.0000,0.0000,,,,,IV,,,,0.5570,,,,,retained$^a$
+,A12,,,4.0000,6.0000,0.0000,,,,,IV,,,,-1.4406,,,,,inconclusive
+,A13,,,3.0000,3.0000,0.0000,,,,,IV,,,,1.1647,,,,,retained$^b$
+,A23,,,4.0000,6.0000,2.0000,,,,,IV,,,,-0.7541,,,,,lost
+,A4,,,3.0000,3.0000,3.0000,,,,,IV,,,,-1.9873,,,,,lost$^c$

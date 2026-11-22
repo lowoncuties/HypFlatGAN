@@ -1,0 +1,206 @@
+\section{Euclidean Generators Added Later}\label{supp:euclid}
+
+These arms were added after all main results were known and test two questions: does a
+standard, tuned Euclidean U-Net also collapse, and does a single property of the flat network make the Euclidean
+generator robust? The designs, the learning-rate selection and the readings below were fixed before any of the runs.
+The arms are exploratory, like the follow-up study, and every earlier reading is unchanged. All three use the
+original trainer and configuration of E/E (data, update budget, optimizer, losses, discriminator, moving average and
+evaluator), with only the stated changes. The validity rule of Section~\ref{supp:protocol} applies to every run.
+
+\subsection{Arms}
+
+\emph{Standard Euclidean U-Net, E/E (std.).} E/E with affine layer normalization (learnable per-channel scale and
+shift, initialized to the identity) and a global residual output: the generator returns its input plus the output of
+the head, clipped to $[0,1]$, instead of a sigmoid of the head. The head kernel and bias start at zero, so the
+generator is the identity map at initialization. Everything else (Kaiming initialization, zero biases, ReLU, average
+pooling, bilinear upsampling, skip concatenation) is as in E/E.
+
+\emph{E/E with the feature down-scaling, E/E+scal.} The input is multiplied by 0.1 and the output of every layer
+normalization with $C$ channels by $\min(1, m/(\sqrt{c}\sqrt{C}))$ with $c=0.1$ and $m=1$, the constants by which
+the flat network scales its input and normalized features (Proposition~3 of the main text; 0.559, 0.395, 0.280, 0.198 and 0.140 for
+$C=32$, 64, 128, 256 and 512). These are exactly the two factors that ablation A2 removes from the flat network.
+Before training, the scaled layer normalization was checked to equal the capped tangent normalization of the
+hyperbolic code for every width (maximum difference 0.0).
+
+\emph{E/E with the calibrated initialization, E/E+calib.} The Euclidean counterpart of the calibrated
+initialization of the hyperbolic generator: each convolution kernel and the head kernel are multiplied by the factor
+that makes the mean squared per-pixel norm of the layer's output equal that of its input, on the calibration batch of the hyperbolic generator (eight training crops,
+the same calibration seed). With zero biases a Euclidean convolution is linear in this factor, which therefore has a
+closed form; a bisection gave the same factors (relative difference below $5\times10^{-7}$).
+
+\subsection{Learning-Rate Selection for the Standard U-Net}
+
+The learning rate was chosen on training data only. Within each stratum of the training set, the radiographs were
+sorted by identifier, shuffled with a fixed seed, and the first 20\% held out: 38
+validation and 153 training radiographs. The test set was not used. Three candidates, $\times$0.3, $\times$1
+and $\times$3 of the E/E learning rate (generator and discriminator together: $6\times10^{-5}$, $2\times10^{-4}$
+and $6\times10^{-4}$), were trained with one seed each on the 153 radiographs for the full schedule and evaluated on
+clean validation images. The rule, fixed in advance: take the highest mean validation PSNR; exclude a candidate at or
+below the identity map on the validation images; treat differences below 0.05~dB as ties, broken in favor of
+$\times$1, then of the smaller rate. The candidates reached 34.97, 34.31 and
+33.19~dB (identity map 32.46~dB), so $\times$0.3 ($6\times10^{-5}$) was
+selected. The five main runs used it on the full training set of 191 radiographs.
+
+\subsection{Readings Fixed Before the Runs}
+
+\emph{E/E (std.)}: collapse in at least two of five valid seeds reads ``also collapses'', in none ``does not
+collapse'', otherwise inconclusive. \emph{E/E+scal.\ and E/E+calib.}: no collapse in five valid seeds and a
+bootstrap interval against E/E entirely above $+\delta$ ($\delta=1.9$~dB, so the arm keeps at least half of the
+hyperbolic advantage over E/E) read ``the property gives the Euclidean generator the robustness''; collapse in at
+least two of five reads ``it does not''; otherwise inconclusive; invalid runs are not replaced. Comparisons with
+E/E pair the shared seeds (1001--1005 for E/E (std.) and E/E+scal.), with and without the original E/E seed below the
+identity map (Table~\ref{tab:supp-euclid-comp}).
+
+\subsection{Results}
+
+\emph{The standard U-Net did not collapse but was far less robust than the flat network.} No seed
+collapsed (0 of 5), so the reading is \emph{does not collapse}. It fit clean images better than any other
+Euclidean arm (34.60 to 35.18~dB, 1.96~dB above E/E). On the primary
+measure it lost more PSNR to noise than E/E ($-$2.26~dB [$-$3.13, $-$1.41] ($-$3.44, $-$1.08)); in absolute PSNR under noise it was not shown to differ
+from E/E (mean PSNR +0.09~dB [$-$0.79, 1.03] ($-$1.37, 1.54)), so its larger loss partly reflects its higher clean PSNR. Against the flat network
+it was far less robust on every measure: AUC $-$6.28~dB [$-$7.29, $-$5.28] ($-$7.69, $-$4.87); mean PSNR 21.5~dB against
+27.3~dB ($-$5.83~dB [$-$6.29, $-$5.38] ($-$6.40, $-$5.26)). At $\sigma=75$ its output scored 12.7~dB, just above the
+noisy input (12.5~dB; Table~\ref{tab:supp-euclid-seeds}): the residual path keeps the output close to the
+input, so at $\sigma=75$ no output fell below it, but little of the strong noise was removed. The collapse as
+defined here is thus tied to the non-residual Euclidean design; the learning rate also differs from that of E/E
+(affine), so their roles are not separated. The robustness advantage of the flat and hyperbolic networks held against
+this standard, tuned U-Net.
+
+\emph{The down-scaling alone made the Euclidean generator robust.} No valid seed of E/E+scal.\ collapsed (0 of 5), and it degraded less than E/E (+4.34~dB [3.39, 5.34] (2.81, 5.88)); the bootstrap interval lies above $+\delta$, so the reading fixed in advance applies: \emph{the down-scaling gives the Euclidean generator the robustness} (the random-effects interval agrees). (Three original E/E seeds: +5.02~dB [3.73, 5.85] (2.21, 7.84).) Against the flat network C0 it stayed within the margin under both intervals and was not shown to differ: AUC +0.33~dB [$-$0.60, 1.43] ($-$1.30, 1.96); mean PSNR $-$0.45~dB [$-$1.14, 0.24] ($-$1.55, 0.65). Its clean PSNR was 0.62~dB lower than C0's in point estimate (bootstrap [$-$1.44, 0.13]), and its mean PSNR at $\sigma=75$ was 16.9~dB against 19.7~dB for C0 (means over seeds).
+
+\emph{The calibrated initialization: inconclusive.} Three of five seeds are valid
+(seed 1003 did not train, with 10.21~dB at every level; seed 1004 fit clean images below the identity map); none collapsed, E/E+calib.\ degraded less than E/E (+4.45~dB [3.45, 5.51] (1.88, 7.03)) and was not shown to differ
+from C0 (+0.31~dB [$-$0.69, 2.08] ($-$3.73, 4.34)). With fewer than five valid seeds the reading is \emph{inconclusive}.
+
+\subsection{More Seeds for the Original Euclidean Arms}\label{supp:euclid-more}
+
+Five seeds each were added to E/E and E/E+aug (JSRT) and to E/E (LoDoPaB-CT) with the original configurations, and pooled with the original seeds because the re-evaluated seed-1001 checkpoints reproduced the stored per-image PSNR (largest difference 0.0~dB), the condition fixed for pooling (Table~\ref{tab:supp-euclid-more}). E/E collapsed in 6 of 7 seeds (exact 95\% interval 0.42 to 1.00) on bone suppression (5 of 6 without seed 1001) and in 4 of 8 seeds (exact 95\% interval 0.16 to 0.84) on low-dose CT, E/E+aug in 0 of 8; pooled over both tasks, E/E collapsed in 10 of 15 seeds and H/E in 0 of 6 (Fisher exact $p=0.012$; 0.014 without seed 1001; descriptive). Contrasts with C0: Table~\ref{tab:supp-euclid-comp}.
+
+\begin{table}[!htbp]
+\caption{Standard and Property-Augmented Euclidean Generators on Bone Suppression: Per Seed}\label{tab:supp-euclid-seeds}
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+\textbf{Arm} & \textbf{Seed} & \textbf{Clean} & \textbf{Below input} & \textbf{Coll.} & \textbf{AUC} & \textbf{PSNR, $\sigma=75$} & \textbf{Mean PSNR}\\
+\midrule
+E/E (std.) & 1001 & 34.60 & 0.00 & no & 11.44 & 13.0 & 21.62\\
+ & 1002 & 34.90 & 0.00 & no & 11.83 & 12.7 & 21.49\\
+ & 1003 & 34.96 & 0.00 & no & 11.85 & 12.6 & 21.52\\
+ & 1004 & 35.12 & 0.00 & no & 12.27 & 12.6 & 21.24\\
+ & 1005 & 35.18 & 0.00 & no & 12.09 & 12.6 & 21.48\\
+\addlinespace
+E/E+scal. & 1001 & 33.01 & 0.00 & no & 4.52 & 18.0 & 27.41\\
+ & 1002 & 33.27 & 0.00 & no & 4.77 & 17.6 & 27.39\\
+ & 1003 & 33.70 & 0.00 & no & 5.51 & 18.5 & 27.11\\
+ & 1004 & 33.37 & 0.00 & no & 6.30 & 15.0 & 25.77\\
+ & 1005 & 33.19 & 0.00 & no & 5.34 & 15.4 & 26.58\\
+\addlinespace
+E/E+calib. & 1001 & 33.34 & 0.00 & no & 5.79 & 17.4 & 26.42\\
+ & 1002 & 33.54 & 0.00 & no & 4.95 & 18.3 & 27.51\\
+ & 1003 & 10.21 & 1.00 & invalid & 0.00 & 10.2 & 10.21\\
+ & 1004 & 32.41 & 0.00 & invalid & 3.13 & 19.4 & 28.34\\
+ & 1005 & 32.69 & 0.00 & no & 5.12 & 18.1 & 26.53\\
+\midrule
+C0 (mean) & 1001--1008 & 33.84 & -- & 0/8 & 5.52 & 19.7 & 27.32\\
+\bottomrule
+\end{tabular}\\[3pt]
+\parbox{0.95\linewidth}{\scriptsize Bone suppression (JSRT), Gaussian noise; PSNR in dB. Clean: clean test PSNR; the identity map gives 32.58~dB, and a run at or below it is invalid (excluded, not replaced). Below input: fraction of test images whose output is worse than the noisy input at $\sigma=75$; Coll.: collapsed (fraction above 0.5). AUC: degradation AUC, levels spaced $j/7$ (smaller is more robust). Mean PSNR: mean absolute PSNR over $\sigma>0$. E/E+calib.: seed 1003 did not train, with 10.21~dB at every level; seed 1004 fit clean images below the identity map.}
+\end{table}
+
+\begin{table}[!htbp]
+\caption{Euclidean Generators Added Later: Comparisons}\label{tab:supp-euclid-comp}
+\centering\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{X vs Y} & \textbf{$n$} & \textbf{Measure} & \textbf{Est.} & \textbf{Bootstrap 95\%} & \textbf{Random eff.\ 95\%} & \textbf{$\sigma/75$}\\
+\midrule
+E/E (std.) vs E/E & 5 & AUC & $-$2.26 & [$-$3.13, $-$1.41] & [$-$3.44, $-$1.08] & $-$0.38\\
+ &  & Mean PSNR & +0.09 & [$-$0.79, 1.03] & [$-$1.37, 1.54] & \\
+ &  & Clean & +1.96 & [1.49, 2.45] & [1.40, 2.51] & \\
+E/E (std.) vs E/E, valid seeds & 4 & AUC & $-$2.52 & [$-$3.36, $-$1.63] & [$-$3.86, $-$1.17] & $-$0.91\\
+ &  & Mean PSNR & $-$0.32 & [$-$0.97, 0.47] & [$-$1.69, 1.05] & \\
+ &  & Clean & +1.86 & [1.40, 2.38] & [1.25, 2.47] & \\
+E/E (std.) vs C0 & 5 & AUC & $-$6.28 & [$-$7.29, $-$5.28] & [$-$7.69, $-$4.87] & $-$7.36\\
+ &  & Mean PSNR & $-$5.83 & [$-$6.29, $-$5.38] & [$-$6.40, $-$5.26] & \\
+ &  & Clean & +1.02 & [0.22, 1.85] & [$-$0.16, 2.20] & \\
+\midrule
+E/E+scal. vs E/E & 5 & AUC & +4.34 & [3.39, 5.34] & [2.81, 5.88] & +6.84\\
+ &  & Mean PSNR & +5.47 & [4.18, 6.78] & [3.41, 7.52] & \\
+ &  & Clean & +0.32 & [$-$0.02, 0.64] & [$-$0.18, 0.81] & \\
+E/E+scal. vs E/E, valid seeds & 4 & AUC & +4.01 & [3.25, 5.18] & [2.19, 5.83] & +6.19\\
+ &  & Mean PSNR & +4.96 & [3.83, 6.18] & [2.74, 7.18] & \\
+ &  & Clean & +0.21 & [$-$0.12, 0.53] & [$-$0.37, 0.78] & \\
+E/E+scal. vs C0 & 5 & AUC & +0.33 & [$-$0.60, 1.43] & [$-$1.30, 1.96] & $-$0.14\\
+ &  & Mean PSNR & $-$0.45 & [$-$1.14, 0.24] & [$-$1.55, 0.65] & \\
+ &  & Clean & $-$0.62 & [$-$1.44, 0.13] & [$-$1.85, 0.61] & \\
+\midrule
+E/E+calib. vs E/E & 3 & AUC & +4.45 & [3.45, 5.51] & [1.88, 7.03] & +7.19\\
+ &  & Mean PSNR & +5.80 & [4.04, 6.93] & [1.97, 9.62] & \\
+ &  & Clean & +0.44 & [$-$0.02, 1.05] & [$-$1.03, 1.91] & \\
+E/E+calib. vs E/E, valid seeds & 2 & AUC & +4.48 & [3.29, 5.69] & [$-$8.59, 17.55] & +6.90\\
+ &  & Mean PSNR & +5.45 & [3.87, 7.05] & [$-$12.53, 23.42] & \\
+ &  & Clean & +0.11 & [$-$0.13, 0.33] & [$-$2.61, 2.84] & \\
+E/E+calib. vs C0 & 3 & AUC & +0.31 & [$-$0.69, 2.08] & [$-$3.73, 4.34] & $-$0.12\\
+ &  & Mean PSNR & $-$0.38 & [$-$1.20, 0.63] & [$-$2.74, 1.99] & \\
+ &  & Clean & $-$0.58 & [$-$1.50, 0.27] & [$-$2.90, 1.75] & \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{More seeds for the original Euclidean arms (Section~\ref{supp:euclid-more})}}\\
+C0 vs E/E & 7 & AUC & +4.12 & [3.57, 4.65] & [3.42, 4.81] & +7.04\\
+ &  & Mean PSNR & +5.95 & [5.38, 6.51] & [5.24, 6.65] & \\
+ &  & Clean & +0.93 & [0.44, 1.46] & [0.26, 1.59] & \\
+C0 vs E/E, valid seeds & 6 & AUC & +3.96 & [3.44, 4.47] & [3.25, 4.67] & +6.68\\
+ &  & Mean PSNR & +5.76 & [5.24, 6.26] & [5.11, 6.41] & \\
+ &  & Clean & +0.95 & [0.39, 1.57] & [0.13, 1.76] & \\
+E/E+aug vs E/E & 7 & AUC & +7.92 & [7.10, 8.76] & [6.93, 8.92] & +11.73\\
+ &  & Mean PSNR & +9.89 & [8.87, 10.90] & [8.67, 11.12] & \\
+ &  & Clean & +0.80 & [0.51, 1.11] & [0.44, 1.16] & \\
+C0 vs E/E, low-dose CT & 5 & AUC & +2.89 & [1.36, 4.00] & [0.77, 5.00] & +4.08\\
+ &  & Mean PSNR & +3.76 & [1.93, 5.12] & [1.22, 6.31] & \\
+ &  & Clean & +0.60 & [0.07, 1.22] & [$-$0.31, 1.51] & \\
+\bottomrule
+\end{tabular}\\[3pt]
+\parbox{0.95\linewidth}{\scriptsize Paired over the seeds both arms share ($n$). Positive values favor X: for the AUC, X degraded less; for the mean and clean PSNR, X scored higher. Bootstrap: 95\% crossed bootstrap over seeds and test images, which decides the readings; random effects: the wider seed-level interval. $\sigma/75$: the AUC estimate with the levels at the spacing of the written plan. E/E includes its added seeds (Table~\ref{tab:supp-euclid-more}). E/E, valid seeds: without the original E/E seed whose clean PSNR is below the identity map (seeds 1002, 1003, 1004, 1005, 1007, 1008). Bone suppression unless stated.}
+\end{table}
+
+\begin{table}[!htbp]
+\caption{Original Euclidean Arms With Added Seeds: Per Seed}\label{tab:supp-euclid-more}
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+\textbf{Arm} & \textbf{Seed} & \textbf{Clean} & \textbf{Below input} & \textbf{Coll.} & \textbf{AUC} & \textbf{PSNR, $\sigma=75$} & \textbf{Mean PSNR}\\
+\midrule
+E/E, JSRT & 1001$^{\ast}$ & 32.25 & 1.00 & yes & 10.19 & 2.4 & 19.92\\
+ & 1002$^{\ast}$ & 33.26 & 1.00 & yes & 10.49 & 3.0 & 20.61\\
+ & 1003$^{\ast}$ & 33.12 & 1.00 & yes & 9.19 & 2.6 & 21.75\\
+ & 1004 & 33.58 & 1.00 & yes & 9.75 & 9.4 & 22.11\\
+ & 1005 & 32.75 & 0.98 & yes & 8.53 & 9.2 & 22.53\\
+ & 1006 & 32.33 & 1.00 & invalid & 14.31 & 2.3 & 15.87\\
+ & 1007 & 32.76 & 0.00 & no & 9.36 & 13.2 & 22.01\\
+ & 1008 & 33.07 & 1.00 & yes & 10.43 & 3.0 & 20.50\\
+\addlinespace
+E/E+aug, JSRT & 1001$^{\ast}$ & 33.36 & 0.02 & no & 1.32 & 26.6 & 31.55\\
+ & 1002$^{\ast}$ & 33.51 & 0.00 & no & 1.51 & 25.8 & 31.45\\
+ & 1003$^{\ast}$ & 33.78 & 0.02 & no & 2.20 & 17.7 & 30.43\\
+ & 1004 & 34.42 & 0.00 & no & 1.56 & 26.7 & 32.31\\
+ & 1005 & 33.70 & 0.00 & no & 1.99 & 21.1 & 30.81\\
+ & 1006 & 33.52 & 0.00 & no & 1.68 & 24.5 & 31.19\\
+ & 1007 & 34.11 & 0.00 & no & 2.20 & 21.3 & 31.00\\
+ & 1008 & 33.52 & 0.00 & no & 1.70 & 24.3 & 31.15\\
+\addlinespace
+E/E, LoDoPaB-CT & 1001$^{\ast}$ & 35.27 & 1.00 & yes & 11.06 & 5.4 & 22.07\\
+ & 1002$^{\ast}$ & 35.23 & 1.00 & yes & 12.08 & 9.7 & 21.32\\
+ & 1003$^{\ast}$ & 34.97 & 0.23 & no & 11.75 & 13.4 & 21.68\\
+ & 1004 & 34.51 & 0.00 & no & 11.71 & 14.7 & 21.39\\
+ & 1005 & 33.88 & 1.00 & yes & 11.95 & 7.9 & 20.08\\
+ & 1006 & 35.35 & 1.00 & yes & 12.91 & 9.5 & 20.59\\
+ & 1007 & 35.22 & 0.00 & no & 11.41 & 14.7 & 22.34\\
+ & 1008 & 34.24 & 0.18 & no & 11.89 & 13.5 & 20.87\\
+\bottomrule
+\end{tabular}\\[3pt]
+\parbox{0.95\linewidth}{\scriptsize Columns as in Table~\ref{tab:supp-euclid-seeds}; LoDoPaB-CT over the 60 test patients, identity map 33.84~dB (JSRT 32.58~dB). $^\ast$Seeds of the original comparison (E/E) or of the first augmentation block (E/E+aug), also listed in Tables~\ref{tab:supp-seeds-jsrt} and~\ref{tab:supp-seeds-lodopab}. The original E/E seeds are kept as in the 28-model comparison, whose plan had no validity rule; added seeds follow the rule.}
+\end{table}
+
+\clearpage

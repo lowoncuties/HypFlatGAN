@@ -1,0 +1,19 @@
+{
+  "selected": "lrx03",
+  "learning_rate": 6e-05,
+  "scores_mean_clean_psnr_db": {
+    "lrx03": 34.971335483576965,
+    "lrx1": 34.312149162212044,
+    "lrx3": 33.185149688962206
+  },
+  "identity_mean_psnr_db": 32.459974478898545,
+  "eligible": [
+    "lrx03",
+    "lrx1",
+    "lrx3"
+  ],
+  "failed_tuning_runs": {},
+  "reason": "highest score among eligible; tie set ['lrx03'] broken by the order ['lrx1', 'lrx03', 'lrx3']",
+  "validation_radiographs": 38,
+  "written_utc": "2026-11-19T18:17:38.725411+00:00"
+}

@@ -1,0 +1,55 @@
+\begin{table}[!htbp]
+\caption{Euclidean Baselines: Comparisons}\label{tab:supp-euclid-comp}
+\centering\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{X vs Y} & \textbf{$n$} & \textbf{Measure} & \textbf{Est.} & \textbf{Bootstrap 95\%} & \textbf{Random eff.\ 95\%} & \textbf{$\sigma/75$}\\
+\midrule
+E/E (std.) vs E/E & 5 & AUC & $-$2.26 & [$-$3.13, $-$1.41] & ($-$3.44, $-$1.08) & $-$0.38\\
+ &  & Mean PSNR & +0.09 & [$-$0.79, 1.03] & ($-$1.37, 1.54) & \\
+ &  & Clean & +1.96 & [1.49, 2.45] & (1.40, 2.51) & \\
+E/E (std.) vs E/E, valid seeds & 4 & AUC & $-$2.52 & [$-$3.36, $-$1.63] & ($-$3.86, $-$1.17) & $-$0.91\\
+ &  & Mean PSNR & $-$0.32 & [$-$0.97, 0.47] & ($-$1.69, 1.05) & \\
+ &  & Clean & +1.86 & [1.40, 2.38] & (1.25, 2.47) & \\
+E/E (std.) vs C0 & 5 & AUC & $-$6.28 & [$-$7.29, $-$5.28] & ($-$7.69, $-$4.87) & $-$7.36\\
+ &  & Mean PSNR & $-$5.83 & [$-$6.29, $-$5.38] & ($-$6.40, $-$5.26) & \\
+ &  & Clean & +1.02 & [0.22, 1.85] & ($-$0.16, 2.20) & \\
+\midrule
+E/E+scal. vs E/E & 5 & AUC & +4.34 & [3.39, 5.34] & (2.81, 5.88) & +6.84\\
+ &  & Mean PSNR & +5.47 & [4.18, 6.78] & (3.41, 7.52) & \\
+ &  & Clean & +0.32 & [$-$0.02, 0.64] & ($-$0.18, 0.81) & \\
+E/E+scal. vs E/E, valid seeds & 4 & AUC & +4.01 & [3.25, 5.18] & (2.19, 5.83) & +6.19\\
+ &  & Mean PSNR & +4.96 & [3.83, 6.18] & (2.74, 7.18) & \\
+ &  & Clean & +0.21 & [$-$0.12, 0.53] & ($-$0.37, 0.78) & \\
+E/E+scal. vs C0 & 5 & AUC & +0.33 & [$-$0.60, 1.43] & ($-$1.30, 1.96) & $-$0.14\\
+ &  & Mean PSNR & $-$0.45 & [$-$1.14, 0.24] & ($-$1.55, 0.65) & \\
+ &  & Clean & $-$0.62 & [$-$1.44, 0.13] & ($-$1.85, 0.61) & \\
+\midrule
+E/E+calib. vs E/E & 3 & AUC & +4.45 & [3.45, 5.51] & (1.88, 7.03) & +7.19\\
+ &  & Mean PSNR & +5.80 & [4.04, 6.93] & (1.97, 9.62) & \\
+ &  & Clean & +0.44 & [$-$0.02, 1.05] & ($-$1.03, 1.91) & \\
+E/E+calib. vs E/E, valid seeds & 2 & AUC & +4.48 & [3.29, 5.69] & ($-$8.59, 17.55) & +6.90\\
+ &  & Mean PSNR & +5.45 & [3.87, 7.05] & ($-$12.53, 23.42) & \\
+ &  & Clean & +0.11 & [$-$0.13, 0.33] & ($-$2.61, 2.84) & \\
+E/E+calib. vs C0 & 3 & AUC & +0.31 & [$-$0.69, 2.08] & ($-$3.73, 4.34) & $-$0.12\\
+ &  & Mean PSNR & $-$0.38 & [$-$1.20, 0.63] & ($-$2.74, 1.99) & \\
+ &  & Clean & $-$0.58 & [$-$1.50, 0.27] & ($-$2.90, 1.75) & \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Original Euclidean arms with their added seeds (Table~\ref{tab:supp-euclid-more})}}\\
+C0 vs E/E & 7 & AUC & +4.12 & [3.57, 4.65] & (3.42, 4.81) & +7.04\\
+ &  & Mean PSNR & +5.95 & [5.38, 6.51] & (5.24, 6.65) & \\
+ &  & Clean & +0.93 & [0.44, 1.46] & (0.26, 1.59) & \\
+C0 vs E/E, valid seeds & 6 & AUC & +3.96 & [3.44, 4.47] & (3.25, 4.67) & +6.68\\
+ &  & Mean PSNR & +5.76 & [5.24, 6.26] & (5.11, 6.41) & \\
+ &  & Clean & +0.95 & [0.39, 1.57] & (0.13, 1.76) & \\
+E/E+aug vs E/E & 7 & AUC & +7.92 & [7.10, 8.76] & (6.93, 8.92) & +11.73\\
+ &  & Mean PSNR & +9.89 & [8.87, 10.90] & (8.67, 11.12) & \\
+ &  & Clean & +0.80 & [0.51, 1.11] & (0.44, 1.16) & \\
+C0 vs E/E, low-dose CT & 5 & AUC & +2.89 & [1.36, 4.00] & (0.77, 5.00) & +4.08\\
+ &  & Mean PSNR & +3.76 & [1.93, 5.12] & (1.22, 6.31) & \\
+ &  & Clean & +0.60 & [0.07, 1.22] & ($-$0.31, 1.51) & \\
+\bottomrule
+\end{tabular}\\[3pt]
+\parbox{0.95\linewidth}{\scriptsize Paired over the seeds both arms share ($n$). Positive values favor X: for the AUC, X degraded less; for the mean and clean PSNR, X scored higher. Bootstrap: 95\% crossed bootstrap over seeds and test images, which decides the readings; random effects: the wider seed-level interval. $\sigma/75$: the AUC estimate with the levels at the spacing of the written plan. E/E includes its added seeds (Table~\ref{tab:supp-euclid-more}). E/E, valid seeds: without the original E/E seed whose clean PSNR is below the identity map (seeds 1002, 1003, 1004, 1005, 1007, 1008). Bone suppression unless stated.}
+\end{table}

@@ -42,6 +42,8 @@ ANALYSES = [
     (A / "r2_round2", "v77_extras.py"),
     (A / "r2_round2", "supp_alt_measures.py"),
     (A / "r2_round2", "corr_all_valid.py"),
+    (A / "euclidean_baselines", "analyse_baselines.py"),
+    (A / "euclidean_baselines", "analyse_added_seeds.py"),
 ]
 TABLES_AND_FIGURES = [
     (REPO / "figures", "make_figures_tnnls.py"),
@@ -50,6 +52,11 @@ TABLES_AND_FIGURES = [
     (REPO / "figures", "make_supplement_mechanism.py"),
     (REPO / "figures", "make_supplement_round2.py"),
     (REPO / "figures", "harmonize_contrast_labels.py"),
+    (REPO / "figures", "make_euclidean_tables.py"),
+    (REPO / "figures", "make_complete_tables.py"),
+    (REPO / "figures", "make_main_tables.py"),
+    (REPO / "figures", "make_supplement_assembled.py"),
+    (REPO / "figures", "make_fig_noise_curves.py"),
 ]
 
 

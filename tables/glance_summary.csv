@@ -1,0 +1,23 @@
+task,arm,configuration,verdict,valid,total,collapsed,auc,p75,clean,planned
+jsrt_bone,E/E,Euclidean generator,--$^a$,7,8,6,9.7057,6.1137,32.9718,8
+jsrt_bone,H/E,hyperbolic generator,--,3,3,0,6.1189,18.3366,34.0484,3
+jsrt_bone,C1,"H/E retrained, $R=1$",equivalent$^b$,7,8,1,7.0540,15.8854,34.5342,8
+jsrt_bone,C0,"flat network, $R=0$",kept,8,8,0,5.5151,19.7294,33.8398,8
+jsrt_bone,C0.5,knob at $R=0.5$,--,3,3,0,4.8402,20.1477,33.3791,3
+jsrt_bone,C2,knob at $R=2$,--,2,3,0,5.4460,18.7330,33.8807,3
+jsrt_bone,E/E (L1),"E/E, $L_1$ loss only",--$^c$,3,3,3,9.1870,10.4136,34.2314,3
+jsrt_bone,C0 (L1),"C0, $L_1$ loss only",--,3,3,0,7.7209,17.9530,35.3371,3
+jsrt_bone,E/E (aff.),"E/E, affine LN",--$^c$,3,3,3,10.2286,7.5632,33.7768,3
+jsrt_bone,E/E (std.),"E/E, affine LN, residual output, tuned rate",no collapse$^e$,5,5,0,11.8925,12.7140,34.9515,5
+jsrt_bone,E/E+scal.,E/E with C0's feature down-scaling,robust$^f$,5,5,0,5.2874,16.9129,33.3096,5
+jsrt_bone,E/E+aug,"E/E, noise augmentation",--$^a$,8,8,0,1.7699,23.4875,33.7387,8
+jsrt_bone,C1+aug,"C1, noise augmentation",equivalent,3,3,0,1.5949,25.1774,33.3669,3
+lodopab_ct_exploratory,E/E,Euclidean generator,--$^a$,8,8,4,11.8454,11.1020,34.8325,8
+lodopab_ct_exploratory,H/E,hyperbolic generator,--,3,3,0,7.5919,16.3221,35.4481,3
+lodopab_ct_exploratory,C1,"H/E retrained, $R=1$",--,5,6,0,6.9431,18.3253,35.3922,6
+lodopab_ct_exploratory,C0,"flat network, $R=0$",inconclusive$^d$,5,5,1,8.8240,14.7207,35.3712,5
+lodopab_ct_exploratory,C0.5,knob at $R=0.5$,--,3,3,0,6.8296,17.9721,35.3326,3
+lodopab_ct_exploratory,C2,knob at $R=2$,--,3,3,0,6.9300,19.3932,35.4019,3
+div2k,E/E,Euclidean generator,--,3,3,0,5.9808,19.9107,36.1058,3
+div2k,H/E,hyperbolic generator,--,3,3,0,7.2627,16.9637,36.5012,3
+div2k,C0,"flat network, $R=0$",--,3,3,0,7.5040,18.6485,37.4784,3

@@ -1,0 +1,20 @@
+\begin{table}[!t]
+\caption{The Three Properties: All Eight Combinations on Bone Suppression}\label{tab:factorial}
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccccccl@{}}
+\toprule
+\textbf{Variant keeps} & \textbf{Tie} & \textbf{Scal.} & \textbf{Calib.} & \textbf{Seeds} & \textbf{Coll.} & \textbf{vs C0} & \textbf{Verdict}\\
+\midrule
+all three (C0) & \checkmark & \checkmark & \checkmark & 3 & 0/3 & -- & --\\
+scal.+calib. & -- & \checkmark & \checkmark & 3 & 0/3 & +0.99 & retained$^a$\\
+tie+calib. & \checkmark & -- & \checkmark & 2 of 3 & 0/2 & +0.16 & retained$^a$\\
+tie+scal. & \checkmark & \checkmark & -- & 3 & 0/3 & +0.56 & retained$^a$\\
+calib.\ only & -- & -- & \checkmark & 4 of 6 & 0/4 & $-$1.44 & inconclusive\\
+scal.\ only & -- & \checkmark & -- & 3 & 0/3 & +1.16 & retained$^b$\\
+tie only & \checkmark & -- & -- & 4 of 6 & 2/4 & $-$0.75 & lost\\
+none & -- & -- & -- & 3 & 3/3 & $-$1.99 & lost$^c$\\
+\bottomrule
+\end{tabular}\\[3pt]
+\parbox{\columnwidth}{\scriptsize \checkmark: property kept (tie: bias tie; scal.: feature down-scaling; calib.: calibrated initialization). Seeds: valid of trained; C0 with its first three seeds. Coll.: collapsed of valid. vs C0: degradation-AUC contrast with C0 in dB on shared seeds (positive: degraded less); intervals and the codes of the variants in Supplementary Table~\supptab{supp-keycomp}. Verdicts: Table~\ref{tab:rules}. $^a$The random-effects interval extends below $-\delta$. $^b$At a lower PSNR at $\sigma=75$ than C0 (Section~\ref{sec:res-ingredients}). $^c$All three seeds collapsed.}
+\end{table}

@@ -1,0 +1,36 @@
+\caption{Original Euclidean Arms With Added Seeds: Per Seed}\label{tab:supp-euclid-more}
+\centering\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+\textbf{Arm} & \textbf{Seed} & \textbf{Clean} & \textbf{Below} & \textbf{Coll.} & \textbf{AUC} & \textbf{PSNR$_{75}$} & \textbf{Mean}\\
+\midrule
+E/E, JSRT & 1001$^{\ast}$ & 32.25 & 1.00 & yes & 10.19 & 2.4 & 19.92\\
+ & 1002$^{\ast}$ & 33.26 & 1.00 & yes & 10.49 & 3.0 & 20.61\\
+ & 1003$^{\ast}$ & 33.12 & 1.00 & yes & 9.19 & 2.6 & 21.75\\
+ & 1004 & 33.58 & 1.00 & yes & 9.75 & 9.4 & 22.11\\
+ & 1005 & 32.75 & 0.98 & yes & 8.53 & 9.2 & 22.53\\
+ & 1006 & 32.33 & 1.00 & invalid & 14.31 & 2.3 & 15.87\\
+ & 1007 & 32.76 & 0.00 & no & 9.36 & 13.2 & 22.01\\
+ & 1008 & 33.07 & 1.00 & yes & 10.43 & 3.0 & 20.50\\
+\addlinespace
+E/E+aug, JSRT & 1001$^{\ast}$ & 33.36 & 0.02 & no & 1.32 & 26.6 & 31.55\\
+ & 1002$^{\ast}$ & 33.51 & 0.00 & no & 1.51 & 25.8 & 31.45\\
+ & 1003$^{\ast}$ & 33.78 & 0.02 & no & 2.20 & 17.7 & 30.43\\
+ & 1004 & 34.42 & 0.00 & no & 1.56 & 26.7 & 32.31\\
+ & 1005 & 33.70 & 0.00 & no & 1.99 & 21.1 & 30.81\\
+ & 1006 & 33.52 & 0.00 & no & 1.68 & 24.5 & 31.19\\
+ & 1007 & 34.11 & 0.00 & no & 2.20 & 21.3 & 31.00\\
+ & 1008 & 33.52 & 0.00 & no & 1.70 & 24.3 & 31.15\\
+\addlinespace
+E/E, LoDoPaB-CT & 1001$^{\ast}$ & 35.27 & 1.00 & yes & 11.06 & 5.4 & 22.07\\
+ & 1002$^{\ast}$ & 35.23 & 1.00 & yes & 12.08 & 9.7 & 21.32\\
+ & 1003$^{\ast}$ & 34.97 & 0.23 & no & 11.75 & 13.4 & 21.68\\
+ & 1004 & 34.51 & 0.00 & no & 11.71 & 14.7 & 21.39\\
+ & 1005 & 33.88 & 1.00 & yes & 11.95 & 7.9 & 20.08\\
+ & 1006 & 35.35 & 1.00 & yes & 12.91 & 9.5 & 20.59\\
+ & 1007 & 35.22 & 0.00 & no & 11.41 & 14.7 & 22.34\\
+ & 1008 & 34.24 & 0.18 & no & 11.89 & 13.5 & 20.87\\
+\bottomrule
+\end{tabular}\\[3pt]
+\parbox{0.95\linewidth}{\scriptsize Columns as in Table~\ref{tab:supp-euclid-seeds}; LoDoPaB-CT over the 60 test patients, identity map 33.84~dB (JSRT 32.58~dB). $^\ast$Seeds of the original comparison (E/E) or of the first augmentation set (E/E+aug), also listed in Tables~\ref{tab:supp-seeds-jsrt} and~\ref{tab:supp-seeds-lodopab}. The original E/E seeds are kept as in the 28-model comparison, whose plan had no validity rule; added seeds follow the rule.}
