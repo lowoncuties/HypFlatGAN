@@ -1,0 +1,16 @@
+# Training and evaluation (one CUDA 12 GPU), versions recorded by the runs (environment.json).
+jax[cuda12]==0.5.3
+jaxlib==0.5.3
+optax==0.2.4
+numpy==1.26.4
+scipy==1.13.1
+pandas==2.2.3
+pyarrow==17.0.0
+pydantic==2.11.7
+PyYAML==6.0.2
+Pillow==11.3.0
+mpmath==1.3.0
+# LoDoPaB-CT runs only:
+h5py==3.11.0
+# LoDoPaB-CT data preparation only (filtered back-projection): astra-toolbox, e.g. from the
+# astra-toolbox conda channel.

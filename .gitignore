@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+/.venv/
+/.pytest_cache/
+/data/raw/
+/data/derived/
+/data/metrics/
+/runs/
+/evaluation/
+/shared/
