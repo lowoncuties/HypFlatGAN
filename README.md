@@ -131,7 +131,7 @@ python analysis/euclidean_baselines/select_learning_rate.py                   # 
   - main text: `tab_arms.tex` (Table II), `tab_rules.tex` (Table III), `tab_contrasts.tex` (Table IV), `tab_properties.tex` (Table V), with their numbers in `main_tables.csv`;
   - supplement: `supp_tab_*.tex` (`docs/reproducibility.md` lists the table number of each file) and the macros `supp_euclid_numbers.tex`;
   - complete arm summary and comparison rows: `glance_summary.csv`, `keycomp_rows.csv`, `euclid_arms.csv`, `euclid_contrasts.csv`
-- `figures/out/` — the degradation curves (Fig. 2) and the LoDoPaB-CT seeds (Supplementary Fig. S1). Supplementary Fig. S2 shows example images of one JSRT test radiograph; it is not included, because no image data are redistributed
+- `figures/out/` — the degradation curves (Fig. 2) and the LoDoPaB-CT seeds (Supplementary Fig. S1). Fig. 3 of the paper and Supplementary Fig. S2 show example images of one JSRT test radiograph and one LoDoPaB-CT test slice; they are not included, because no image data are redistributed
 - `analysis/r1_controls/*_inference.csv`, `*_collapse.csv` — contrasts with the readings fixed before the runs (paired crossed bootstrap and seed-level random-effects intervals) and collapse counts
 - `analysis/euclidean_baselines/*_inference.csv` — the standard U-Net, the Euclidean generator with one property, and the added seeds of the Euclidean arms
 - `analysis/r2_sensitivity/results/` — sensitivity analyses and secondary corruptions

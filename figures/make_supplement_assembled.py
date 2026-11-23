@@ -10,8 +10,8 @@ Writes into tables/:
                              and clean PSNR with both intervals) with the two alternative measures of
                              supp_tab_sens_delta.tex, panel (b), as two extra columns, plus the unpaired LoDoPaB-CT
                              contrast C1 vs H/E from keycomp_rows.csv
-  supp_tab_sets_euclid.tex   the Euclidean-baseline rows of the sets-and-rules table, from the rows that
-                             make_euclidean_tables.py writes (supp_tab_blocks_euclid.tex), in the new column order
+  supp_tab_sets_euclid.tex   the Euclidean-baseline rows of the table of sets prompted by earlier results, from
+                             the rows that make_euclidean_tables.py writes (supp_tab_blocks_euclid.tex)
   supp_tab_euclid_seeds.tex, supp_tab_euclid_comp.tex, supp_tab_euclid_more.tex
                              the three tables of the Euclidean baselines, cut out of the section that
                              make_euclidean_tables.py writes (supp_s_euclid.tex, no longer \\input itself)
@@ -160,12 +160,14 @@ def comparisons_table() -> None:
 
 
 def sets_rows() -> None:
-    """Euclidean-baseline rows of the sets-and-rules table: Set, arms, rule, outcome."""
+    """Euclidean-baseline rows of the table of sets prompted by a specific result or by a review of the results:
+    added after, arms, rule, outcome. The four rows share one entry in the first column."""
     out = []
     for ln in (OUT / "supp_tab_blocks_euclid.tex").read_text().strip().splitlines():
         c = cells(ln)
         assert len(c) == 4 and c[3] == "yes", ln
-        out.append(f"B$^{{4}}$ & {c[0]} & {c[1]} & {c[2]}\\\\")
+        first = "all main results were known" if not out else ""
+        out.append(f"{first} & {c[0]} & {c[1]} & {c[2]}\\\\")
     assert len(out) == 4, len(out)
     (OUT / "supp_tab_sets_euclid.tex").write_text("\n".join(out) + "\n")
 
@@ -279,7 +281,12 @@ def harmonize() -> None:
              "supp_tab_r2_factorial.tex": [("(1004--1006 added in the\nlast block)", "(1004--1006 added later)")],
              # the scan covers the 115 runs of the comparison and the follow-up, not the 33 Euclidean baselines
              "supp_tab_stuck.tex": [("from the Training Logs of All Runs (Post Hoc)",
-                                     "from the Training Logs of the First 115 Runs (Post Hoc)")]}
+                                     "from the Training Logs of the First 115 Runs (Post Hoc)")],
+             # the supplement no longer has a table that lists every set of runs with its rule
+             "supp_tab_sens_delta.tex": [("the rule for A4 in Table~\\ref{tab:supp-blocks} uses",
+                                          "the rule for A4 uses")],
+             "supp_tab_seeds_lodopab.tex": [(" (Table~\\ref{tab:supp-blocks}). $^{\\ddagger}$",
+                                             ". $^{\\ddagger}$")]}
     for fn, pairs in edits.items():
         p = OUT / fn
         t = p.read_text()
@@ -295,6 +302,12 @@ def harmonize() -> None:
         t = p.read_text().replace("were defined before the last training block; its C2 and E/E\\,(aff.) seeds are not members",
                                   "were defined before the set that added C2 and E/E\\,(aff.), whose seeds are not members")
         p.write_text(word.sub(lambda m: "set" + m.group(1), t))
+    # The paper calls the verdict of a rule that is neither met nor failed "undecided"; the study generators and
+    # the protocol records say "inconclusive".
+    for fn in ("supp_tab_sens_delta.tex", "supp_tab_sens_numbers.tex", "supp_tab_comparisons.tex"):
+        p = OUT / fn
+        t = re.sub(r"\binconclusive\b", "undecided", p.read_text())
+        p.write_text(re.sub(r"\binconcl\.", "undec.", t))
 
 
 if __name__ == "__main__":

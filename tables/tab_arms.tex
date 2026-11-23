@@ -7,7 +7,7 @@
 \textbf{Arm} & \textbf{Configuration} & \textbf{Runs} & \textbf{Seeds} & \textbf{Collapsed} & \textbf{Degr.\ AUC (dB)} & \textbf{PSNR at $\sigma=75$} & \textbf{Clean PSNR}\\
 \midrule
 \multicolumn{8}{@{}l}{\emph{Bone suppression (JSRT)}; noisy input at $\sigma=75$: 12.5~dB; identity map: 32.58~dB}\\
-E/E & Euclidean generator & P, A$^a$ & 7 of 8 & 6/7 & 9.71 & 6.1 & 32.97\\
+E/E & Euclidean generator & P, A & 7 of 8$^a$ & 6/7 & 9.71 & 6.1 & 32.97\\
 H/E & hyperbolic generator & P & 3 & 0/3 & 6.12 & 18.3 & 34.05\\
 C1 & H/E retrained in reduced form, knob $R=1$ & F, A & 7 of 8 & 1/7 & 7.05 & 15.9 & 34.53\\
 C0 & flat network, knob $R=0$ & F, A & 8 & 0/8 & 5.52 & 19.7 & 33.84\\
@@ -23,5 +23,5 @@ C1 & H/E retrained in reduced form, knob $R=1$ & A & 5 of 6 & 0/5 & 6.94 & 18.3 
 C0 & flat network, knob $R=0$ & A & 5 & 1/5 & 8.82 & 14.7 & 35.37\\
 \bottomrule
 \end{tabular}\\[3pt]
-\parbox{\textwidth}{\scriptsize Means over valid seeds; PSNR in dB. Seeds: valid of trained (valid: clean PSNR above that of the identity map, which returns its input). Collapsed: valid seeds with more than half of the test images below the noisy input at $\sigma=75$. Degr.\ AUC: PSNR lost to noise, averaged over the levels; smaller is more robust. Runs: P, planned 28-model comparison; F, follow-up runs fixed before any follow-up result; A, follow-up runs added after interim results (Section~\ref{sec:stats}). E/E, H/E and the E/E variants use the original trainer, the C arms the reduced-form trainer. $^a$Counts one seed of the planned comparison that lies below the identity map, because that comparison had no validity rule; of the other six, five collapsed. Property variants: Table~\ref{tab:factorial}; further knob settings, controls and DIV2K: Supplementary Table~\supptab{supp-arms}.}
+\parbox{\textwidth}{\scriptsize Means over valid seeds; PSNR in dB. Seeds: ``$N$ of $M$'' is $N$ valid of $M$ trained seeds; a single number means that all are valid. Collapsed: collapsed of valid seeds (both defined in Section~\ref{sec:tasks}). Degr.\ AUC: PSNR lost to noise, averaged over the levels; smaller is more robust. Runs: P, planned 28-model comparison; F, follow-up runs fixed before any follow-up result; A, follow-up runs added after interim results (Section~\ref{sec:stats}). E/E, H/E and the E/E variants use the original trainer, the C arms the reduced-form trainer. $^a$One added seed is invalid. The seven counted include one seed of the planned comparison that lies below the identity map and collapsed; it is kept because that comparison had no validity rule. Without it, five of six collapsed. Property variants: Table~\ref{tab:factorial}; further knob settings, controls and DIV2K: Supplementary Table~\supptab{supp-arms}.}
 \end{table*}

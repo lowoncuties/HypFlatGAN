@@ -32,7 +32,7 @@ J, C = mt.J, mt.C
 # Table II. Arm label -> (configuration, runs). Runs: P planned 28-model comparison; F follow-up runs fixed
 # before any follow-up result; A follow-up runs added after interim results (supplementary table of rules).
 ARMS = {
-    (J, "E/E"): ("Euclidean generator", "P, A$^a$"),
+    (J, "E/E"): ("Euclidean generator", "P, A"),
     (J, "H/E"): ("hyperbolic generator", "P"),
     (J, "C1"): ("H/E retrained in reduced form, knob $R=1$", "F, A"),
     (J, "C0"): ("flat network, knob $R=0$", "F, A"),
@@ -72,18 +72,21 @@ def make_arms() -> pd.DataFrame:
                      rf"{ref['p75']:.1f}~dB; identity map: {ref['clean']:.2f}~dB}}\\")
         for r in df[df.task == task].itertuples():
             seeds = f"{r.valid}" if r.valid == r.total else f"{r.valid} of {r.total}"
+            if (task, r.arm) == (J, "E/E"):
+                seeds += "$^a$"
             lines.append(f"{r.arm} & {r.configuration} & {r.runs} & {seeds} & {r.collapsed}/{r.valid} & "
                          f"{r.auc:.2f} & {r.p75:.1f} & {r.clean:.2f}\\\\")
     lines += [r"\bottomrule", r"\end{tabular}\\[3pt]",
-              r"\parbox{\textwidth}{\scriptsize Means over valid seeds; PSNR in dB. Seeds: valid of trained "
-              r"(valid: clean PSNR above that of the identity map, which returns its input). Collapsed: valid "
-              r"seeds with more than half of the test images below the noisy input at $\sigma=75$. Degr.\ AUC: "
+              r"\parbox{\textwidth}{\scriptsize Means over valid seeds; PSNR in dB. Seeds: ``$N$ of $M$'' is "
+              r"$N$ valid of $M$ trained seeds; a single number means that all are valid. Collapsed: collapsed "
+              r"of valid seeds (both defined in Section~\ref{sec:tasks}). Degr.\ AUC: "
               r"PSNR lost to noise, averaged over the levels; smaller is more robust. Runs: P, planned 28-model "
               r"comparison; F, follow-up runs fixed before any follow-up result; A, follow-up runs added after "
               r"interim results (Section~\ref{sec:stats}). E/E, H/E and the E/E variants use the original "
-              r"trainer, the C arms the reduced-form trainer. $^a$Counts one seed of the planned comparison that "
-              r"lies below the identity map, because that comparison had no validity rule; of the other six, five "
-              r"collapsed. Property variants: Table~\ref{tab:factorial}; further knob settings, controls and "
+              r"trainer, the C arms the reduced-form trainer. $^a$One added seed is invalid. The seven counted "
+              r"include one seed of the planned comparison that lies below the identity map and collapsed; it is "
+              r"kept because that comparison had no validity rule. Without it, five of six collapsed. "
+              r"Property variants: Table~\ref{tab:factorial}; further knob settings, controls and "
               r"DIV2K: Supplementary Table~\supptab{supp-arms}.}",
               r"\end{table*}"]
     (OUT / "tab_arms.tex").write_text("\n".join(lines) + "\n")
@@ -93,14 +96,14 @@ def make_arms() -> pd.DataFrame:
 # Table III. (block, source row of make_complete_tables.KEY, label, verdict, mark). No row is sign-flipped: every
 # source contrast already lists the arm shown first.
 B_J = "Curvature, bone suppression"
-B_C = "Curvature, low-dose CT (exploratory)"
+B_C = "Curvature, low-dose CT"
 B_E = "Euclidean generators, bone suppression"
 B_K = "Controls, bone suppression"
 CONTRASTS = [
     (B_J, (mt.G_CJ, "C0 vs H/E"), "C0 vs H/E", "retained", r"$^{\dagger}$"),
     (B_J, (mt.G_CJ, "C0 vs C1, eight seeds"), "C0 vs C1", "retained", ""),
     (B_J, (mt.G_CJ, "C1 vs H/E"), "C1 vs H/E", "equivalent", ""),
-    (B_C, (mt.G_CC, "H/E vs C0"), "C0 vs H/E", "inconclusive", ""),
+    (B_C, (mt.G_CC, "H/E vs C0"), "C0 vs H/E", "undecided", ""),
     (B_C, (mt.G_CC, "C1 vs C0 (unpaired)"), "C0 vs C1", "C1 more robust$^a$", r"$^{\dagger}$"),
     (B_E, (mt.G_CJ, "C0 vs E/E"), "C0 vs E/E", "--", ""),
     (B_E, (mt.G_E, "E/E+scal.\\ vs E/E"), "E/E+scal.\\ vs E/E", mt.SCAL_VERDICT, ""),
@@ -150,7 +153,7 @@ def make_contrasts() -> pd.DataFrame:
               r"for an unpaired one. Verdicts: Table~\ref{tab:rules}, read on the bootstrap interval; the "
               r"random-effects interval is the wider seed-level one. $^{\dagger}$The contrast on which each "
               r"task's curvature conclusion rests. $^a$Rule: interval below zero. Whether curvature carried more "
-              r"than half of the advantage is inconclusive (the interval contains $-\delta$). $^b$All three "
+              r"than half of the advantage is undecided (the interval contains $-\delta$). $^b$All three "
               r"Euclidean seeds collapsed.}",
               r"\end{table}"]
     (OUT / "tab_contrasts.tex").write_text("\n".join(lines) + "\n")
@@ -159,7 +162,7 @@ def make_contrasts() -> pd.DataFrame:
 
 def make_properties() -> pd.DataFrame:
     f = pd.read_csv(R2R / "results" / "v77_factorial_cells.csv")
-    verdict = {"C0": "--", "A1": "retained$^a$", "A2": "retained$^a$", "A3": "retained$^a$", "A12": "inconclusive",
+    verdict = {"C0": "--", "A1": "retained$^a$", "A2": "retained$^a$", "A3": "retained$^a$", "A12": "undecided",
                "A13": "retained$^b$", "A23": "lost", "A4": "lost$^c$"}
     # The main text names a variant by what it keeps; the codes A1 ... A4 are used in the supplement only.
     name = lambda arm: mt.pname(arm) if arm == "C0" else re.sub(r"\s*\(A\d+\)$", "", mt.pname(arm))  # noqa: E731
@@ -199,7 +202,7 @@ def make_rules() -> None:
     rows = [("retained", r"lower bound above $-\delta$, and no seed collapses",
              r"C0 vs H/E or C1; property variants vs C0"),
             ("lost", r"upper bound below $-\delta$, or at least two seeds collapse", "same contrasts"),
-            ("inconclusive", "neither of the two above", "same contrasts"),
+            ("undecided", "neither of the two above", "same contrasts"),
             ("equivalent", r"within $\pm\delta$, and no seed collapses", "C1 vs H/E; C1+aug vs E/E+aug"),
             ("robust", r"above $+\delta$, and no seed collapses", r"E/E+scal.\ vs E/E")]
     lines = [r"\begin{table}[!t]", r"\caption{Decision Rules}\label{tab:rules}", r"\centering\scriptsize",

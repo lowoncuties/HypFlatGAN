@@ -80,7 +80,7 @@ The standard U-Net's learning rate was chosen before its main runs, on training 
 `docs/protocol/followup/` holds the follow-up protocol, its amendments and the deviation log. Each record was written,
 with its timestamp, before the runs it governs; only host names, local paths and the name of the internal study log
 were replaced. The records map to the blocks of runs as follows (`protocol/study_history.md`, Section 11, lists
-the blocks with their readings and outcomes; Supplementary Table S6 groups them into sets):
+every block with its reading and outcome; Supplementary Table S6 gives the sets that a specific result prompted):
 
 | Record | Blocks |
 |---|---|
@@ -100,6 +100,8 @@ the blocks with their readings and outcomes; Supplementary Table S6 groups them 
 No record numbered 8 was issued.
 
 The follow-up is exploratory. Each block's readings were fixed before its runs, but blocks were added after interim results on the same test sets; the records state what had been seen when each was written.
+
+The records and the analysis scripts name the verdicts as they were written down; the paper uses one name for each: *retained* for *not necessary* and *suffices*, *lost* for *necessary* and *does not suffice*, *equivalent* for *passes* and *matched*, and *undecided* for *inconclusive*.
 
 `protocol/study_history.md` holds the account of the study that the supplement gives only in brief: how the blocks
 were added, the deviations with their timing and reasons, the acceptance of the reduced-form trainer, the zero-bias

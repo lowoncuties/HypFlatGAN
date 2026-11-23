@@ -229,11 +229,11 @@ def reading(arms: pd.DataFrame, res: pd.DataFrame, k: str) -> str:
         return "interim"
     if k == "std":
         return ("does not collapse" if a_.collapsed == 0 and a_.valid == 5 else
-                "also collapses" if a_.collapsed >= 2 else "inconclusive")
+                "also collapses" if a_.collapsed >= 2 else "undecided")
     lo = get(res, k, "ee", "deg_auc").boot_lo
     if a_.collapsed == 0 and a_.valid == 5 and lo > DELTA:
         return "gives the robustness"
-    return "does not" if a_.collapsed >= 2 else "inconclusive"
+    return "does not" if a_.collapsed >= 2 else "undecided"
 
 
 def fisher_pooled(more: dict) -> list:
@@ -505,10 +505,10 @@ selected. The five main runs used it on the full training set of 191 radiographs
 \subsection{{Readings Fixed Before the Runs}}
 
 \emph{{E/E (std.)}}: collapse in at least two of five valid seeds reads ``also collapses'', in none ``does not
-collapse'', otherwise inconclusive. \emph{{E/E+scal.\ and E/E+calib.}}: no collapse in five valid seeds and a
+collapse'', otherwise undecided. \emph{{E/E+scal.\ and E/E+calib.}}: no collapse in five valid seeds and a
 bootstrap interval against E/E entirely above $+\delta$ ($\delta=1.9$~dB, so the arm keeps at least half of the
 hyperbolic advantage over E/E) read ``the property gives the Euclidean generator the robustness''; collapse in at
-least two of five reads ``it does not''; otherwise inconclusive; invalid runs are not replaced. Comparisons with
+least two of five reads ``it does not''; otherwise undecided; invalid runs are not replaced. Comparisons with
 E/E pair the shared seeds ({sh_scal} for E/E (std.) and E/E+scal.), with and without the original E/E seed below the
 identity map (Table~\ref{{tab:supp-euclid-comp}}).
 

@@ -26,7 +26,7 @@ The follow-up study ran in blocks. Each block's arms, seeds and readings were wr
 |---|---|---|---|
 | 1 | AUC levels at equal spacing j/L; the written plan described σ/σ_max | evaluation code fixed before testing | The evaluation code recorded the level index, and all verdicts use it. With levels at σ/75 no verdict changes and three secondary estimates near zero change sign. |
 | 2 | The reduced-form trainer was accepted on the forward and gradient checks although two criteria on short test trainings failed | before any run with R > 0 | The original trainer misses the same criteria against itself under a change of matrix-multiplication precision. The training-level check (arm C1) was kept binding and passed (Section 3). |
-| 3 | One block was declared the final training block; later blocks were added | after interim results | To address open design questions. Every later block is marked in the supplement's table of planned analyses. |
+| 3 | One block was declared the final training block; later blocks were added | after interim results | To address open design questions. Every later block is marked in Section 11 below, and the paper's Table II marks the runs added after interim results. |
 | 4 | Three planned arms were not run: intermediate curvatures (R = 0.25 and 0.5), a squashing control (E/E with a matched radial squashing of its normalized features) and E/E retrained in the reduced-form trainer | before their runs | The intermediate curvatures required at most 4 h per run, which the reduced-form runs at R > 0 exceeded (4.4 h for C1); R = 0.5 was later run in its own block. The squashing control was to run only if the flat network lost the robustness, which it did not. E/E was not retrained because the two trainers share the optimizer step, so A4 already differs from E/E only in its forward computation. |
 | 5 | One replacement seed (1006) for C1 seed 1005 on LoDoPaB-CT | after seed 1005 failed validity, before seed 1006 ran | Seed 1005 never trained (Section 8). The replacement was declared without inspecting its initialization, and no further replacement was allowed. |
 | 6 | Unpaired bootstrap for C0 vs C1 over all LoDoPaB-CT seeds; pairing over shared seeds for the eight JSRT seeds | after the per-seed values, before any contrast was computed | The arms share at most one seed on LoDoPaB-CT. Conclusions are unqualified only where the random-effects interval agrees. |
@@ -170,10 +170,10 @@ Five seeds each were added to E/E and E/E+aug (JSRT) and to E/E (LoDoPaB-CT) wit
 
 ## 11. Planned analyses: reading fixed before the runs, and outcome
 
-The 20 blocks in the order their readings were fixed. The paper's supplement groups them into sets of runs; this is the block-level table.
+The 20 blocks in the order their readings were fixed. This is the complete list that the paper's supplement refers to. The supplement states the general rules and tabulates only the sets that a specific result or a review of the results prompted.
 
 Each rule is read on the bootstrap interval of the degradation AUC. Seeds are per arm and new in that block.
-- *Retained* ("kept" in the paper): lower bound above −δ and no seed collapses. *Lost*: upper bound below −δ or at least two seeds collapse. Otherwise *inconclusive*.
+- *Retained*: lower bound above −δ and no seed collapses. *Lost*: upper bound below −δ or at least two seeds collapse. Otherwise *inconclusive*; the paper calls this verdict *undecided*.
 - *Not necessary / necessary* and *suffices / does not suffice* use the same thresholds.
 - On LoDoPaB-CT the curvature rule applies to the three seeds shared with H/E and to all seeds against C1, with the margin δ_L.
 - The two augmentation readings overlap for an interval between 0 and +δ; this did not occur.
