@@ -30,7 +30,8 @@ OUT, R1, R2R = mt.OUT, mt.R1, mt.R2R
 J, C = mt.J, mt.C
 
 # Table II. Arm label -> (configuration, runs). Runs: P planned 28-model comparison; F follow-up runs fixed
-# before any follow-up result; A follow-up runs added after interim results (supplementary table of rules).
+# before any follow-up result; A follow-up runs added after interim results (supplementary table of rules);
+# R the paired replication on low-dose CT, fixed in advance and analysed on its own.
 ARMS = {
     (J, "E/E"): ("Euclidean generator", "P, A"),
     (J, "H/E"): ("hyperbolic generator", "P"),
@@ -44,6 +45,8 @@ ARMS = {
     (C, "H/E"): ("hyperbolic generator", "P"),
     (C, "C1"): ("H/E retrained in reduced form, knob $R=1$", "A"),
     (C, "C0"): ("flat network, knob $R=0$", "A"),
+    (C, "C1 (repl.)"): ("C1, paired replication on new seeds", "R"),
+    (C, "C0 (repl.)"): ("C0, paired replication on new seeds", "R"),
 }
 TASKNAME = {J: "Bone suppression (JSRT)", C: "Low-dose CT (LoDoPaB-CT)"}
 
@@ -82,7 +85,7 @@ def make_arms() -> pd.DataFrame:
               r"of valid seeds (both defined in Section~\ref{sec:tasks}). Degr.\ AUC: "
               r"PSNR lost to noise, averaged over the levels; smaller is more robust. Runs: P, planned 28-model "
               r"comparison; F, follow-up runs fixed before any follow-up result; A, follow-up runs added after "
-              r"interim results (Section~\ref{sec:stats}). E/E, H/E and the E/E variants use the original "
+              r"interim results; R, paired replication fixed in advance (Section~\ref{sec:stats}). E/E, H/E and the E/E variants use the original "
               r"trainer, the C arms the reduced-form trainer. $^a$One added seed is invalid. The seven counted "
               r"include one seed of the planned comparison that lies below the identity map and collapsed; it is "
               r"kept because that comparison had no validity rule. Without it, five of six collapsed. "
@@ -104,7 +107,8 @@ CONTRASTS = [
     (B_J, (mt.G_CJ, "C0 vs C1, eight seeds"), "C0 vs C1", "retained", ""),
     (B_J, (mt.G_CJ, "C1 vs H/E"), "C1 vs H/E", "equivalent", ""),
     (B_C, (mt.G_CC, "H/E vs C0"), "C0 vs H/E", "undecided", ""),
-    (B_C, (mt.G_CC, "C1 vs C0 (unpaired)"), "C0 vs C1", "C1 more robust$^a$", r"$^{\dagger}$"),
+    (B_C, (mt.G_CC, "C1 vs C0 (unpaired)"), "C0 vs C1 (earlier)", "C1 more robust$^a$", ""),
+    (B_C, (mt.G_CC, "C0 vs C1 (replication)"), "C0 vs C1 (repl.)", "retained", r"$^{\dagger}$"),
     (B_E, (mt.G_CJ, "C0 vs E/E"), "C0 vs E/E", "--", ""),
     (B_E, (mt.G_E, "E/E+scal.\\ vs E/E"), "E/E+scal.\\ vs E/E", mt.SCAL_VERDICT, ""),
     (B_E, (mt.G_E, "E/E+scal.\\ vs C0"), "E/E+scal.\\ vs C0", "--", ""),
@@ -152,8 +156,10 @@ def make_contrasts() -> pd.DataFrame:
               r"values favor X (X degraded less). $n$: seeds per arm, those shared for a paired contrast and X+Y "
               r"for an unpaired one. Verdicts: Table~\ref{tab:rules}, read on the bootstrap interval; the "
               r"random-effects interval is the wider seed-level one. $^{\dagger}$The contrast on which each "
-              r"task's curvature conclusion rests. $^a$Rule: interval below zero. Whether curvature carried more "
-              r"than half of the advantage is undecided (the interval contains $-\delta$). $^b$All three "
+              r"task's curvature conclusion rests. On low-dose CT it is the paired replication on new seeds, "
+              r"fixed in advance: it does not confirm the earlier difference (its interval includes zero), and "
+              r"C0 is retained under both intervals. $^a$Rule of these earlier runs, which were added after "
+              r"interim results: interval below zero. $^b$All three "
               r"Euclidean seeds collapsed.}",
               r"\end{table}"]
     (OUT / "tab_contrasts.tex").write_text("\n".join(lines) + "\n")
@@ -204,7 +210,9 @@ def make_rules() -> None:
             ("lost", r"upper bound below $-\delta$, or at least two seeds collapse", "same contrasts"),
             ("undecided", "neither of the two above", "same contrasts"),
             ("equivalent", r"within $\pm\delta$, and no seed collapses", "C1 vs H/E; C1+aug vs E/E+aug"),
-            ("robust", r"above $+\delta$, and no seed collapses", r"E/E+scal.\ vs E/E")]
+            ("robust", r"above $+\delta$, and no seed collapses", r"E/E+scal.\ vs E/E"),
+            ("confirmed", r"below zero, also under the random-effects interval (\emph{not confirmed} if it "
+             r"includes zero)", "the earlier CT difference, in the replication")]
     lines = [r"\begin{table}[!t]", r"\caption{Decision Rules}\label{tab:rules}", r"\centering\scriptsize",
              r"\setlength{\tabcolsep}{3pt}",
              r"\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.44\columnwidth}"

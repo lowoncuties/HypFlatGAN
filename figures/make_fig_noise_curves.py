@@ -1,7 +1,8 @@
 """Fig. 2: test PSNR under Gaussian noise, three panels.
 
   (a) bone suppression, removing curvature: E/E, H/E, C0 (first three seeds per arm);
-  (b) low-dose CT, removing curvature: E/E, C1, C0 (all valid seeds per arm);
+  (b) low-dose CT, removing curvature: E/E, C1, C0 (all valid seeds per arm of the earlier runs), and C1 and C0 of
+      the paired replication on new seeds as separate curves (dotted, open markers; never pooled);
   (c) bone suppression, the three properties: C0, the variants that keep two properties, the variant
       that keeps none, E/E, and E/E with only the feature down-scaling (first three seeds per arm).
 Mean over seeds of the per-seed mean PSNR; shading: range over seeds. Same inputs, loaders and validity rule as
@@ -31,9 +32,16 @@ STYLE.update({
     "eeref": dict(STYLE["ee"], label="E/E"),
     "eescal": dict(color="#eda100", marker="v", ls="--", label="E/E+scal."),
 })
+# Paired replication on low-dose CT: the colours and markers of C0 and C1, dotted lines and open markers.
+STYLE["flat_repl"] = dict(STYLE["flat"], ls=":", label="C0, replication")
+STYLE["r1_repl"] = dict(STYLE["r1"], ls=":", label="C1, replication")
+REPLICATION_SEEDS = (3001, 3002, 3003, 3004, 3005)
+EARLIER_C0 = (1001, 1002, 1003, 1004, 1005)
+EARLIER_C1 = (1004, 1005, 1006, 1007, 1008, 1009)
 
 
-def draw(ax, key: str, t: pd.DataFrame, band: bool = True, label: bool = True, lw: float | None = None) -> None:
+def draw(ax, key: str, t: pd.DataFrame, band: bool = True, label: bool = True, lw: float | None = None,
+         hollow: bool = False) -> None:
     st = STYLE[key]
     per_seed = t.groupby(["seed", "severity_order"]).psnr_db.mean().unstack("severity_order")
     c = per_seed.mean(axis=0)
@@ -41,7 +49,9 @@ def draw(ax, key: str, t: pd.DataFrame, band: bool = True, label: bool = True, l
         ax.fill_between(per_seed.columns, per_seed.min(axis=0), per_seed.max(axis=0), color=st["color"],
                         alpha=0.13, lw=0)
     ax.plot(c.index, c.values, color=st["color"], marker=st["marker"], ls=st["ls"],
-            label=st["label"] if label else None, markeredgecolor="white", markeredgewidth=0.4,
+            label=st["label"] if label else None,
+            **(dict(markerfacecolor="white", markeredgecolor=st["color"], markeredgewidth=0.7) if hollow else
+               dict(markeredgecolor="white", markeredgewidth=0.4)),
             **({"lw": lw} if lw else {}))
 
 
@@ -56,8 +66,12 @@ def main() -> None:
     scal = v(mf.followup("jsrt_bone_ee_followup_r1c_eedownscale_fold0_seed", seeds=J3), ident_j[0])
     # Low-dose CT: the three planned E/E seeds and all valid follow-up seeds of C0 and C1.
     ee_c = mf.confirmatory("ee", CT)
-    c0_c = v(mf.followup("lodopab_ct_exploratory_he_followup_r1c_r0_seed"), ident_c[0])
-    c1_c = v(mf.followup("lodopab_ct_exploratory_he_followup_r1c_r1reduced_seed"), ident_c[0])
+    c0_c = v(mf.followup("lodopab_ct_exploratory_he_followup_r1c_r0_seed", seeds=EARLIER_C0), ident_c[0])
+    c1_c = v(mf.followup("lodopab_ct_exploratory_he_followup_r1c_r1reduced_seed", seeds=EARLIER_C1), ident_c[0])
+    # The paired replication on new seeds is drawn on its own.
+    c0_r = v(mf.followup("lodopab_ct_exploratory_he_followup_r1c_r0_seed", seeds=REPLICATION_SEEDS), ident_c[0])
+    c1_r = v(mf.followup("lodopab_ct_exploratory_he_followup_r1c_r1reduced_seed", seeds=REPLICATION_SEEDS),
+             ident_c[0])
 
     fig, axes = plt.subplots(1, 3, figsize=(7.16, 1.75), sharey=True)
     ax = axes[0]
@@ -69,6 +83,8 @@ def main() -> None:
     ax.plot(ident_c.index, ident_c.values, color=mf.INK, ls=":", lw=1.0, label="Noisy input")
     for k, t in (("ee", ee_c), ("r1", c1_c), ("flat", c0_c)):
         draw(ax, k, t)
+    for k, t in (("r1_repl", c1_r), ("flat_repl", c0_r)):
+        draw(ax, k, t, band=False, lw=0.9, hollow=True)
     ax.set_title("(b) Low-dose CT, curvature", loc="left")
     ax = axes[2]
     ax.plot(ident_j.index, ident_j.values, color=mf.INK, ls=":", lw=1.0, label="Noisy input")
@@ -90,7 +106,7 @@ def main() -> None:
     fig.savefig(out / "fig_noise_curves.png", dpi=220)
     plt.close(fig)
     seeds = {"ee_j": ee_j, "he_j": he_j, "c0_j": c0_j, "a4": a4, "eescal": scal, "ee_c": ee_c, "c0_c": c0_c,
-             "c1_c": c1_c}
+             "c1_c": c1_c, "c0_repl": c0_r, "c1_repl": c1_r}
     print({k: sorted(t.seed.unique().tolist()) for k, t in seeds.items()})
     print("two-kept seeds:", [sorted(t.seed.unique().tolist()) for t in two])
 

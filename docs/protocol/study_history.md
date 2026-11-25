@@ -10,11 +10,12 @@ All intervals are 95%. Square brackets give the paired crossed bootstrap interva
 
 The follow-up study ran in blocks. Each block's arms, seeds and readings were written down before its runs. All blocks reuse the test sets of the 28-model comparison, which had already been evaluated. The rules therefore guard against flexible analysis within a block, not against the choice of blocks.
 
-- Only the first three blocks were fixed before any follow-up result was known. The other 17 were added after interim results, including the four of the Euclidean block, and four of them responded directly to a result:
+- Only the first three blocks were fixed before any follow-up result was known. The other 18 were added after interim results, including the four of the Euclidean block, and five of them responded directly to a result:
   - more LoDoPaB-CT seeds were added after a flat seed collapsed;
   - the LoDoPaB-CT comparison of C0 with C1 in the same implementation was added after the first two valid C1 seeds had degraded less than every flat seed;
   - a later block (R = 2, affine normalization, more A12 and A23 seeds) was added after the authors reviewed a draft of the results;
-  - the last block, the Euclidean arms of Section 10, was added after all main results were known.
+  - the Euclidean arms of Section 10 were added after all main results were known;
+  - the last block, a paired replication of the LoDoPaB-CT comparison of C0 with C1 on five new seeds, was added because that comparison was unpaired, came from seeds added after interim results and had an interval that barely excluded zero. It is the only LoDoPaB-CT block whose seeds, pairing, readings and analysis script were all fixed before its runs; it is analysed on its own and reuses the LoDoPaB-CT test set (`followup/r1c_confirmatory_ct.md`).
 - Interim looks did not change any rule.
 - The follow-up study asked about bone suppression, where E/E had collapsed in every seed of the comparison and H/E in none, and later about low-dose CT. DIV2K, where H/E degraded more than E/E, served as a negative-control task for the flat network. fastMRI, where both arms mostly collapsed, was not followed up.
 
@@ -90,6 +91,8 @@ The layer normalization keeps its mean subtraction and the sigmoid output remain
 This analysis was designed after the LoDoPaB-CT curvature result. Its hypotheses and measures were written down before anything was computed.
 
 **Reading.** The advantage of curvature on LoDoPaB-CT is not explained by noise driving the features into a more nonlinear regime. It is consistent with a property of the task: curvature helps where the noise is large relative to the intensity range and mixes with real structure at its own scale. This is a hypothesis from three to five checkpoints per arm and a subset of the test images; testing it needs controlled changes of these image properties.
+
+The paired replication (Section 11, block 21) did not confirm the LoDoPaB-CT difference between C0 and C1. The analysis therefore describes the earlier runs and is not read as a mechanism.
 
 ---
 
@@ -170,7 +173,7 @@ Five seeds each were added to E/E and E/E+aug (JSRT) and to E/E (LoDoPaB-CT) wit
 
 ## 11. Planned analyses: reading fixed before the runs, and outcome
 
-The 20 blocks in the order their readings were fixed. This is the complete list that the paper's supplement refers to. The supplement states the general rules and tabulates only the sets that a specific result or a review of the results prompted.
+The 21 blocks in the order their readings were fixed. This is the complete list that the paper's supplement refers to. The supplement states the general rules and tabulates only the sets that a specific result or a review of the results prompted.
 
 Each rule is read on the bootstrap interval of the degradation AUC. Seeds are per arm and new in that block.
 - *Retained*: lower bound above −δ and no seed collapses. *Lost*: upper bound below −δ or at least two seeds collapse. Otherwise *inconclusive*; the paper calls this verdict *undecided*.
@@ -201,3 +204,4 @@ Each rule is read on the bootstrap interval of the degradation AUC. Seeds are pe
 | 18 | One property in E/E: E/E+scal., E/E+calib. (JSRT, 5 each) | *gives the robustness* if no seed collapses and the interval against E/E lies above +δ; *does not* if ≥ 2 collapse; read with all five seeds | E/E+scal.: gives the robustness (0 of 5; interval above +δ); E/E+calib.: inconclusive (three valid of five; no collapse) | yes |
 | 19 | More seeds: E/E and E/E+aug (JSRT, 5 more each), with an evaluator check on the original seed 1001 | pool only if the re-evaluated seed-1001 checkpoints reproduce the stored per-image PSNR to 10⁻⁴ dB; then descriptive: collapse counts, C0 vs E/E, pooled test | check passed (difference 0.0 dB); E/E 6 of 7 collapse, E/E+aug 0 of 8 | yes |
 | 20 | More seeds: E/E (LoDoPaB-CT, 5 more) | descriptive: collapse counts, C0 vs E/E, pooled test | E/E 4 of 8 collapse; pooled with bone suppression 10 of 15 | yes |
+| 21 | Paired replication of the CT comparison: C0 vs C1 on the same new seeds, analysed apart from the earlier runs (LoDoPaB-CT, 5 each) | the earlier difference is *confirmed* if both intervals lie below zero, *supported by the bootstrap only* if only that interval does, *not confirmed* if it includes zero, *reversed* if it lies above zero; also *retained / lost / inconclusive* with δ_L | not confirmed: C0 degraded 0.43 dB less than C1, [−0.28, 1.34] (−0.86, 1.72); retained under both intervals; no seed of either arm collapsed (0 of 5 each); all ten runs valid | yes |

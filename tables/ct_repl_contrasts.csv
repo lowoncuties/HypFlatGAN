@@ -1,0 +1,4 @@
+measure,estimate,boot_lo,boot_hi,re_lo,re_hi,n
+deg_auc,0.4309,-0.2812,1.3444,-0.8587,1.7204,5
+clean,-0.2579,-0.5621,0.0544,-0.7434,0.2277,5
+abs_mean,0.2359,,,,,5

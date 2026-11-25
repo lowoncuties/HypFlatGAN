@@ -6,6 +6,7 @@ group,contrast,n,estimate,boot_lo,boot_hi,re_lo,re_hi,phys,absm,clean,verdict
 "Curvature, bone suppression",C0 vs E/E,7,4.1169,3.5694,4.6507,3.4228,4.8111,7.0394,5.9458,0.9252,--
 "Curvature, low-dose CT (exploratory)",H/E vs C0,3,1.4849,-0.0842,3.3383,-2.8373,5.8072,1.9081,1.8119,0.2006,inconclusive
 "Curvature, low-dose CT (exploratory)",C1 vs C0 (unpaired),5+5,1.8809,0.5636,3.2641,0.0878,3.6739,2.7218,2.1579,0.0211,inconclusive
+"Curvature, low-dose CT (exploratory)",C0 vs C1 (replication),5,0.4309,-0.2812,1.3444,-0.8587,1.7204,,,-0.2579,not confirmed
 "Curvature, low-dose CT (exploratory)",C1 vs H/E,5+3,0.6488,-0.3407,1.3386,-0.7059,2.0035,,0.7400,-0.0559,--
 "Curvature, low-dose CT (exploratory)",C0.5 vs C0,3,2.2473,-0.1158,4.2663,-3.2771,7.7717,3.0492,2.5849,0.0851,--
 "Curvature, low-dose CT (exploratory)",C2 vs C1 (unpaired),3+5,0.0132,-0.7069,1.0095,-1.3318,1.3582,0.1722,0.0984,0.0096,--

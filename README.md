@@ -15,10 +15,11 @@ A Poincaré-ball U-Net generator (HNN++ layers) in a conditional GAN withstood u
 The generator is rewritten exactly as a network of ordinary convolutions with a curvature knob R (curvature c = 0.1R², feature radius m = R). R = 1 is the hyperbolic generator (arm C1); R = 0 is a flat network with the Euclidean function class that keeps the hyperbolic parameterization and initialization (arm C0). Further arms:
 - remove the three layer properties (bias tie, feature down-scaling, calibrated initialization), alone and in every combination;
 - add noise augmentation, drop the adversarial loss, or set the knob to R = 0.5 or R = 2;
-- change the Euclidean generator: affine layer normalization, a standard U-Net with a residual output and a tuned learning rate, and the Euclidean generator with only the feature down-scaling or only the calibrated initialization.
+- change the Euclidean generator: affine layer normalization, a standard U-Net with a residual output and a tuned learning rate, and the Euclidean generator with only the feature down-scaling or only the calibrated initialization;
+- repeat the low-dose CT comparison of C0 with C1 as a paired replication on five new seeds, with its seeds, rule and analysis script fixed before its runs.
 
 The repository reproduces:
-- the 148 training runs from their configurations: 28 of the original comparison, 87 of the follow-up study and 33 of the Euclidean generators added later (3 of them learning-rate tuning runs). Of these, 145 were evaluated on the test set, 14 are invalid by the validity rule, and 131 enter the analyses;
+- the 158 training runs from their configurations: 28 of the original comparison, 87 of the follow-up study, 33 of the Euclidean generators added later (3 of them learning-rate tuning runs) and 10 of the paired replication on low-dose CT. Of these, 155 were evaluated on the test set, 14 are invalid by the validity rule, and 141 enter the analyses;
 - the locked-test evaluation under Gaussian, Poisson, speckle, brightness and contrast corruptions;
 - every statistical result and table of the paper, and its result figures, from the per-run test metrics;
 - numerical checks of Propositions 1–3 and Corollary 1.
@@ -59,7 +60,7 @@ export PYTHONPATH=$PWD/third_party/hyperjax/src:$PWD/src
 
 - `src/hypergan_exp/` — generator and discriminator construction, the reduced form with the curvature knob (`models/reduced_form.py`), the Euclidean generator options (`models/euclidean_affine.py`, `models/euclidean_controls.py`), trainers, locked-test evaluator, corruptions, data loaders and preparation
 - `third_party/hyperjax/` — HyperJAX (Poincaré-ball layers and the reference U-Net)
-- `configs/runs/` — the resolved configuration of each of the 148 runs; `configs/RUNS.csv` maps run → arm → dataset → seed → trainer
+- `configs/runs/` — the resolved configuration of each of the 158 runs; `configs/RUNS.csv` maps run → arm → dataset → seed → trainer
 - `scripts/` — `train.py` and `evaluate.py`
 - `data/` — preparation guide, split manifests, checksums of the per-run test metrics
 - `analysis/` — statistical analyses (one folder per group of analyses) and their result tables; `analysis/reproduce_paper.py` runs them all
@@ -107,7 +108,7 @@ The evaluator writes `test_metrics.parquet` (PSNR per test unit, corruption, sev
 
 ### Step 5 – Reproduce the analyses, tables and figures
 
-Place the 120 per-run `*_test_metrics.parquet` files in `data/metrics/` (from your own Step 4, or from the archived metrics, see `data/README.md`), then:
+Place the 130 per-run `*_test_metrics.parquet` files in `data/metrics/` (from your own Step 4, or from the archived metrics, see `data/README.md`), then:
 
 ```bash
 python analysis/reproduce_paper.py          # all analyses, then tables and figures
@@ -130,7 +131,8 @@ python analysis/euclidean_baselines/select_learning_rate.py                   # 
 - `tables/` — the generated tables of the paper:
   - main text: `tab_arms.tex` (Table II), `tab_rules.tex` (Table III), `tab_contrasts.tex` (Table IV), `tab_properties.tex` (Table V), with their numbers in `main_tables.csv`;
   - supplement: `supp_tab_*.tex` (`docs/reproducibility.md` lists the table number of each file) and the macros `supp_euclid_numbers.tex`;
-  - complete arm summary and comparison rows: `glance_summary.csv`, `keycomp_rows.csv`, `euclid_arms.csv`, `euclid_contrasts.csv`
+  - complete arm summary and comparison rows: `glance_summary.csv`, `keycomp_rows.csv`, `euclid_arms.csv`, `euclid_contrasts.csv`;
+  - per-seed values and contrast of the paired replication on low-dose CT: `ct_repl_runs.csv`, `ct_repl_contrasts.csv`
 - `figures/out/` — the degradation curves (Fig. 2) and the LoDoPaB-CT seeds (Supplementary Fig. S1). Fig. 3 of the paper and Supplementary Fig. S2 show example images of one JSRT test radiograph and one LoDoPaB-CT test slice; they are not included, because no image data are redistributed
 - `analysis/r1_controls/*_inference.csv`, `*_collapse.csv` — contrasts with the readings fixed before the runs (paired crossed bootstrap and seed-level random-effects intervals) and collapse counts
 - `analysis/euclidean_baselines/*_inference.csv` — the standard U-Net, the Euclidean generator with one property, and the added seeds of the Euclidean arms
@@ -157,14 +159,14 @@ python analysis/euclidean_baselines/select_learning_rate.py                   # 
 | Section IV, Props. 1–3, Cor. 1 | `src/hypergan_exp/models/reduced_form.py`, `tests/test_reduction.py` |
 | Section V, arms, measure, intervals and decision rules | `configs/RUNS.csv`, `docs/protocol/`, `analysis/r1_controls/analyse_r1_controls.py` (intervals), `analysis/r2_sensitivity/crossed_unpaired.py` |
 | Table II (arms and results per arm), Table III (decision rules), Table IV (key comparisons), Table V (the three properties) | `figures/make_main_tables.py` |
-| Section VI-A, curvature (JSRT, CT, DIV2K; knob at 0.5 and 2) | `analysis/r1_controls/analyse_r1c_flat.py`, `analyse_amendment6.py`, `analyse_a7b.py`, `analyse_l0_*.py`, `analyse_r1d_c2.py`, `analyse_a7cdf.py` (R = 0.5), `analyse_a9.py` (R = 2), `analysis/r2_sensitivity/prepare_7a.py` |
+| Section VI-A, curvature (JSRT, CT, DIV2K; knob at 0.5 and 2) | `analysis/r1_controls/analyse_r1c_flat.py`, `analyse_amendment6.py`, `analyse_a7b.py`, `analyse_l0_*.py`, `analyse_r1d_c2.py`, `analyse_a7cdf.py` (R = 0.5), `analyse_a9.py` (R = 2), `analysis/r2_sensitivity/prepare_7a.py`, `analyse_ct_confirm.py` (paired replication on CT) |
 | Section VI-B, properties | `analysis/r1_controls/analyse_ablations.py`, `analyse_a7cdf.py`, `analyse_a9.py`, `analysis/r2_round2/` (factorial: `v77_extras.py`) |
 | Section VI-C, the down-scaling in a Euclidean generator and the standard U-Net | `src/hypergan_exp/models/euclidean_controls.py`, `analysis/euclidean_baselines/`, `figures/make_euclidean_tables.py` |
 | Section VI-D, controls (augmentation, L1 only, affine normalization, other corruptions, bone region) | `analysis/r1_controls/analyse_r1_controls.py`, `analyse_r1d_c2.py` (C1+aug), `analyse_a7cdf.py`, `analyse_a9.py`, `analysis/r2_sensitivity/`, `analysis/r2_bone_metric/` |
 | Section VII-A, noise transfer | `analysis/r2_mechanism/` |
 | Fig. 2 | `figures/make_fig_noise_curves.py` |
 | Supplementary Fig. S1 | `figures/make_figures_tnnls.py` |
-| Supplementary tables | `figures/make_supplement_*.py`, `figures/make_euclidean_tables.py`, `figures/make_complete_tables.py` |
+| Supplementary tables | `figures/make_supplement_*.py`, `figures/make_euclidean_tables.py`, `figures/make_complete_tables.py`, `figures/make_ct_replication_tables.py` |
 
 `docs/reproducibility.md` lists the supplement's tables with their files and maps the protocol records to the blocks of runs. `docs/protocol/study_history.md` gives the history of the study: how the blocks were added, the deviations from the written plans, and the block-level table of readings and outcomes.
 

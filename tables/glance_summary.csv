@@ -16,6 +16,8 @@ lodopab_ct_exploratory,E/E,Euclidean generator,--$^a$,8,8,4,11.8454,11.1020,34.8
 lodopab_ct_exploratory,H/E,hyperbolic generator,--,3,3,0,7.5919,16.3221,35.4481,3
 lodopab_ct_exploratory,C1,"H/E retrained, $R=1$",--,5,6,0,6.9431,18.3253,35.3922,6
 lodopab_ct_exploratory,C0,"flat network, $R=0$",inconclusive$^d$,5,5,1,8.8240,14.7207,35.3712,5
+lodopab_ct_exploratory,C1 (repl.),"C1, paired replication on new seeds",--,5,5,0,7.7320,17.0109,35.4648,5
+lodopab_ct_exploratory,C0 (repl.),"C0, paired replication on new seeds",--,5,5,0,7.3011,17.6341,35.2069,5
 lodopab_ct_exploratory,C0.5,knob at $R=0.5$,--,3,3,0,6.8296,17.9721,35.3326,3
 lodopab_ct_exploratory,C2,knob at $R=2$,--,3,3,0,6.9300,19.3932,35.4019,3
 div2k,E/E,Euclidean generator,--,3,3,0,5.9808,19.9107,36.1058,3

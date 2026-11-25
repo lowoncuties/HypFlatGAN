@@ -18,6 +18,8 @@ Writes into tables/:
   supp_tab_lr_selection.tex  learning-rate selection of the standard U-Net (results/euclidean_baselines/lr_selection.json)
   supp_euclid_numbers.tex    the numbers quoted in the supplement text, as macros (euclid_contrasts.csv,
                              euclid_arms.csv)
+The comparisons table also takes the row of the paired LoDoPaB-CT replication from ct_repl_contrasts.csv
+(make_ct_replication_tables.py, run before this script).
 
 glance_summary.csv and keycomp_rows.csv are the complete files that make_complete_tables.py writes.
 Only the standard library is used.
@@ -140,8 +142,19 @@ def comparisons_table() -> None:
                        f"{sgn(x['absm'])} & {sgn(x['clean'])} & -- & -- & 5\\,/\\,3\\\\")
     assert used == set(alt), sorted(set(alt) - used)
     assert sum("C1 vs H/E (unpaired)" in ln for ln in out) == 1
+    # The paired replication of the LoDoPaB-CT comparison (make_ct_replication_tables.py) follows these rows; it is
+    # a row of its own and is never pooled with the earlier unpaired contrast.
+    rep = {r["measure"]: r for r in rows("ct_repl_contrasts.csv")}
+    a_, c_ = rep["deg_auc"], rep["clean"]
+    at = max(i for i, ln in enumerate(out) if "C1 vs H/E (unpaired)" in ln) + 1
+    out.insert(at, f"LoDoPaB-CT & C0 vs C1 (replication)$^{{n}}$ & {sgn(a_['estimate'])} & "
+                   f"{iv(a_['boot_lo'], a_['boot_hi'])} & {iv(a_['re_lo'], a_['re_hi'], '()')} & -- & "
+                   f"{sgn(rep['abs_mean']['estimate'])} & {sgn(c_['estimate'])} & {iv(c_['boot_lo'], c_['boot_hi'])} & "
+                   f"{iv(c_['re_lo'], c_['re_hi'], '()')} & {int(float(a_['n']))}\\\\")
     note = note.replace("C2: curvature knob $R=2$;",
-                        "$^{m}$Post hoc; the arms share no seed. C2: curvature knob $R=2$;")
+                        "$^{m}$Post hoc; the arms share no seed. $^{n}$Paired replication on five new seeds, fixed "
+                        "before its runs and not pooled with the unpaired contrast of the earlier runs "
+                        "(Table~\\ref{tab:supp-seeds-lodopab}(a)). C2: curvature knob $R=2$;")
     note = note.replace("JSRT: 50 test radiographs;",
                         "AUC, $\\sigma/75$ and Mean PSNR: the AUC with the levels at the spacing of the written plan and "
                         "the mean absolute PSNR over $\\sigma>0$ (post hoc; intervals in "
@@ -285,8 +298,7 @@ def harmonize() -> None:
              # the supplement no longer has a table that lists every set of runs with its rule
              "supp_tab_sens_delta.tex": [("the rule for A4 in Table~\\ref{tab:supp-blocks} uses",
                                           "the rule for A4 uses")],
-             "supp_tab_seeds_lodopab.tex": [(" (Table~\\ref{tab:supp-blocks}). $^{\\ddagger}$",
-                                             ". $^{\\ddagger}$")]}
+             }
     for fn, pairs in edits.items():
         p = OUT / fn
         t = p.read_text()
@@ -294,6 +306,9 @@ def harmonize() -> None:
             assert old in t or new in t, (fn, old)
             t = t.replace(old, new)
         p.write_text(t)
+    p = OUT / "supp_tab_seeds_lodopab.tex"  # same reason; a sentence on the replication may follow this one
+    p.write_text(re.sub(r"(seeds come from later (?:blocks|sets)) \(Table~\\ref\{tab:supp-blocks\}\)\.", r"\1.",
+                        p.read_text()))
     # The supplement now says "set" for a group of runs fixed together; the study generators say "block".
     word = re.compile(r"(?<![-\\{:\w])block(s?)\b")
     for fn in ("supp_tab_levels.tex", "supp_tab_comparisons.tex", "supp_tab_sens_delta.tex",

@@ -11,11 +11,14 @@ lodopab_ct_exploratory,E/E,Euclidean generator,"P, A",8.0000,8.0000,4.0000,11.84
 lodopab_ct_exploratory,H/E,hyperbolic generator,P,3.0000,3.0000,0.0000,7.5919,16.3221,35.4481,3.0000,II,,,,,,,,,
 lodopab_ct_exploratory,C1,"H/E retrained in reduced form, knob $R=1$",A,5.0000,6.0000,0.0000,6.9431,18.3253,35.3922,6.0000,II,,,,,,,,,
 lodopab_ct_exploratory,C0,"flat network, knob $R=0$",A,5.0000,5.0000,1.0000,8.8240,14.7207,35.3712,5.0000,II,,,,,,,,,
+lodopab_ct_exploratory,C1 (repl.),"C1, paired replication on new seeds",R,5.0000,5.0000,0.0000,7.7320,17.0109,35.4648,5.0000,II,,,,,,,,,
+lodopab_ct_exploratory,C0 (repl.),"C0, paired replication on new seeds",R,5.0000,5.0000,0.0000,7.3011,17.6341,35.2069,5.0000,II,,,,,,,,,
 ,,,,,,,,,,,III,"Curvature, bone suppression",C0 vs H/E,3,0.4804,0.0743,1.1874,-1.0865,2.0473,retained
 ,,,,,,,,,,,III,"Curvature, bone suppression",C0 vs C1,7,1.3952,0.3326,2.5156,-0.0880,2.8785,retained
 ,,,,,,,,,,,III,"Curvature, bone suppression",C1 vs H/E,3,0.2681,-0.1051,0.6054,-0.6433,1.1795,equivalent
 ,,,,,,,,,,,III,"Curvature, low-dose CT",C0 vs H/E,3,-1.4849,-3.3383,0.0842,-5.8072,2.8373,undecided
-,,,,,,,,,,,III,"Curvature, low-dose CT",C0 vs C1,5+5,-1.8809,-3.2641,-0.5636,-3.6739,-0.0878,C1 more robust$^a$
+,,,,,,,,,,,III,"Curvature, low-dose CT",C0 vs C1 (earlier),5+5,-1.8809,-3.2641,-0.5636,-3.6739,-0.0878,C1 more robust$^a$
+,,,,,,,,,,,III,"Curvature, low-dose CT",C0 vs C1 (repl.),5,0.4309,-0.2812,1.3444,-0.8587,1.7204,retained
 ,,,,,,,,,,,III,"Euclidean generators, bone suppression",C0 vs E/E,7,4.1169,3.5694,4.6507,3.4228,4.8111,--
 ,,,,,,,,,,,III,"Euclidean generators, bone suppression",E/E+scal.\ vs E/E,5,4.3439,3.3946,5.3379,2.8073,5.8805,robust
 ,,,,,,,,,,,III,"Euclidean generators, bone suppression",E/E+scal.\ vs C0,5,0.3277,-0.6002,1.4252,-1.3047,1.9602,--
