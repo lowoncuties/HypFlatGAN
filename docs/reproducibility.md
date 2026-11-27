@@ -97,16 +97,24 @@ Supplementary Table S6 gives the sets that a specific result prompted):
 | `r1c_amendment9_revision_controls.md` | higher curvature (R = 2); affine normalization; property rule (more A12, A23 seeds) |
 | `r1c_amendment10_euclidean_baselines.md` | standard U-Net with learning-rate selection; E/E + down-scaling; E/E + calibrated initialization; more E/E, E/E+aug and CT E/E seeds |
 | `r1c_confirmatory_ct.md` | paired replication on CT: C0 and C1 on five new seeds, the same in both arms |
+| `r1c_replication_jsrt.md` | replication on JSRT: C0, C1, E/E and E/E + down-scaling on five new seeds, the same in all four arms |
 | `r1c_deviations.md` | deviations from the written plans (`protocol/study_history.md`, Section 2) |
 
 No record numbered 8 was issued.
 
 The follow-up is exploratory. Each block's readings were fixed before its runs, but blocks were added after interim results on the same test sets; the records state what had been seen when each was written.
 
-The paired replication is the only LoDoPaB-CT block whose seeds, pairing, readings and analysis script were all fixed
-before its runs. It is analysed on its own and reuses the LoDoPaB-CT test set. Its record gives the SHA-256 of the
-analysis script as frozen before the runs; `analysis/r1_controls/analyse_ct_confirm.py` differs from that file only in
-where it reads the per-run metrics and the slice sample, and in one paragraph of its docstring.
+The two replications, on LoDoPaB-CT and on JSRT, are the only blocks whose seeds, pairing, readings and analysis scripts
+were all fixed before their runs. Each is analysed on its own and reuses the test set of its task. Each record gives the
+SHA-256 of the analysis script as frozen before the runs:
+- `analysis/r1_controls/analyse_ct_confirm.py` differs from its frozen file only in where it reads the per-run metrics
+  and the slice sample, and in one paragraph of its docstring;
+- `analysis/r1_controls/analyse_replication_jsrt.py` differs from its frozen file only in where it reads the per-run
+  metrics and the stored contrast of its self-test, and in the docstring lines that name these places.
+
+Both records say that the block was planned for a revision of the paper and would not be added to the submitted
+manuscript. Both blocks finished before submission, and the submitted paper reports them, whatever they showed: the
+LoDoPaB-CT replication in Section VI-A, the JSRT replication in Section V-B, and both in the supplement.
 
 The records and the analysis scripts name the verdicts as they were written down; the paper uses one name for each: *retained* for *not necessary* and *suffices*, *lost* for *necessary* and *does not suffice*, *equivalent* for *passes* and *matched*, and *undecided* for *inconclusive*.
 
@@ -125,8 +133,8 @@ control, stalled starts, and the Euclidean generators added after the main resul
 | Table S6, the four rows of the sets added after all main results were known | `supp_tab_sets_euclid.tex` | `make_supplement_assembled.py` |
 | Table S7 | `supp_tab_levels.tex`, `supp_tab_r2_levels.tex`, `supp_tab_r2_clip.tex` | `make_supplement_tables.py`, `make_supplement_round2.py` |
 | Table S8 | `supp_tab_arms.tex` | `make_supplement_assembled.py` |
-| Tables S9, S10, S11 | `supp_tab_seeds_jsrt.tex`, `supp_tab_seeds_jsrt_a7.tex`, `supp_tab_seeds_lodopab.tex` | `make_supplement_tables.py`; the replication rows of Table S11: `make_ct_replication_tables.py` |
-| Table S12 | `supp_tab_comparisons_all.tex` | `make_supplement_assembled.py` (from `supp_tab_comparisons.tex`, `supp_tab_sens_delta.tex` and `ct_repl_contrasts.csv`) |
+| Tables S9, S10, S11 | `supp_tab_seeds_jsrt.tex`, `supp_tab_seeds_jsrt_a7.tex`, `supp_tab_seeds_lodopab.tex` | `make_supplement_tables.py`; the replication rows of Table S10: `make_jsrt_replication_tables.py`, of Table S11: `make_ct_replication_tables.py` |
+| Table S12 | `supp_tab_comparisons_all.tex` | `make_supplement_assembled.py` (from `supp_tab_comparisons.tex`, `supp_tab_sens_delta.tex`, `ct_repl_contrasts.csv` and `jsrt_repl_contrasts.csv`) |
 | Table S13 | `supp_tab_r2_factorial.tex` | `make_supplement_round2.py` |
 | Tables S14, S15, S16 | `supp_tab_euclid_seeds.tex`, `supp_tab_euclid_more.tex`, `supp_tab_euclid_comp.tex` | `make_euclidean_tables.py`, cut out by `make_supplement_assembled.py` |
 | Tables S17, S18, S19, S20 | `supp_tab_sens_delta.tex`, `supp_tab_sens_collapse.tex`, `supp_tab_sens_secondary.tex`, `supp_tab_sens_bone.tex` | `make_supplement_sensitivity.py` |
@@ -140,6 +148,7 @@ control, stalled starts, and the Euclidean generators added after the main resul
 - `supp_s_euclid.tex`, `supp_tab_blocks_euclid.tex` and `supp_tab_comparisons.tex` are intermediate files that `make_supplement_assembled.py` reads.
 - `make_complete_tables.py` writes the complete arm summary and comparison rows (`glance_summary.csv`, `keycomp_rows.csv`) from which the main-text and supplement tables select.
 - `make_ct_replication_tables.py` writes the per-seed values and the contrast of the paired replication on LoDoPaB-CT (`ct_repl_runs.csv`, `ct_repl_contrasts.csv`).
+- `make_jsrt_replication_tables.py` writes the per-seed values, the arm summaries and the contrasts of the replication on JSRT (`jsrt_repl_runs.csv`, `jsrt_repl_arms.csv`, `jsrt_repl_contrasts.csv`).
 - The figure PDFs are written without a creation date, so reruns reproduce them.
 
 ## 7. Analyses that need checkpoints or predictions
@@ -164,4 +173,4 @@ Set `HYPERGAN_SHARED_ROOT` to a folder with:
 
 The per-run test metrics, training logs, environment and provenance records, and checkpoints are too large for this repository.
 - Archive DOI: [added after review].
-- `data/metrics_SHA256SUMS.txt` lists the SHA-256 of the 130 metric files the analyses read.
+- `data/metrics_SHA256SUMS.txt` lists the SHA-256 of the 150 metric files the analyses read.

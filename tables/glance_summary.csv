@@ -12,6 +12,10 @@ jsrt_bone,E/E (std.),"E/E, affine LN, residual output, tuned rate",no collapse$^
 jsrt_bone,E/E+scal.,E/E with C0's feature down-scaling,robust$^f$,5,5,0,5.2874,16.9129,33.3096,5
 jsrt_bone,E/E+aug,"E/E, noise augmentation",--$^a$,8,8,0,1.7699,23.4875,33.7387,8
 jsrt_bone,C1+aug,"C1, noise augmentation",equivalent,3,3,0,1.5949,25.1774,33.3669,3
+jsrt_bone,C0 (repl.),"C0, paired replication on new seeds",--,5,5,0,6.0279,19.3310,34.1486,5
+jsrt_bone,C1 (repl.),"C1, paired replication on new seeds",--,5,5,0,5.6055,19.2386,33.9701,5
+jsrt_bone,E/E (repl.),"E/E, paired replication on new seeds",--,4,5,3,8.0891,8.9158,33.2405,5
+jsrt_bone,E/E+scal.\ (repl.),"E/E+scal., paired replication on new seeds",--,3,5,0,5.5371,16.6308,33.1923,5
 lodopab_ct_exploratory,E/E,Euclidean generator,--$^a$,8,8,4,11.8454,11.1020,34.8325,8
 lodopab_ct_exploratory,H/E,hyperbolic generator,--,3,3,0,7.5919,16.3221,35.4481,3
 lodopab_ct_exploratory,C1,"H/E retrained, $R=1$",--,5,6,0,6.9431,18.3253,35.3922,6

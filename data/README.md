@@ -32,10 +32,11 @@ The trainer and the evaluator check every file against the SHA-256 in the manife
 
 ## 4. Per-run test metrics
 
-`analysis/reproduce_paper.py` reads 130 `<run_id>_test_metrics.parquet` files from `data/metrics/` (or from the folder in `$HGC_METRICS`):
+`analysis/reproduce_paper.py` reads 150 `<run_id>_test_metrics.parquet` files from `data/metrics/` (or from the folder in `$HGC_METRICS`):
 - the 87 runs of the follow-up study;
 - the 30 main runs of the Euclidean generators added later (the 3 learning-rate tuning runs have validation outputs only, in `results/euclidean_baselines/`);
 - the 10 runs of the paired replication on LoDoPaB-CT;
+- the 20 runs of the replication on JSRT;
 - two re-evaluations of original seed-1001 checkpoints (`a10eq_*`) and the original E/E seed-1001 metrics they are compared with, for the evaluator check that precedes pooling original and added seeds.
 
 They are produced by `scripts/evaluate.py` (Step 4 of the README) or taken from the archived copy of the paper's metrics. `data/metrics_SHA256SUMS.txt` lists the SHA-256 of every file used for the paper; check with `cd data/metrics && sha256sum -c ../metrics_SHA256SUMS.txt`.
