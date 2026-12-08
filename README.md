@@ -2,7 +2,7 @@
 
 This repository (HypFlatGAN) contains the source code, run configurations, protocol records, derived results and analysis scripts associated with the manuscript:
 
-[Author names, added after review]
+Lukáš Jochymek, Markéta Vašinková and Petr Gajdoš (VSB – Technical University of Ostrava)
 **Does Curvature Make a Hyperbolic GAN Generator Robust to Noise?**
 (2026)
 
@@ -48,7 +48,7 @@ Four public datasets are used; none is redistributed here.
 - HyperJAX, the hyperbolic layer library used by the runs, is included in `third_party/hyperjax/` at the version the runs recorded (base commit `e6bf3aa`).
 
 ```bash
-git clone <anonymized repository URL> HypFlatGAN && cd HypFlatGAN
+git clone https://github.com/lowoncuties/HypFlatGAN.git && cd HypFlatGAN
 python3.11 -m venv .venv && source .venv/bin/activate
 pip install -r requirements-analysis.txt          # analyses only
 pip install -r requirements.txt                   # training, evaluation and tests

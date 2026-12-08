@@ -5,4 +5,13 @@ type: software
 version: 1.0.0
 license: MIT
 authors:
-  - name: "[Author names, added after review]"
+  - family-names: "Jochymek"
+    given-names: "Lukáš"
+    affiliation: "VSB – Technical University of Ostrava"
+  - family-names: "Vašinková"
+    given-names: "Markéta"
+    affiliation: "VSB – Technical University of Ostrava"
+  - family-names: "Gajdoš"
+    given-names: "Petr"
+    affiliation: "VSB – Technical University of Ostrava"
+repository-code: "https://github.com/lowoncuties/HypFlatGAN"

@@ -172,5 +172,5 @@ Set `HYPERGAN_SHARED_ROOT` to a folder with:
 ## 8. Archive
 
 The per-run test metrics, training logs, environment and provenance records, and checkpoints are too large for this repository.
-- Archive DOI: [added after review].
+- The 150 per-run test-metric files are attached to release v1.0.0 of this repository as `per_run_test_metrics.tar` (740 MB); extract it into `data/metrics/`. Training logs and checkpoints are available from the authors on request.
 - `data/metrics_SHA256SUMS.txt` lists the SHA-256 of the 150 metric files the analyses read.
