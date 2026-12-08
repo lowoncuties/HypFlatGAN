@@ -7,7 +7,7 @@
   - The evaluation-only modules for fastMRI and locked-test materialization (`evaluation/frozen.py`, `evaluation/fastmri_locked.py`, `data/fastmri_knee_locked.py`, `frozen_test_materialization.py` and their imports) come from the evaluation code tree.
   - `evaluation/phase1.py`, which evaluated every follow-up run, is identical in both trees.
 - **Only absolute storage paths were changed.** They now read from repository-relative paths or from `HYPERGAN_SHARED_ROOT`. No numerical code was changed.
-- **HyperJAX** (`third_party/hyperjax/`) is the source the runs used.
+- **HyperJAX** is the library the runs used; it is not included in this repository.
   - Its source-tree hash over `src`, `pyproject.toml` and `uv.lock` is `332c5f488440f02f8116e7ca964c8c562b8d63a7430e390d9716aebbf26ac7b8`, the value recorded in every configuration (`software.hyperjax_source_hash`).
   - The trainer verifies this hash before training; `scripts/train.py` prepares the copy it checks.
 - **Generator options added for the follow-up study** (`model.generator`):

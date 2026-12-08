@@ -21,6 +21,10 @@ from pathlib import Path
 import jax
 import jax.numpy as jnp
 import numpy as np
+import pytest
+
+pytest.importorskip("hyperjax")
+
 from hyperjax.image.unet import (
     EuclideanUNetReferenceSpec,
     apply_euclidean_unet_reference,

@@ -20,7 +20,7 @@ The generator is rewritten exactly as a network of ordinary convolutions with a 
 - repeat C0, C1, E/E and E/E with the feature down-scaling on bone suppression as a replication on five new seeds, the same in all four arms, with its seeds, rules and analysis script fixed before its runs.
 
 The repository reproduces:
-- the 178 training runs from their configurations: 28 of the original comparison, 87 of the follow-up study, 33 of the Euclidean generators added later (3 of them learning-rate tuning runs), 10 of the paired replication on low-dose CT and 20 of the replication on bone suppression. Of these, 175 were evaluated on the test set, 17 are invalid by the validity rule, and 158 enter the analyses;
+- the 178 training runs from their configurations (training needs HyperJAX, see Section 3): 28 of the original comparison, 87 of the follow-up study, 33 of the Euclidean generators added later (3 of them learning-rate tuning runs), 10 of the paired replication on low-dose CT and 20 of the replication on bone suppression. Of these, 175 were evaluated on the test set, 17 are invalid by the validity rule, and 158 enter the analyses;
 - the locked-test evaluation under Gaussian, Poisson, speckle, brightness and contrast corruptions;
 - every statistical result and table of the paper, and its result figures, from the per-run test metrics;
 - numerical checks of Propositions 1–3 and Corollary 1.
@@ -45,14 +45,14 @@ Four public datasets are used; none is redistributed here.
 - Linux, Python 3.11.
 - Training and evaluation: one NVIDIA GPU (the paper used RTX A6000, 48 GB), CUDA 12, packages in `requirements.txt` (JAX 0.5.3). The trainers stop without a CUDA device. CT data preparation additionally needs `astra-toolbox`.
 - Analyses, tables, figures and tests: CPU only. The analyses need `requirements-analysis.txt`; the tests need JAX (`requirements.txt`, which also runs on a CPU).
-- HyperJAX, the hyperbolic layer library used by the runs, is included in `third_party/hyperjax/` at the version the runs recorded (base commit `e6bf3aa`).
+- HyperJAX, the authors' hyperbolic layer library used by the runs (base commit `e6bf3aa`), is not included in this repository. Training, evaluation, `tests/test_reduction.py` and `tests/test_generator_options.py` need it (the two tests are skipped without it); the analyses, tables and figures do not.
 
 ```bash
 git clone https://github.com/lowoncuties/HypFlatGAN.git && cd HypFlatGAN
 python3.11 -m venv .venv && source .venv/bin/activate
 pip install -r requirements-analysis.txt          # analyses only
 pip install -r requirements.txt                   # training, evaluation and tests
-export PYTHONPATH=$PWD/third_party/hyperjax/src:$PWD/src
+export PYTHONPATH=$PWD/src
 ```
 
 ---
@@ -60,7 +60,6 @@ export PYTHONPATH=$PWD/third_party/hyperjax/src:$PWD/src
 ## 4. Repository Structure
 
 - `src/hypergan_exp/` — generator and discriminator construction, the reduced form with the curvature knob (`models/reduced_form.py`), the Euclidean generator options (`models/euclidean_affine.py`, `models/euclidean_controls.py`), trainers, locked-test evaluator, corruptions, data loaders and preparation
-- `third_party/hyperjax/` — HyperJAX (Poincaré-ball layers and the reference U-Net)
 - `configs/runs/` — the resolved configuration of each of the 178 runs; `configs/RUNS.csv` maps run → arm → dataset → seed → trainer
 - `scripts/` — `train.py` and `evaluate.py`
 - `data/` — preparation guide, split manifests, checksums of the per-run test metrics
@@ -81,8 +80,8 @@ export PYTHONPATH=$PWD/third_party/hyperjax/src:$PWD/src
 JAX_PLATFORMS=cpu python -m pytest tests
 ```
 
-- `tests/test_reduction.py` compares the reduced form with the HyperJAX generator (twice: with the training code and with an independent NumPy transcription), and checks the curvature rescaling, the O(R²) flat limit and the radius bound.
-- `tests/test_generator_options.py` checks the options added in the follow-up study: the affine normalization, the knob range, the three Euclidean-generator options, and that every shipped configuration resolves to itself with this code.
+- `tests/test_reduction.py` compares the reduced form with the HyperJAX generator (twice: with the training code and with an independent NumPy transcription), and checks the curvature rescaling, the O(R²) flat limit and the radius bound (skipped without HyperJAX).
+- `tests/test_generator_options.py` checks the options added in the follow-up study: the affine normalization, the knob range, the three Euclidean-generator options, and that every shipped configuration resolves to itself with this code (skipped without HyperJAX).
 
 Together they take about three minutes on a CPU.
 

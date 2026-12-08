@@ -21,6 +21,10 @@ import numpy as np
 
 jax.config.update("jax_enable_x64", True)
 
+import pytest
+
+pytest.importorskip("hyperjax")
+
 from hyperjax.image.unet import (  # noqa: E402
     PoincareUNetReferenceSpec,
     apply_poincare_unet_reference,

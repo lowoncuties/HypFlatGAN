@@ -8,3 +8,4 @@ __pycache__/
 /runs/
 /evaluation/
 /shared/
+/third_party/hyperjax/
