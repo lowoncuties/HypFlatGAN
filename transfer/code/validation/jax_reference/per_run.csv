@@ -1,0 +1,30 @@
+arm,seed,clean_psnr_db,degradation_auc_db,absolute_mean_psnr_db,below_identity_rate_sigma75,collapsed,valid,source
+c0,1001,33.0492,5.1382,26.9818,0.0000,False,True,jsrt_bone_he_followup_r1c_r0_fold0_seed1001
+c0,1002,35.0936,7.1205,26.8587,0.0000,False,True,jsrt_bone_he_followup_r1c_r0_fold0_seed1002
+c0,1003,33.3984,4.6568,27.8155,0.0000,False,True,jsrt_bone_he_followup_r1c_r0_fold0_seed1003
+c0,1004,34.9352,6.6508,27.1179,0.0000,False,True,jsrt_bone_he_followup_r1c_r0_fold0_seed1004
+c0,1005,33.1633,4.5093,27.7476,0.0000,False,True,jsrt_bone_he_followup_r1c_r0_fold0_seed1005
+c0,1006,33.4396,4.9988,27.4808,0.0000,False,True,jsrt_bone_he_followup_r1c_r0_fold0_seed1006
+c0,1007,32.8393,4.4609,27.4632,0.0000,False,True,jsrt_bone_he_followup_r1c_r0_fold0_seed1007
+c0,1008,34.8000,6.5854,27.0693,0.0000,False,True,jsrt_bone_he_followup_r1c_r0_fold0_seed1008
+c1,1001,33.9214,4.6517,28.3646,0.0000,False,True,jsrt_bone_he_followup_r1c_r1reduced_fold0_seed1001
+c1,1002,34.9184,8.0250,25.4964,0.0000,False,True,jsrt_bone_he_followup_r1c_r1reduced_fold0_seed1002
+c1,1003,33.4546,4.8756,27.6120,0.0000,False,True,jsrt_bone_he_followup_r1c_r1reduced_fold0_seed1003
+c1,1004,34.7309,9.5568,23.0358,1.0000,True,True,jsrt_bone_he_followup_r1c_r1reduced_fold0_seed1004
+c1,1005,32.5753,3.5932,28.1601,0.0000,False,False,jsrt_bone_he_followup_r1c_r1reduced_fold0_seed1005
+c1,1006,34.9839,7.5787,26.0984,0.0000,False,True,jsrt_bone_he_followup_r1c_r1reduced_fold0_seed1006
+c1,1007,35.0317,8.0457,25.5706,0.0000,False,True,jsrt_bone_he_followup_r1c_r1reduced_fold0_seed1007
+c1,1008,34.6989,6.6444,26.8595,0.0000,False,True,jsrt_bone_he_followup_r1c_r1reduced_fold0_seed1008
+ee,1001,32.2531,10.1940,19.9237,1.0000,True,False,jsrt_bone_ee_m7_generator_confirmatory_fold0 (public unit table)
+ee,1002,33.2613,10.4886,20.6141,1.0000,True,True,jsrt_bone_ee_m7_generator_confirmatory_fold0 (public unit table)
+ee,1003,33.1206,9.1917,21.7484,1.0000,True,True,jsrt_bone_ee_m7_generator_confirmatory_fold0 (public unit table)
+ee,1004,33.5847,9.7474,22.1066,1.0000,True,True,jsrt_bone_ee_followup_r1c_ee_fold0_seed1004
+ee,1005,32.7462,8.5347,22.5300,0.9800,True,True,jsrt_bone_ee_followup_r1c_ee_fold0_seed1005
+ee,1006,32.3263,14.3072,15.8726,1.0000,True,False,jsrt_bone_ee_followup_r1c_ee_fold0_seed1006
+ee,1007,32.7631,9.3567,22.0092,0.0000,False,True,jsrt_bone_ee_followup_r1c_ee_fold0_seed1007
+ee,1008,33.0736,10.4271,20.5013,1.0000,True,True,jsrt_bone_ee_followup_r1c_ee_fold0_seed1008
+ee_scal,1001,33.0143,4.5249,27.4147,0.0000,False,True,jsrt_bone_ee_followup_r1c_eedownscale_fold0_seed1001
+ee_scal,1002,33.2727,4.7660,27.3882,0.0000,False,True,jsrt_bone_ee_followup_r1c_eedownscale_fold0_seed1002
+ee_scal,1003,33.7005,5.5096,27.1067,0.0000,False,True,jsrt_bone_ee_followup_r1c_eedownscale_fold0_seed1003
+ee_scal,1004,33.3728,6.2965,25.7666,0.0000,False,True,jsrt_bone_ee_followup_r1c_eedownscale_fold0_seed1004
+ee_scal,1005,33.1878,5.3400,26.5789,0.0000,False,True,jsrt_bone_ee_followup_r1c_eedownscale_fold0_seed1005

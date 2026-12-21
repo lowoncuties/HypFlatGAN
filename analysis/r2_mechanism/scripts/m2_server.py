@@ -1,8 +1,8 @@
 """M2 (nonlinearity use of the C1 generators) with the forward-pass sanity check. Post hoc, CPU only.
 
 Usage (CPU only), one process per task with that task's code tree and environment:
-  CUDA_VISIBLE_DEVICES= JAX_PLATFORMS=cpu PYTHONPATH=$HJ/src:$FLAT/<code_a3|code_a2>/eval/src:<this dir> \
-      python m2_server.py TASK OUTDIR [--sanity-images N]
+  CUDA_VISIBLE_DEVICES= JAX_PLATFORMS=cpu PYTHONPATH=third_party/hyperjax/src:src \
+      python analysis/r2_mechanism/scripts/m2_server.py TASK OUTDIR [--sanity-images N]
 Reads OUTDIR/subset.json (written by m1_m3_server.py). Writes m2_sanity_<task>.csv, m2_layer_stats_<task>.csv and
 m2_validation_<task>.json. Aborts (exit 3) if the sanity check fails.
 """

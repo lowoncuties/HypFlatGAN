@@ -1,0 +1,60 @@
+\begin{table}[!htbp]
+\caption{Transfer Study: Parameters, Learning Rates and Run Times}
+\label{tab:supp-tr-compute}
+\centering\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Arm} & \textbf{Runs} & \textbf{Parameters} & \textbf{Rate factor} & \textbf{Training} & \textbf{Inference}\\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Mayo abdomen CT}}\\
+NAFNet & 5 & 29.16 & 1.0 & 10.17 & 135.4\\
+NAFNet+scal. & 5 & 29.16 & 1.0 & 9.05 & 118.8\\
+NAFNet+aug & 5 & 29.16 & 1.0 & 9.20 & 118.6\\
+NAFNet+scal.+aug & 5 & 29.16 & 1.0 & 10.01 & 118.1\\
+E/E & 5 & 4.90 & 10.0 & 3.46 & 50.7\\
+E/E+scal. & 5 & 4.90 & 10.0 & 3.23 & 47.0\\
+E/E (IN) & 5 & 4.90 & 10.0 & 2.81 & 36.6\\
+E/E (IN)+scal. & 5 & 4.90 & 10.0 & 2.89 & 39.0\\
+C0 & 5 & 4.90 & 3.0 & 3.57 & 64.6\\
+C1 & 5 & 4.90 & 3.0 & 8.23 & 156.0\\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Mayo chest CT}}\\
+NAFNet & 5 & 29.16 & 1.0 & 9.00 & 117.4\\
+NAFNet+scal. & 5 & 29.16 & 1.0 & 12.18 & 137.1\\
+NAFNet+aug & 5 & 29.16 & 1.0 & 9.23 & 118.3\\
+NAFNet+scal.+aug & 5 & 29.16 & 1.0 & 9.37 & 118.6\\
+E/E & 5 & 4.90 & 3.0 & 3.48 & 49.6\\
+E/E+scal. & 5 & 4.90 & 3.0 & 2.42 & 34.4\\
+E/E (IN) & 5 & 4.90 & 3.0 & 2.82 & 37.2\\
+E/E (IN)+scal. & 5 & 4.90 & 3.0 & 3.36 & 43.1\\
+C0 & 5 & 4.90 & 3.0 & 3.53 & 62.8\\
+C1 & 5 & 4.90 & 3.0 & 7.45 & 132.9\\
+\midrule
+\multicolumn{6}{@{}l}{\emph{M4Raw}}\\
+NAFNet & 5 & 29.16 & 1.0 & 9.15 & 30.4\\
+NAFNet+scal. & 5 & 29.16 & 1.0 & 10.16 & 34.1\\
+NAFNet+aug & 5 & 29.16 & 0.1 & 9.23 & 34.7\\
+NAFNet+scal.+aug & 5 & 29.16 & 0.1 & 10.28 & 34.0\\
+E/E & 5 & 4.90 & 3.0 & 2.73 & 10.4\\
+E/E+scal. & 5 & 4.90 & 3.0 & 2.42 & 9.6\\
+E/E (IN) & 5 & 4.90 & 10.0 & 2.82 & 11.5\\
+E/E (IN)+scal. & 5 & 4.90 & 10.0 & 2.88 & 10.4\\
+C0 & 5 & 4.90 & 3.0 & 3.07 & 16.0\\
+C1 & 5 & 4.90 & 3.0 & 7.05 & 55.3\\
+\midrule
+\multicolumn{6}{@{}l}{\emph{ct2xr}}\\
+NAFNet & 5 & 29.16 & 1.0 & 7.96 & 119.0\\
+NAFNet+scal. & 5 & 29.16 & 1.0 & 8.57 & 119.1\\
+NAFNet+aug & 5 & 29.16 & 1.0 & 9.08 & 119.0\\
+NAFNet+scal.+aug & 5 & 29.16 & 1.0 & 9.14 & 119.0\\
+E/E & 5 & 4.90 & 3.0 & 2.73 & 38.6\\
+E/E+scal. & 5 & 4.90 & 3.0 & 3.18 & 46.2\\
+E/E (IN) & 5 & 4.90 & 3.0 & 2.82 & 36.2\\
+E/E (IN)+scal. & 5 & 4.90 & 3.0 & 2.88 & 37.3\\
+C0 & 5 & 4.90 & 3.0 & 4.10 & 80.9\\
+C1 & 5 & 4.90 & 3.0 & 7.36 & 128.6\\
+\bottomrule
+\end{tabular}
+\par\smallskip\begin{minipage}{0.95\linewidth}\scriptsize All runs, valid or not. Parameters of the generator in millions. Rate factor: the selected multiple of the learning rate of the main text, the same for both arms of a pair. Training: GPU hours per run. Inference: milliseconds per image. Hardware included NVIDIA GeForce RTX 4090 and NVIDIA RTX A6000 GPUs.\end{minipage}
+\end{table}

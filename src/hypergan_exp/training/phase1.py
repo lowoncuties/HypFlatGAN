@@ -254,7 +254,7 @@ def execute_phase1(config: Phase1Config, output: str | Path) -> dict[str, Any]:
     hyperjax_root = (
         Path(configured_hyperjax).resolve()
         if configured_hyperjax
-        else (project / "../../HyperJAX").resolve()
+        else (project / "third_party/hyperjax").resolve()
     )
     state_report = collect_full_git_state(project, hyperjax_root)
     actual_hyperjax = state_report["hyperjax"]

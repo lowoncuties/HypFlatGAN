@@ -1,0 +1,37 @@
+{
+ "precision_digits": 120,
+ "random_cases": 120,
+ "worst": {
+  "A_literal_vs_reduced": 3.8501195132897627e-119,
+  "sqrtc_v_vs_2|z|asinh(a)": 8.467882419045508e-120,
+  "T_literal_vs_reduced_rel": 6.382797774495995e-90,
+  "eq6_vs_signed_distance_rel": 5.403577043877376e-119,
+  "midpoint_mobius_vs_hyperboloid_rel": 3.970794799008584e-120,
+  "midpoint_equidistance": 5.266725004195073e-119,
+  "midpoint_half_distance": 3.7176882382553455e-119,
+  "layernorm_identity": 5.808887872273977e-121,
+  "scale_identity_rel": 8.178533280980578e-121
+ },
+ "flat_limit_single_conv": [
+  {
+   "c": 0.01,
+   "rel_err": 0.2090407718325165,
+   "rel_err_over_c": 20.904077183251648
+  },
+  {
+   "c": 0.0001,
+   "rel_err": 0.002180428942344948,
+   "rel_err_over_c": 21.804289423449482
+  },
+  {
+   "c": 1e-06,
+   "rel_err": 2.1915644815217984e-05,
+   "rel_err_over_c": 21.915644815217984
+  },
+  {
+   "c": 1e-08,
+   "rel_err": 2.1916817478200868e-07,
+   "rel_err_over_c": 21.916817478200866
+  }
+ ]
+}

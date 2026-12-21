@@ -1,0 +1,35 @@
+\begin{table}[!htbp]
+\caption{Transfer Study: Sensitivity of the Tested Contrasts to the Validity Rule (Post Hoc)}
+\label{tab:supp-tr-sensitivity}
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llccccccl@{}}
+\toprule
+\textbf{Contrast} & \textbf{Seeds} & \textbf{$n$} & \textbf{Est.} & \textbf{Bootstrap 95\%} & \textbf{Seed-level 95\%} & \textbf{Mean PSNR, harder levels} & \textbf{PSNR, trained level} & \textbf{Verdict}\\
+\midrule
+\multicolumn{9}{@{}l}{\emph{Mayo abdomen CT}}\\
+Down-scaling with augmentation & valid & 3 & $-$0.53 & [$-$0.82, $-$0.20] & [$-$1.28, 0.22] & $-$0.14 [$-$0.81, 0.59] & +0.39 [$-$0.61, 1.29] & undecided\\
+ & all & 5 & $-$0.56 & [$-$0.98, $-$0.14] & [$-$1.21, 0.10] & +0.16 [$-$0.87, 1.42] & +0.71 [$-$0.73, 2.37] & does not help\\
+Down-scaling in E/E (IN) & valid & 2 & $-$0.27 & [$-$0.51, $-$0.10] & -- & +0.46 [$-$0.28, 1.24] & +0.73 [$-$0.03, 1.61] & undecided\\
+ & all & 5 & $-$0.06 & [$-$0.28, 0.14] & [$-$0.36, 0.24] & +0.11 [$-$0.56, 0.68] & +0.17 [$-$0.67, 0.91] & undecided\\
+Mechanism & valid & 2 & +0.34 & [0.14, 0.59] & -- & $-$0.22 [$-$1.00, 0.37] & $-$0.56 [$-$1.50, 0.06] & undecided\\
+ & all & 5 & +0.12 & [$-$0.11, 0.35] & [$-$0.21, 0.45] & +0.03 [$-$0.51, 0.71] & $-$0.09 [$-$0.82, 0.80] & undecided\\
+NAFNet against E/E (IN) & valid & 2 & +0.33 & [0.06, 0.67] & -- & $-$0.54 [$-$1.72, 0.78] & $-$0.86 [$-$1.91, 0.39] & undecided\\
+ & all & 5 & +0.08 & [$-$0.15, 0.34] & [$-$0.27, 0.44] & $-$0.20 [$-$0.88, 0.40] & $-$0.28 [$-$1.06, 0.42] & undecided\\
+\midrule
+\multicolumn{9}{@{}l}{\emph{Mayo chest CT}}\\
+Curvature & valid & 4 & +0.27 & [0.01, 0.46] & [$-$0.17, 0.71] & +0.53 [0.12, 0.94] & +0.26 [0.04, 0.47] & undecided\\
+ & all & 5 & +0.84 & [0.11, 2.03] & [$-$0.77, 2.46] & $-$3.39 [$-$11.33, 0.79] & $-$4.24 [$-$13.32, 0.39] & undecided\\
+\midrule
+\multicolumn{9}{@{}l}{\emph{M4Raw}}\\
+Down-scaling in E/E (IN) & valid & 4 & $-$0.74 & [$-$1.43, $-$0.06] & [$-$1.96, 0.48] & $-$0.25 [$-$0.92, 0.39] & +0.49 [0.24, 0.75] & undecided\\
+ & all & 5 & $-$0.34 & [$-$1.16, 0.52] & [$-$1.72, 1.03] & $-$0.11 [$-$0.70, 0.44] & +0.24 [$-$0.32, 0.66] & undecided\\
+Mechanism & valid & 4 & +0.73 & [0.07, 1.40] & [$-$0.47, 1.92] & +0.30 [$-$0.42, 1.04] & $-$0.42 [$-$0.64, $-$0.25] & undecided\\
+ & all & 5 & +0.32 & [$-$0.56, 1.14] & [$-$1.08, 1.71] & +0.14 [$-$0.48, 0.79] & $-$0.18 [$-$0.56, 0.36] & undecided\\
+NAFNet against E/E (IN) & valid & 4 & +0.98 & [0.24, 1.91] & [$-$0.61, 2.56] & +0.16 [$-$0.44, 0.77] & $-$0.82 [$-$1.35, $-$0.35] & undecided\\
+ & all & 5 & +0.53 & [$-$0.51, 1.60] & [$-$1.11, 2.17] & +0.02 [$-$0.48, 0.54] & $-$0.51 [$-$1.17, 0.20] & undecided\\
+\bottomrule
+\end{tabular}}
+\par\smallskip\begin{minipage}{0.95\linewidth}\scriptsize Post hoc. Seeds: \emph{valid}, the fixed analysis, in which a run enters only if its PSNR at the trained level exceeds that of the unmodified input; \emph{all}, the same analysis with this rule switched off, so that all 200 runs enter. $n$: paired seeds. Est.: difference in the PSNR lost at the unseen levels (dB), with its two intervals; the next two columns give the difference in dB with its bootstrap interval. The table lists every tested contrast whose seeds differ between the two analyses; all other tested contrasts have the same estimates, intervals and verdicts in both. Margins, the correction for multiple tests and the verdict rules were applied anew to all runs. Of the 140 other tests (the other measures and the external test sets), 1 changes its verdict: the mechanism contrast on M4Raw for the SSIM lost at the unseen levels, from undecided (+2.79 [1.36, 4.23] [$-$0.04, 5.61], $n=4$) to positive (+2.62 [1.47, 3.95] [0.65, 4.58], $n=5$; estimate with its bootstrap and seed-level intervals, values multiplied by 100). Mean PSNR at the trained level in dB (seeds) of the arms with an excluded run, valid seeds and then all seeds: Mayo abdomen CT, NAFNet+aug: 31.30 (4) and 30.80 (5); Mayo abdomen CT, NAFNet+scal.+aug: 32.13 (4) and 31.52 (5); Mayo abdomen CT, E/E (IN): 30.37 (3) and 30.10 (5); Mayo abdomen CT, E/E (IN)+scal.: 31.02 (2) and 30.27 (5); Mayo chest CT, C1: 27.15 (4) and 22.68 (5); M4Raw, E/E (IN)+scal.: 27.79 (4) and 27.62 (5).\end{minipage}
+\end{table}

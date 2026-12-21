@@ -13,6 +13,8 @@ lodopab_ct_exploratory,C1,"H/E retrained in reduced form, knob $R=1$",A,5.0000,6
 lodopab_ct_exploratory,C0,"flat network, knob $R=0$",A,5.0000,5.0000,1.0000,8.8240,14.7207,35.3712,5.0000,II,,,,,,,,,
 lodopab_ct_exploratory,C1 (repl.),"C1, paired replication on new seeds",R,5.0000,5.0000,0.0000,7.7320,17.0109,35.4648,5.0000,II,,,,,,,,,
 lodopab_ct_exploratory,C0 (repl.),"C0, paired replication on new seeds",R,5.0000,5.0000,0.0000,7.3011,17.6341,35.2069,5.0000,II,,,,,,,,,
+lodopab_ct_exploratory,E/E (new seeds),E/E on the seeds of the replication,R,5.0000,5.0000,2.0000,11.2437,12.8644,34.8748,5.0000,II,,,,,,,,,
+lodopab_ct_exploratory,E/E+scal.,"E/E with the feature down-scaling of C0, same seeds",R,5.0000,5.0000,1.0000,9.0688,13.7941,34.3154,5.0000,II,,,,,,,,,
 ,,,,,,,,,,,III,"Curvature, bone suppression",C0 vs H/E,3,0.4804,0.0743,1.1874,-1.0865,2.0473,retained
 ,,,,,,,,,,,III,"Curvature, bone suppression",C0 vs C1,7,1.3952,0.3326,2.5156,-0.0880,2.8785,retained
 ,,,,,,,,,,,III,"Curvature, bone suppression",C1 vs H/E,3,0.2681,-0.1051,0.6054,-0.6433,1.1795,equivalent
@@ -23,6 +25,9 @@ lodopab_ct_exploratory,C0 (repl.),"C0, paired replication on new seeds",R,5.0000
 ,,,,,,,,,,,III,"Euclidean generators, bone suppression",E/E+scal.\ vs E/E,5,4.3439,3.3946,5.3379,2.8073,5.8805,robust
 ,,,,,,,,,,,III,"Euclidean generators, bone suppression",E/E+scal.\ vs C0,5,0.3277,-0.6002,1.4252,-1.3047,1.9602,--
 ,,,,,,,,,,,III,"Euclidean generators, bone suppression",E/E (std.) vs C0,5,-6.2774,-7.2882,-5.2831,-7.6890,-4.8658,--
+,,,,,,,,,,,III,"Euclidean generators, low-dose CT (new seeds)",C0 vs E/E,5,3.9425,3.4177,4.5265,3.0669,4.8182,--
+,,,,,,,,,,,III,"Euclidean generators, low-dose CT (new seeds)",E/E+scal.\ vs E/E,5,2.1749,0.8301,3.5379,-0.0446,4.3944,undecided
+,,,,,,,,,,,III,"Euclidean generators, low-dose CT (new seeds)",E/E+scal.\ vs C0,5,-1.7676,-2.8604,-0.5518,-3.5970,0.0618,undecided
 ,,,,,,,,,,,III,"Controls, bone suppression","C0 vs E/E, $L_1$ only",3,1.4661,0.6399,2.6279,-1.1781,4.1104,--$^b$
 ,,,,,,,,,,,III,"Controls, bone suppression",E/E (aff.) vs C0,3,-4.5901,-5.2312,-3.8134,-6.3673,-2.8129,--$^b$
 ,,,,,,,,,,,III,"Controls, bone suppression",C1+aug vs E/E+aug,3,0.0840,-0.3267,0.5237,-1.0126,1.1806,equivalent

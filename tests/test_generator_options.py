@@ -18,12 +18,13 @@ from __future__ import annotations
 import csv
 from pathlib import Path
 
-import jax
-import jax.numpy as jnp
 import numpy as np
 import pytest
 
+jax = pytest.importorskip("jax")
 pytest.importorskip("hyperjax")
+import jax.numpy as jnp  # noqa: E402
+
 
 from hyperjax.image.unet import (
     EuclideanUNetReferenceSpec,

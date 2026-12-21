@@ -1,0 +1,61 @@
+\begin{table}[!htbp]
+\caption{Transfer Study: Results per Arm}
+\label{tab:supp-tr-arms-results}
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+\textbf{Arm} & \textbf{Seeds} & \textbf{Collapsed units} & \textbf{PSNR, trained} & \textbf{PSNR, harder} & \textbf{PSNR lost (SD)} & \textbf{PSNR, hardest} & \textbf{SSIM lost ($\times100$)} & \textbf{Task, trained} & \textbf{Task, harder}\\
+\midrule
+\multicolumn{10}{@{}l}{\emph{Mayo abdomen CT; degraded input: 30.08~dB at the trained level, 23.99~dB over the harder levels}}\\
+NAFNet & 5 & 0\% & 32.40 & 28.91 & 3.48 (0.10) & 27.05 & 5.57 & 98.6 & 97.7\\
+NAFNet+scal. & 5 & 0\% & 32.29 & 28.83 & 3.47 (0.07) & 26.96 & 5.50 & 98.6 & 97.7\\
+NAFNet+aug & 4 of 5 & 0\% & 31.30 & 28.15 & 3.15 (0.35) & 26.43 & 6.74 & 98.6 & 97.7\\
+NAFNet+scal.+aug & 4 of 5 & 0\% & 32.13 & 28.32 & 3.80 (0.05) & 26.32 & 7.36 & 98.6 & 97.6\\
+E/E & 5 & 0\% & 32.56 & 28.89 & 3.67 (0.11) & 26.85 & 5.43 & 98.6 & 97.5\\
+E/E+scal. & 5 & 0\% & 32.64 & 29.03 & 3.61 (0.10) & 27.04 & 5.48 & 98.6 & 97.6\\
+E/E (IN) & 3 of 5 & 0\% & 30.37 & 27.38 & 2.99 (0.16) & 25.42 & 5.54 & 98.5 & 97.4\\
+E/E (IN)+scal. & 2 of 5 & 0\% & 31.02 & 27.81 & 3.21 (0.05) & 25.75 & 5.74 & 98.5 & 97.4\\
+C0 & 5 & 0\% & 32.22 & 28.54 & 3.68 (0.10) & 26.51 & 5.52 & 98.4 & 97.4\\
+C1 & 5 & 0\% & 32.19 & 28.48 & 3.71 (0.10) & 26.39 & 5.67 & 98.5 & 97.4\\
+\midrule
+\multicolumn{10}{@{}l}{\emph{Mayo chest CT; degraded input: 20.35~dB at the trained level, 14.86~dB over the harder levels}}\\
+NAFNet & 5 & 0\% & 25.71 & 21.39 & 4.31 (0.15) & 19.35 & 20.84 & 99.1 & 97.5\\
+NAFNet+scal. & 5 & 0\% & 26.02 & 22.23 & 3.79 (0.07) & 20.42 & 18.59 & 99.1 & 97.7\\
+NAFNet+aug & 5 & 0\% & 27.16 & 24.56 & 2.60 (0.06) & 23.19 & 11.26 & 99.1 & 97.6\\
+NAFNet+scal.+aug & 5 & 0\% & 26.71 & 23.69 & 3.01 (0.07) & 22.19 & 12.96 & 99.1 & 97.6\\
+E/E & 5 & 0\% & 26.60 & 23.46 & 3.14 (0.13) & 21.87 & 14.03 & 98.9 & 97.0\\
+E/E+scal. & 5 & 0\% & 26.61 & 23.13 & 3.48 (0.29) & 21.29 & 16.03 & 99.0 & 97.2\\
+E/E (IN) & 5 & 0\% & 26.74 & 23.48 & 3.26 (0.13) & 21.49 & 13.70 & 99.0 & 97.6\\
+E/E (IN)+scal. & 5 & 0\% & 26.65 & 23.39 & 3.26 (0.11) & 21.38 & 13.83 & 98.9 & 97.7\\
+C0 & 5 & 0\% & 26.92 & 23.70 & 3.22 (0.15) & 22.00 & 16.32 & 99.0 & 97.5\\
+C1 & 4 of 5 & 0\% & 27.15 & 24.18 & 2.97 (0.21) & 22.63 & 16.02 & 99.1 & 97.5\\
+\midrule
+\multicolumn{10}{@{}l}{\emph{M4Raw; degraded input: 27.08~dB at the trained level, 19.09~dB over the harder levels}}\\
+NAFNet & 5 & 0\% & 27.98 & 19.89 & 8.09 (0.20) & 12.80 & 29.29 & 89.4 & 50.0\\
+NAFNet+scal. & 5 & 0\% & 27.70 & 19.81 & 7.90 (0.33) & 12.72 & 30.17 & 89.5 & 51.7\\
+NAFNet+aug & 5 & 0\% & 27.88 & 20.32 & 7.56 (0.09) & 13.18 & 21.25 & 89.1 & 56.7\\
+NAFNet+scal.+aug & 5 & 0\% & 27.94 & 20.40 & 7.55 (0.39) & 13.22 & 22.05 & 88.4 & 46.8\\
+E/E & 5 & 0\% & 27.76 & 19.79 & 7.98 (0.15) & 12.66 & 30.78 & 89.6 & 51.8\\
+E/E+scal. & 5 & 0\% & 27.82 & 19.82 & 8.00 (0.15) & 12.74 & 28.90 & 89.6 & 54.8\\
+E/E (IN) & 5 & 0\% & 27.39 & 23.66 & 3.73 (0.82) & 20.11 & 11.14 & 88.0 & 50.0\\
+E/E (IN)+scal. & 4 of 5 & 0\% & 27.79 & 23.34 & 4.45 (1.07) & 19.96 & 12.17 & 88.5 & 50.0\\
+C0 & 5 & 0\% & 27.94 & 20.26 & 7.68 (0.16) & 12.96 & 27.17 & 89.3 & 53.7\\
+C1 & 5 & 0\% & 27.89 & 19.95 & 7.94 (0.39) & 12.87 & 29.08 & 88.0 & 54.0\\
+\midrule
+\multicolumn{10}{@{}l}{\emph{ct2xr; degraded input: 24.74~dB at the trained level, 23.76~dB over the harder levels}}\\
+NAFNet & 5 & 94\% & 39.00 & 28.31 & 10.69 (0.35) & 19.58 & 11.83 & 98.3 & 95.3\\
+NAFNet+scal. & 5 & 95\% & 37.96 & 27.72 & 10.24 (0.59) & 19.31 & 13.73 & 98.1 & 94.3\\
+NAFNet+aug & 5 & 0\% & 35.93 & 35.42 & 0.51 (0.17) & 34.34 & 0.12 & 97.9 & 97.8\\
+NAFNet+scal.+aug & 5 & 0\% & 35.26 & 34.84 & 0.42 (0.05) & 33.92 & 0.12 & 97.7 & 97.6\\
+E/E & 5 & 82\% & 36.09 & 27.09 & 9.00 (0.77) & 20.29 & 3.58 & 97.1 & 91.3\\
+E/E+scal. & 5 & 48\% & 35.91 & 27.93 & 7.98 (0.51) & 21.70 & 3.22 & 97.0 & 91.4\\
+E/E (IN) & 5 & 3\% & 28.15 & 26.67 & 1.48 (0.20) & 25.85 & 1.58 & 88.9 & 85.4\\
+E/E (IN)+scal. & 5 & 5\% & 28.23 & 26.39 & 1.84 (0.47) & 25.01 & 2.07 & 88.8 & 85.8\\
+C0 & 5 & 60\% & 35.82 & 27.79 & 8.04 (0.42) & 21.29 & 1.56 & 96.9 & 90.4\\
+C1 & 5 & 49\% & 34.81 & 27.68 & 7.12 (0.92) & 21.70 & 1.22 & 97.0 & 88.7\\
+\bottomrule
+\end{tabular}}
+\par\smallskip\begin{minipage}{0.95\linewidth}\scriptsize Means over the valid seeds, on the dataset's own test set; PSNR in dB. Seeds: ``$N$ of $M$'' is $N$ valid of $M$ trained seeds; a single number means that all are valid. Collapsed units: share of test units that collapsed at the hardest level. PSNR, harder: mean over the unseen harder levels. PSNR lost: the primary measure, with the standard deviation over seeds. Task: task measure ($\times100$) at the trained level and over the harder levels.\end{minipage}
+\end{table}

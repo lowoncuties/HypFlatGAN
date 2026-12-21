@@ -1,0 +1,49 @@
+\begin{table}[!htbp]
+\caption{Transfer Study: Secondary Measures}
+\label{tab:supp-tr-secondary}
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Contrast} & \textbf{SSIM lost ($\times100$)} & \textbf{$p$ (corr.)} & \textbf{MS-SSIM lost ($\times100$)} & \textbf{$p$ (corr.)} & \textbf{Task measure ($\times100$)} & \textbf{$p$ (corr.)}\\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Mayo abdomen CT}}\\
+Down-scaling in NAFNet & +0.08 [$-$0.51, 0.69] & 0.094 & +0.07 [$-$0.16, 0.30] & 0.068 & +0.02 [$-$0.06, 0.11] & 0.484\\
+Down-scaling with augmentation & $-$0.31 [$-$1.43, 1.44] & 0.030 & $-$0.23 [$-$0.53, 0.18] & 0.010 & $-$0.06 [$-$0.12, $-$0.00] & 0.068\\
+Down-scaling in E/E & $-$0.06 [$-$0.26, 0.08] & 0.269 & $-$0.02 [$-$0.10, 0.05] & 0.215 & +0.08 [$-$0.01, 0.16] & 0.050\\
+Down-scaling in E/E (IN) & $-$0.24 [$-$0.68, 0.19] & 0.128 & $-$0.04 [$-$0.24, 0.20] & 0.269 & +0.02 [$-$0.07, 0.09] & 0.571\\
+Mechanism & +0.33 [$-$0.10, 0.73] & 0.030 & +0.09 [$-$0.11, 0.24] & 0.166 & +0.07 [$-$0.00, 0.16] & 0.166\\
+NAFNet against E/E (IN) & +0.22 [$-$0.47, 0.88] & 0.094 & +0.13 [$-$0.34, 0.60] & 0.166 & +0.03 [$-$0.15, 0.21] & 0.269\\
+Curvature & $-$0.14 [$-$0.43, 0.12] & 0.094 & $-$0.05 [$-$0.22, 0.09] & 0.128 & $-$0.02 [$-$0.20, 0.13] & 0.850\\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Mayo chest CT}}\\
+Down-scaling in NAFNet & +2.26 [1.62, 3.03] & 0.010 & +1.65 [1.02, 2.36] & 0.010 & +0.19 [0.03, 0.36] & 0.068\\
+Down-scaling with augmentation & $-$1.70 [$-$2.36, $-$1.21] & 0.010 & $-$0.40 [$-$0.68, $-$0.11] & 0.021 & +0.08 [$-$0.07, 0.24] & 0.094\\
+Down-scaling in E/E & $-$2.00 [$-$3.59, $-$0.66] & 0.010 & $-$1.56 [$-$2.65, $-$0.59] & 0.010 & +0.16 [$-$0.03, 0.34] & 0.010\\
+Down-scaling in E/E (IN) & $-$0.14 [$-$0.65, 0.45] & 0.010 & $-$0.14 [$-$0.64, 0.35] & 0.010 & +0.01 [$-$0.19, 0.16] & 0.850\\
+Mechanism & $-$1.86 [$-$3.95, $-$0.37] & 0.010 & $-$1.42 [$-$2.95, $-$0.12] & 0.010 & +0.16 [$-$0.10, 0.47] & 0.010\\
+NAFNet against E/E (IN) & +2.39 [1.22, 3.57] & 0.010 & +1.79 [0.81, 2.68] & 0.010 & +0.18 [$-$0.03, 0.46] & 0.128\\
+Curvature & +0.64 [$-$0.85, 1.86] & 0.010 & +0.24 [$-$0.28, 0.75] & 0.010 & +0.01 [$-$0.13, 0.15] & 0.945\\
+\midrule
+\multicolumn{7}{@{}l}{\emph{M4Raw}}\\
+Down-scaling in NAFNet & $-$0.88 [$-$1.75, $-$0.08] & $<$0.001 & $-$0.11 [$-$0.59, 0.37] & $<$0.001 & +1.74 [$-$1.56, 4.31] & $<$0.001\\
+Down-scaling with augmentation & $-$0.80 [$-$2.27, 0.41] & $<$0.001 & $-$1.94 [$-$2.72, $-$1.10] & $<$0.001 & $-$9.96 [$-$12.57, $-$7.57] & $<$0.001\\
+Down-scaling in E/E & +1.88 [0.98, 2.82] & $<$0.001 & +1.24 [0.79, 1.64] & $<$0.001 & +3.01 [1.28, 5.56] & $<$0.001\\
+Down-scaling in E/E (IN) & $-$1.11 [$-$1.71, $-$0.51] & $<$0.001 & +0.32 [$-$1.11, 1.77] & $<$0.001 & +0.73 [$-$6.82, 8.58] & 0.010\\
+Mechanism & +2.79 [1.36, 4.23] & $<$0.001 & +0.87 [$-$0.56, 2.07] & $<$0.001 & +2.77 [$-$2.87, 8.39] & $<$0.001\\
+NAFNet against E/E (IN) & +0.62 [$-$0.08, 1.77] & $<$0.001 & $-$0.32 [$-$1.89, 1.24] & $<$0.001 & +0.40 [$-$9.84, 8.99] & 0.162\\
+Curvature & $-$1.91 [$-$3.57, $-$0.03] & $<$0.001 & $-$1.85 [$-$2.93, $-$0.65] & $<$0.001 & +0.28 [$-$3.74, 3.63] & 0.162\\
+\midrule
+\multicolumn{7}{@{}l}{\emph{ct2xr}}\\
+Down-scaling in NAFNet & $-$1.89 [$-$2.44, $-$1.40] & $<$0.001 & $-$0.22 [$-$0.45, 0.01] & $<$0.001 & $-$1.05 [$-$1.71, $-$0.45] & $<$0.001\\
+Down-scaling with augmentation & $-$0.01 [$-$0.06, 0.05] & 0.006 & +0.00 [$-$0.02, 0.03] & 0.003 & $-$0.13 [$-$0.42, 0.15] & $<$0.001\\
+Down-scaling in E/E & +0.36 [$-$0.03, 0.89] & $<$0.001 & +0.39 [0.33, 0.46] & $<$0.001 & +0.15 [$-$0.08, 0.39] & $<$0.001\\
+Down-scaling in E/E (IN) & $-$0.49 [$-$0.63, $-$0.35] & $<$0.001 & $-$0.06 [$-$0.16, 0.08] & $<$0.001 & +0.33 [$-$0.61, 1.30] & $<$0.001\\
+Mechanism & +0.85 [0.40, 1.49] & $<$0.001 & +0.45 [0.29, 0.61] & $<$0.001 & $-$0.19 [$-$1.05, 0.65] & 0.004\\
+NAFNet against E/E (IN) & $-$1.40 [$-$1.91, $-$0.91] & $<$0.001 & $-$0.16 [$-$0.52, 0.16] & $<$0.001 & $-$1.38 [$-$2.93, 0.09] & $<$0.001\\
+Curvature & +0.34 [0.13, 0.57] & $<$0.001 & +0.08 [$-$0.10, 0.27] & $<$0.001 & $-$1.70 [$-$2.98, $-$0.06] & $<$0.001\\
+\bottomrule
+\end{tabular}}
+\par\smallskip\begin{minipage}{0.95\linewidth}\scriptsize Difference with its 95\% bootstrap interval, multiplied by 100; positive values favor the first-named arm (a smaller loss, or a higher task measure at the harder levels). $p$ (corr.): corrected within the secondary family. Task measure: Dice overlap of the segmentations for CT and MRI, and the bone-residual measure for the radiographs (Section~\ref{supp:transfer}); ``--'': not available.\end{minipage}
+\end{table}

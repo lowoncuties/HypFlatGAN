@@ -1,8 +1,8 @@
 """M1 (noise transfer, from the evaluator's stored predictions) and M3 (task statistics). Post hoc, CPU only.
 
 Usage (CPU only; needs checkpoints and data under HYPERGAN_SHARED_ROOT):
-  CUDA_VISIBLE_DEVICES= JAX_PLATFORMS=cpu PYTHONPATH=$HJ/src:$FLAT/code_a2/eval/src:<this dir> \
-      python m1_m3_server.py OUTDIR [workers]
+  CUDA_VISIBLE_DEVICES= JAX_PLATFORMS=cpu PYTHONPATH=third_party/hyperjax/src:src \
+      python analysis/r2_mechanism/scripts/m1_m3_server.py OUTDIR [workers]
 Writes subset.json, m1_noise_transfer.csv, m3_task_stats.csv (subset), m3_task_stats_full.csv (secondary: all JSRT
 test images and the 5-slice-per-patient LoDoPaB-CT sample), m3_histograms.csv.
 The stored predictions are the generators' own outputs on the evaluator's inputs (sha256 checked against the

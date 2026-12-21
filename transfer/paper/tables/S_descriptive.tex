@@ -1,0 +1,27 @@
+\begin{table}[!htbp]
+\caption{Transfer Study: Descriptive Contrasts}
+\label{tab:supp-tr-descriptive}
+\centering\scriptsize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Contrast} & \textbf{Abdomen CT} & \textbf{Chest CT} & \textbf{Brain MRI} & \textbf{Radiographs}\\
+\midrule
+\multicolumn{5}{@{}l}{\emph{PSNR lost at the unseen levels}}\\
+Remedies: NAFNet+aug vs NAFNet+scal. & +0.32 [0.06, 0.60] & +1.19 [1.04, 1.34] & +0.34 [0.06, 0.62] & +9.73 [9.15, 10.35]\\
+Augmentation: NAFNet+aug vs NAFNet & +0.37 [0.11, 0.67] & +1.71 [1.52, 1.95] & +0.53 [0.38, 0.70] & +10.17 [9.73, 10.63]\\
+Hyperbolic lead: C1 vs E/E & $-$0.04 [$-$0.20, 0.13] & +0.20 [$-$0.05, 0.47] & +0.04 [$-$0.25, 0.31] & +1.88 [1.07, 2.60]\\
+Flat network against scaled E/E: C0 vs E/E+scal. & $-$0.06 [$-$0.21, 0.08] & +0.27 [0.04, 0.51] & +0.32 [0.12, 0.52] & $-$0.06 [$-$0.43, 0.40]\\
+Normalization: E/E vs E/E (IN) & $-$0.71 [$-$1.16, $-$0.34] & +0.12 [$-$0.11, 0.33] & $-$4.25 [$-$4.93, $-$3.57] & $-$7.52 [$-$8.27, $-$6.83]\\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Mean PSNR over the harder levels}}\\
+Remedies: NAFNet+aug vs NAFNet+scal. & $-$0.72 [$-$1.23, $-$0.23] & +2.32 [2.11, 2.56] & +0.52 [0.44, 0.59] & +7.70 [7.27, 8.24]\\
+Augmentation: NAFNet+aug vs NAFNet & $-$0.92 [$-$1.59, $-$0.36] & +3.16 [2.79, 3.56] & +0.43 [0.36, 0.51] & +7.11 [6.69, 7.59]\\
+Hyperbolic lead: C1 vs E/E & $-$0.41 [$-$0.57, $-$0.21] & +0.75 [0.39, 1.13] & +0.16 [$-$0.11, 0.44] & +0.59 [$-$0.02, 1.20]\\
+Flat network against scaled E/E: C0 vs E/E+scal. & $-$0.48 [$-$0.82, $-$0.15] & +0.57 [0.30, 0.84] & +0.44 [0.31, 0.62] & $-$0.14 [$-$0.78, 0.46]\\
+Normalization: E/E vs E/E (IN) & +1.40 [0.46, 2.58] & $-$0.02 [$-$0.39, 0.38] & $-$3.87 [$-$4.39, $-$3.34] & +0.42 [$-$0.23, 1.15]\\
+\bottomrule
+\end{tabular}}
+\par\smallskip\begin{minipage}{0.95\linewidth}\scriptsize Difference in dB with its 95\% bootstrap interval; positive values favor the first-named arm (a smaller loss, or a higher mean PSNR). Not tested.\end{minipage}
+\end{table}

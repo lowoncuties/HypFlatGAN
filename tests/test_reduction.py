@@ -15,15 +15,15 @@ from __future__ import annotations
 
 import math
 
-import jax
-import jax.numpy as jnp
 import numpy as np
+import pytest
+
+jax = pytest.importorskip("jax")
+pytest.importorskip("hyperjax")
+import jax.numpy as jnp  # noqa: E402
 
 jax.config.update("jax_enable_x64", True)
 
-import pytest
-
-pytest.importorskip("hyperjax")
 
 from hyperjax.image.unet import (  # noqa: E402
     PoincareUNetReferenceSpec,

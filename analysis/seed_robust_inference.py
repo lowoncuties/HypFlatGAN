@@ -26,7 +26,6 @@ interval construction. Run from the repository root with .venv/bin/python.
 from __future__ import annotations
 
 import hashlib
-import json
 from pathlib import Path
 
 import numpy as np
@@ -63,6 +62,9 @@ def official_bootstrap(matrix: np.ndarray, namespace: str) -> np.ndarray:
 
 def crossed_re_interval(matrix: np.ndarray) -> tuple[float, float, float, float]:
     S, U = matrix.shape
+    if S < 2 or U < 2:
+        # A crossed interval requires replication along both axes.
+        return (np.nan,) * 4
     grand = matrix.mean()
     seed_means, unit_means = matrix.mean(axis=1), matrix.mean(axis=0)
     ms_s = U * np.sum((seed_means - grand) ** 2) / (S - 1)

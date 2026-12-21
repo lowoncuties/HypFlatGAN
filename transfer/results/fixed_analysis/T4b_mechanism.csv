@@ -1,0 +1,5 @@
+train_dataset,mechanism,QU_verdict,QU_estimate_db,N_null_verdict,N_estimate_db,N_margin_db,M_verdict,M_estimate_db,supporting_MN_verdict,supporting_MN_estimate_db
+mayo_ldct_abdomen,undecided,undecided,0.0548342,undecided,-0.268198,0.2,undecided,0.336677,undecided,0.325448
+mayo_ldct_chest,contradicted,no,-0.339817,undecided,-0.00444767,0.2,undecided,-0.33537,yes,0.530553
+m4raw_denoise,contradicted,no,-0.0267908,undecided,-0.739905,0.2,undecided,0.725095,undecided,0.976354
+ct2xr_bone,undecided,yes,1.01993,undecided,-0.362618,0.509965,yes,1.38255,undecided,0.805893

@@ -1,0 +1,146 @@
+{
+  "analysis": "sensitivity, all completed runs (the validity rule of the fixed analysis is not applied)",
+  "claim": {
+    "cost": {
+      "details": [],
+      "met": true,
+      "parameters_equal": true,
+      "time_within_tolerance": true
+    },
+    "curvature_by_dataset": {
+      "ct2xr_bone": "undecided",
+      "m4raw_denoise": "undecided",
+      "mayo_ldct_abdomen": "undecided",
+      "mayo_ldct_chest": "undecided"
+    },
+    "datasets_not_run": [],
+    "deltas": {
+      "ct2xr_bone|N": 0.5099652536177144,
+      "ct2xr_bone|Q1": 5.087103813795246,
+      "ct2xr_bone|Q2": 5.087103813795246,
+      "ct2xr_bone|Q3": 0.938671226606068,
+      "ct2xr_bone|QU": 0.938671226606068,
+      "fastmri_knee_external|N": 0.2,
+      "fastmri_knee_external|Q1": 0.9454105424840566,
+      "fastmri_knee_external|Q2": 0.9454105424840566,
+      "fastmri_knee_external|Q3": 0.3804436289162782,
+      "fastmri_knee_external|QU": 0.3804436289162782,
+      "jsrt_bone_anchor|N": 0.2,
+      "jsrt_bone_anchor|Q1": 1.3455808821802986,
+      "jsrt_bone_anchor|Q2": 1.3455808821802986,
+      "jsrt_bone_anchor|Q3": 0.2,
+      "jsrt_bone_anchor|QU": 0.2,
+      "lodopab_ct_external|N": 0.2,
+      "lodopab_ct_external|Q1": 0.27019638905388943,
+      "lodopab_ct_external|Q2": 0.27019638905388943,
+      "lodopab_ct_external|Q3": 0.5106932345875298,
+      "lodopab_ct_external|QU": 0.5106932345875298,
+      "m4raw_denoise|N": 0.2,
+      "m4raw_denoise|Q1": 0.2635748981090488,
+      "m4raw_denoise|Q2": 0.2635748981090488,
+      "m4raw_denoise|Q3": 0.2,
+      "m4raw_denoise|QU": 0.2,
+      "mayo_ldct_abdomen|N": 0.2,
+      "mayo_ldct_abdomen|Q1": 0.2352355375012186,
+      "mayo_ldct_abdomen|Q2": 0.2352355375012186,
+      "mayo_ldct_abdomen|Q3": 0.2,
+      "mayo_ldct_abdomen|QU": 0.2,
+      "mayo_ldct_chest|N": 0.2,
+      "mayo_ldct_chest|Q1": 0.8565650044342131,
+      "mayo_ldct_chest|Q2": 0.8565650044342131,
+      "mayo_ldct_chest|Q3": 0.38481570910629054,
+      "mayo_ldct_chest|QU": 0.38481570910629054,
+      "szch_des|N": 0.2,
+      "szch_des|Q1": 0.2,
+      "szch_des|Q2": 0.2,
+      "szch_des|Q3": 0.2688364545005293,
+      "szch_des|QU": 0.2688364545005293
+    },
+    "mechanism_by_modality": {
+      "CT": "contradicted",
+      "MRI": "contradicted",
+      "XR": "undecided"
+    },
+    "mechanism_outcome": "fails",
+    "modality_verdicts": {
+      "Q1|CT": "undecided",
+      "Q1|MRI": "undecided",
+      "Q1|XR": "no",
+      "Q2|CT": "no",
+      "Q2|MRI": "undecided",
+      "Q2|XR": "no"
+    },
+    "outcome": "fails",
+    "standard_test_met_everywhere": false,
+    "standard_test_violated_somewhere": true
+  },
+  "fixed_script_sha256": "dfeb3399561c1d6dfdb536de3249cc567a589555982b38fa31e91284b796e254",
+  "runs_entering": 200,
+  "runs_left_out_by_the_fixed_analysis": [
+    {
+      "arm": "nafnetaug",
+      "psnr_identity_trained": 30.075374732319446,
+      "psnr_trained": 28.812945837210297,
+      "seed": 4001,
+      "train_dataset": "mayo_ldct_abdomen"
+    },
+    {
+      "arm": "nafnetscalaug",
+      "psnr_identity_trained": 30.075374732319446,
+      "psnr_trained": 29.084110206293253,
+      "seed": 4003,
+      "train_dataset": "mayo_ldct_abdomen"
+    },
+    {
+      "arm": "innorm",
+      "psnr_identity_trained": 30.075374732319446,
+      "psnr_trained": 29.797379026222643,
+      "seed": 4001,
+      "train_dataset": "mayo_ldct_abdomen"
+    },
+    {
+      "arm": "innorm",
+      "psnr_identity_trained": 30.075374732319446,
+      "psnr_trained": 29.60088721919371,
+      "seed": 4005,
+      "train_dataset": "mayo_ldct_abdomen"
+    },
+    {
+      "arm": "innormscal",
+      "psnr_identity_trained": 30.075374732319446,
+      "psnr_trained": 30.01452893526456,
+      "seed": 4001,
+      "train_dataset": "mayo_ldct_abdomen"
+    },
+    {
+      "arm": "innormscal",
+      "psnr_identity_trained": 30.075374732319446,
+      "psnr_trained": 29.298022538829454,
+      "seed": 4002,
+      "train_dataset": "mayo_ldct_abdomen"
+    },
+    {
+      "arm": "innormscal",
+      "psnr_identity_trained": 30.075374732319446,
+      "psnr_trained": 30.01050957405299,
+      "seed": 4005,
+      "train_dataset": "mayo_ldct_abdomen"
+    },
+    {
+      "arm": "r1reduced",
+      "psnr_identity_trained": 20.348807012089246,
+      "psnr_trained": 4.830946685306108,
+      "seed": 4003,
+      "train_dataset": "mayo_ldct_chest"
+    },
+    {
+      "arm": "innormscal",
+      "psnr_identity_trained": 27.083273182599132,
+      "psnr_trained": 26.959042057300394,
+      "seed": 4005,
+      "train_dataset": "m4raw_denoise"
+    }
+  ],
+  "status": "post hoc; the fixed analysis and its output are unchanged",
+  "this_script_sha256": "c835d7ccd0048d47a385e336a87242b3c7c8281d3f374dcb70f2b93c76d3d14c"
+}

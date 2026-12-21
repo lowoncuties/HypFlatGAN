@@ -3,7 +3,7 @@
 Items: 1 clean fit vs robustness (correlations, absolute measures, clean-adjusted AUC); 2 low-noise cost and
 clipping; 3 the 2^3 property factorial; 6 task x curvature interaction; 7 within-arm correlations;
 8 A13 on absolute measures; 9 E/E baseline quality. Items 4 (provenance) and 5 (Holm) are separate files.
-Run with the project .venv: ../../../../.venv/bin/python analyse_round2.py
+Run with python analyse_round2.py
 """
 from __future__ import annotations
 

@@ -1,0 +1,596 @@
+{
+  "arms": {
+    "m4raw_denoise|innormscal": {
+      "all": {
+        "abs_psnr_harder": 23.5508,
+        "loss_psnr": 4.07209,
+        "psnr_trained": 27.6228,
+        "seeds": 5
+      },
+      "valid": {
+        "abs_psnr_harder": 23.343,
+        "loss_psnr": 4.44575,
+        "psnr_trained": 27.7888,
+        "seeds": 4
+      }
+    },
+    "mayo_ldct_abdomen|innorm": {
+      "all": {
+        "abs_psnr_harder": 27.1512,
+        "loss_psnr": 2.94865,
+        "psnr_trained": 30.0998,
+        "seeds": 5
+      },
+      "valid": {
+        "abs_psnr_harder": 27.381,
+        "loss_psnr": 2.98588,
+        "psnr_trained": 30.3669,
+        "seeds": 3
+      }
+    },
+    "mayo_ldct_abdomen|innormscal": {
+      "all": {
+        "abs_psnr_harder": 27.2588,
+        "loss_psnr": 3.01283,
+        "psnr_trained": 30.2716,
+        "seeds": 5
+      },
+      "valid": {
+        "abs_psnr_harder": 27.8056,
+        "loss_psnr": 3.21185,
+        "psnr_trained": 31.0175,
+        "seeds": 2
+      }
+    },
+    "mayo_ldct_abdomen|nafnetaug": {
+      "all": {
+        "abs_psnr_harder": 27.7909,
+        "loss_psnr": 3.01386,
+        "psnr_trained": 30.8048,
+        "seeds": 5
+      },
+      "valid": {
+        "abs_psnr_harder": 28.1545,
+        "loss_psnr": 3.14822,
+        "psnr_trained": 31.3027,
+        "seeds": 4
+      }
+    },
+    "mayo_ldct_abdomen|nafnetscalaug": {
+      "all": {
+        "abs_psnr_harder": 27.9477,
+        "loss_psnr": 3.57021,
+        "psnr_trained": 31.5179,
+        "seeds": 5
+      },
+      "valid": {
+        "abs_psnr_harder": 28.324,
+        "loss_psnr": 3.80235,
+        "psnr_trained": 32.1263,
+        "seeds": 4
+      }
+    },
+    "mayo_ldct_chest|r1reduced": {
+      "all": {
+        "abs_psnr_harder": 20.3105,
+        "loss_psnr": 2.37364,
+        "psnr_trained": 22.6841,
+        "seeds": 5
+      },
+      "valid": {
+        "abs_psnr_harder": 24.1804,
+        "loss_psnr": 2.96705,
+        "psnr_trained": 27.1474,
+        "seeds": 4
+      }
+    }
+  },
+  "contrasts": {
+    "m4raw_denoise|M": {
+      "all": {
+        "abs_psnr_harder": {
+          "boot_high": 0.788466,
+          "boot_low": -0.484792,
+          "estimate": 0.136773,
+          "seed_high": 1.16199,
+          "seed_low": -0.888439
+        },
+        "loss_psnr": {
+          "boot_high": 1.1427,
+          "boot_low": -0.563418,
+          "estimate": 0.316097,
+          "seed_high": 1.70822,
+          "seed_low": -1.07603
+        },
+        "margin": NaN,
+        "psnr_trained": {
+          "boot_high": 0.35621,
+          "boot_low": -0.562362,
+          "estimate": -0.179323,
+          "seed_high": 0.539872,
+          "seed_low": -0.898518
+        },
+        "seeds": 5,
+        "verdict": "undecided"
+      },
+      "valid": {
+        "abs_psnr_harder": {
+          "boot_high": 1.03957,
+          "boot_low": -0.417808,
+          "estimate": 0.300727,
+          "seed_high": 1.66007,
+          "seed_low": -1.05862
+        },
+        "loss_psnr": {
+          "boot_high": 1.40163,
+          "boot_low": 0.0669228,
+          "estimate": 0.725095,
+          "seed_high": 1.9168,
+          "seed_low": -0.466609
+        },
+        "margin": NaN,
+        "psnr_trained": {
+          "boot_high": -0.249137,
+          "boot_low": -0.643399,
+          "estimate": -0.424368,
+          "seed_high": -0.0792977,
+          "seed_low": -0.769437
+        },
+        "seeds": 4,
+        "verdict": "undecided"
+      }
+    },
+    "m4raw_denoise|MN": {
+      "all": {
+        "abs_psnr_harder": {
+          "boot_high": 0.542698,
+          "boot_low": -0.484844,
+          "estimate": 0.0215213,
+          "seed_high": 0.85297,
+          "seed_low": -0.809927
+        },
+        "loss_psnr": {
+          "boot_high": 1.59633,
+          "boot_low": -0.505493,
+          "estimate": 0.531175,
+          "seed_high": 2.16815,
+          "seed_low": -1.1058
+        },
+        "margin": NaN,
+        "psnr_trained": {
+          "boot_high": 0.196459,
+          "boot_low": -1.17483,
+          "estimate": -0.509654,
+          "seed_high": 0.555121,
+          "seed_low": -1.57443
+        },
+        "seeds": 5,
+        "verdict": "undecided"
+      },
+      "valid": {
+        "abs_psnr_harder": {
+          "boot_high": 0.767372,
+          "boot_low": -0.443243,
+          "estimate": 0.15851,
+          "seed_high": 1.2526,
+          "seed_low": -0.935578
+        },
+        "loss_psnr": {
+          "boot_high": 1.91271,
+          "boot_low": 0.241357,
+          "estimate": 0.976354,
+          "seed_high": 2.56462,
+          "seed_low": -0.611915
+        },
+        "margin": NaN,
+        "psnr_trained": {
+          "boot_high": -0.34783,
+          "boot_low": -1.35186,
+          "estimate": -0.817844,
+          "seed_high": 0.119912,
+          "seed_low": -1.7556
+        },
+        "seeds": 4,
+        "verdict": "undecided"
+      }
+    },
+    "m4raw_denoise|N": {
+      "all": {
+        "abs_psnr_harder": {
+          "boot_high": 0.438685,
+          "boot_low": -0.704234,
+          "estimate": -0.106714,
+          "seed_high": 0.806783,
+          "seed_low": -1.02021
+        },
+        "loss_psnr": {
+          "boot_high": 0.516841,
+          "boot_low": -1.16302,
+          "estimate": -0.342887,
+          "seed_high": 1.03287,
+          "seed_low": -1.71865
+        },
+        "margin": 0.2,
+        "psnr_trained": {
+          "boot_high": 0.655835,
+          "boot_low": -0.316099,
+          "estimate": 0.236173,
+          "seed_high": 0.998102,
+          "seed_low": -0.525755
+        },
+        "seeds": 5,
+        "verdict": "undecided"
+      },
+      "valid": {
+        "abs_psnr_harder": {
+          "boot_high": 0.387447,
+          "boot_low": -0.918655,
+          "estimate": -0.253019,
+          "seed_high": 0.957761,
+          "seed_low": -1.4638
+        },
+        "loss_psnr": {
+          "boot_high": -0.0630621,
+          "boot_low": -1.42525,
+          "estimate": -0.739905,
+          "seed_high": 0.478288,
+          "seed_low": -1.9581
+        },
+        "margin": 0.2,
+        "psnr_trained": {
+          "boot_high": 0.745292,
+          "boot_low": 0.237464,
+          "estimate": 0.486886,
+          "seed_high": 0.945405,
+          "seed_low": 0.0283657
+        },
+        "seeds": 4,
+        "verdict": "undecided"
+      }
+    },
+    "mayo_ldct_abdomen|M": {
+      "all": {
+        "abs_psnr_harder": {
+          "boot_high": 0.714436,
+          "boot_low": -0.508309,
+          "estimate": 0.0302263,
+          "seed_high": 0.827954,
+          "seed_low": -0.767502
+        },
+        "loss_psnr": {
+          "boot_high": 0.35347,
+          "boot_low": -0.112468,
+          "estimate": 0.119018,
+          "seed_high": 0.451862,
+          "seed_low": -0.213827
+        },
+        "margin": NaN,
+        "psnr_trained": {
+          "boot_high": 0.796904,
+          "boot_low": -0.816745,
+          "estimate": -0.0887916,
+          "seed_high": 0.986524,
+          "seed_low": -1.16411
+        },
+        "seeds": 5,
+        "verdict": "undecided"
+      },
+      "valid": {
+        "abs_psnr_harder": {
+          "boot_high": 0.373913,
+          "boot_low": -1.00251,
+          "estimate": -0.223204,
+          "seed_high": NaN,
+          "seed_low": NaN
+        },
+        "loss_psnr": {
+          "boot_high": 0.594717,
+          "boot_low": 0.144828,
+          "estimate": 0.336677,
+          "seed_high": NaN,
+          "seed_low": NaN
+        },
+        "margin": NaN,
+        "psnr_trained": {
+          "boot_high": 0.0584919,
+          "boot_low": -1.50453,
+          "estimate": -0.559882,
+          "seed_high": NaN,
+          "seed_low": NaN
+        },
+        "seeds": 2,
+        "verdict": "undecided"
+      }
+    },
+    "mayo_ldct_abdomen|MN": {
+      "all": {
+        "abs_psnr_harder": {
+          "boot_high": 0.403302,
+          "boot_low": -0.881703,
+          "estimate": -0.195618,
+          "seed_high": 0.696987,
+          "seed_low": -1.08822
+        },
+        "loss_psnr": {
+          "boot_high": 0.343299,
+          "boot_low": -0.14557,
+          "estimate": 0.0829293,
+          "seed_high": 0.436355,
+          "seed_low": -0.270496
+        },
+        "margin": NaN,
+        "psnr_trained": {
+          "boot_high": 0.422624,
+          "boot_low": -1.06443,
+          "estimate": -0.278547,
+          "seed_high": 0.716041,
+          "seed_low": -1.27314
+        },
+        "seeds": 5,
+        "verdict": "undecided"
+      },
+      "valid": {
+        "abs_psnr_harder": {
+          "boot_high": 0.777785,
+          "boot_low": -1.71851,
+          "estimate": -0.537275,
+          "seed_high": NaN,
+          "seed_low": NaN
+        },
+        "loss_psnr": {
+          "boot_high": 0.670562,
+          "boot_low": 0.0559461,
+          "estimate": 0.325448,
+          "seed_high": NaN,
+          "seed_low": NaN
+        },
+        "margin": NaN,
+        "psnr_trained": {
+          "boot_high": 0.385177,
+          "boot_low": -1.91386,
+          "estimate": -0.862723,
+          "seed_high": NaN,
+          "seed_low": NaN
+        },
+        "seeds": 2,
+        "verdict": "undecided"
+      }
+    },
+    "mayo_ldct_abdomen|N": {
+      "all": {
+        "abs_psnr_harder": {
+          "boot_high": 0.676475,
+          "boot_low": -0.555181,
+          "estimate": 0.107604,
+          "seed_high": 0.888412,
+          "seed_low": -0.673205
+        },
+        "loss_psnr": {
+          "boot_high": 0.140448,
+          "boot_low": -0.282344,
+          "estimate": -0.0641836,
+          "seed_high": 0.235328,
+          "seed_low": -0.363695
+        },
+        "margin": 0.2,
+        "psnr_trained": {
+          "boot_high": 0.91223,
+          "boot_low": -0.674391,
+          "estimate": 0.171787,
+          "seed_high": 1.18114,
+          "seed_low": -0.837567
+        },
+        "seeds": 5,
+        "verdict": "undecided"
+      },
+      "valid": {
+        "abs_psnr_harder": {
+          "boot_high": 1.24071,
+          "boot_low": -0.281517,
+          "estimate": 0.459545,
+          "seed_high": NaN,
+          "seed_low": NaN
+        },
+        "loss_psnr": {
+          "boot_high": -0.101885,
+          "boot_low": -0.512896,
+          "estimate": -0.268198,
+          "seed_high": NaN,
+          "seed_low": NaN
+        },
+        "margin": 0.2,
+        "psnr_trained": {
+          "boot_high": 1.6135,
+          "boot_low": -0.0339409,
+          "estimate": 0.727743,
+          "seed_high": NaN,
+          "seed_low": NaN
+        },
+        "seeds": 2,
+        "verdict": "undecided"
+      }
+    },
+    "mayo_ldct_abdomen|Q2": {
+      "all": {
+        "abs_psnr_harder": {
+          "boot_high": 1.41542,
+          "boot_low": -0.874361,
+          "estimate": 0.156772,
+          "seed_high": 1.9724,
+          "seed_low": -1.65885
+        },
+        "loss_psnr": {
+          "boot_high": -0.137228,
+          "boot_low": -0.981906,
+          "estimate": -0.556348,
+          "seed_high": 0.10115,
+          "seed_low": -1.21385
+        },
+        "margin": 0.235236,
+        "psnr_trained": {
+          "boot_high": 2.37084,
+          "boot_low": -0.727925,
+          "estimate": 0.713119,
+          "seed_high": 3.15982,
+          "seed_low": -1.73358
+        },
+        "seeds": 5,
+        "verdict": "does not help"
+      },
+      "valid": {
+        "abs_psnr_harder": {
+          "boot_high": 0.5864,
+          "boot_low": -0.81147,
+          "estimate": -0.142837,
+          "seed_high": 1.67864,
+          "seed_low": -1.96432
+        },
+        "loss_psnr": {
+          "boot_high": -0.203605,
+          "boot_low": -0.823918,
+          "estimate": -0.529586,
+          "seed_high": 0.219398,
+          "seed_low": -1.27857
+        },
+        "margin": 0.2,
+        "psnr_trained": {
+          "boot_high": 1.29007,
+          "boot_low": -0.613,
+          "estimate": 0.386749,
+          "seed_high": 2.84022,
+          "seed_low": -2.06672
+        },
+        "seeds": 3,
+        "verdict": "undecided"
+      }
+    },
+    "mayo_ldct_chest|Q3": {
+      "all": {
+        "abs_psnr_harder": {
+          "boot_high": 0.785354,
+          "boot_low": -11.3333,
+          "estimate": -3.39406,
+          "seed_high": 7.50734,
+          "seed_low": -14.2955
+        },
+        "loss_psnr": {
+          "boot_high": 2.02989,
+          "boot_low": 0.106922,
+          "estimate": 0.84279,
+          "seed_high": 2.45778,
+          "seed_low": -0.772197
+        },
+        "margin": 0.384816,
+        "psnr_trained": {
+          "boot_high": 0.394333,
+          "boot_low": -13.322,
+          "estimate": -4.23685,
+          "seed_high": 8.24326,
+          "seed_low": -16.717
+        },
+        "seeds": 5,
+        "verdict": "undecided"
+      },
+      "valid": {
+        "abs_psnr_harder": {
+          "boot_high": 0.935339,
+          "boot_low": 0.116151,
+          "estimate": 0.528139,
+          "seed_high": 1.27892,
+          "seed_low": -0.222637
+        },
+        "loss_psnr": {
+          "boot_high": 0.464796,
+          "boot_low": 0.00927982,
+          "estimate": 0.270941,
+          "seed_high": 0.708553,
+          "seed_low": -0.16667
+        },
+        "margin": 0.2,
+        "psnr_trained": {
+          "boot_high": 0.471231,
+          "boot_low": 0.0389132,
+          "estimate": 0.257198,
+          "seed_high": 0.651372,
+          "seed_low": -0.136976
+        },
+        "seeds": 4,
+        "verdict": "undecided"
+      }
+    }
+  },
+  "curvature": {
+    "all": {
+      "ct2xr_bone": "undecided",
+      "m4raw_denoise": "undecided",
+      "mayo_ldct_abdomen": "undecided",
+      "mayo_ldct_chest": "undecided"
+    },
+    "valid": {
+      "ct2xr_bone": "undecided",
+      "m4raw_denoise": "undecided",
+      "mayo_ldct_abdomen": "undecided",
+      "mayo_ldct_chest": "undecided"
+    }
+  },
+  "margins_that_differ": {
+    "mayo_ldct_abdomen|Q1": {
+      "all": 0.235236,
+      "valid": 0.2
+    },
+    "mayo_ldct_abdomen|Q2": {
+      "all": 0.235236,
+      "valid": 0.2
+    },
+    "mayo_ldct_chest|Q3": {
+      "all": 0.384816,
+      "valid": 0.2
+    },
+    "mayo_ldct_chest|QU": {
+      "all": 0.384816,
+      "valid": 0.2
+    }
+  },
+  "outcomes": {
+    "all": [
+      "fails",
+      "fails"
+    ],
+    "valid": [
+      "fails",
+      "fails"
+    ]
+  },
+  "runs_all": 200,
+  "runs_valid": 191,
+  "tests_outside_the_table": 140,
+  "verdict_changes": [
+    "down-scaling with augmentation on Mayo abdomen CT, from undecided to does not help"
+  ],
+  "verdict_changes_outside_the_table": [
+    {
+      "all": {
+        "boot_high": 0.0394823,
+        "boot_low": 0.0147147,
+        "estimate": 0.0261891,
+        "seed_high": 0.0458421,
+        "seed_low": 0.00653614,
+        "seeds": 5,
+        "verdict": "positive"
+      },
+      "contrast": "M",
+      "family": "secondary",
+      "measure": "loss_ssim",
+      "test_set": "m4raw_denoise",
+      "valid": {
+        "boot_high": 0.0422694,
+        "boot_low": 0.013593,
+        "estimate": 0.0278816,
+        "seed_high": 0.0561202,
+        "seed_low": -0.000357026,
+        "seeds": 4,
+        "verdict": "undecided"
+      }
+    }
+  ]
+}

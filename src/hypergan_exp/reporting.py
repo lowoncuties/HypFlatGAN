@@ -216,7 +216,7 @@ def git_state_main() -> None:
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--experiment-root", type=Path, default=Path.cwd())
     parser.add_argument(
-        "--hyperjax-root", type=Path, default=(Path.cwd() / "../../HyperJAX")
+        "--hyperjax-root", type=Path, default=(Path.cwd() / "third_party/hyperjax")
     )
     args = parser.parse_args()
     report = collect_full_git_state(args.experiment_root, args.hyperjax_root)

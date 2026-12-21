@@ -10,43 +10,63 @@ with the manifest data/manifests/locked_test/<dataset>/manifest.parquet (see dat
 The fastMRI runs of the original comparison use hypergan_exp.evaluation.fastmri_locked instead.
 Runs with a patch in configs/RUNS.csv (the three zero-bias controls) load a patched copy of src/.
 """
+
 from __future__ import annotations
 
 import argparse
-import csv
 import hashlib
 import json
-import shutil
-import subprocess
+import os
 import sys
-import tempfile
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
-REPO = Path(__file__).resolve().parents[1]
+from run_source import REPO, hyperjax_root, lookup, run_source
 
-DEFAULT_PROTOCOL = REPO / "docs" / "protocol" / "followup" / "r1c_flat_endpoint_radial_sweep_v1.md"
+
+def protocol_for(run: dict[str, str]) -> Path:
+    records = REPO / "docs/protocol"
+    if run["block"] == "original comparison":
+        return records / "original_comparison/post_m4_generator_evaluation_plan_v1.yaml"
+    if run["block"] == "follow-up (down-scaling test)":
+        return records / "followup/r1c_downscaling_ct.md"
+    if run["block"] == "follow-up (paired replication)":
+        plan = "r1c_replication_jsrt.md" if run["dataset"] == "jsrt_bone" else "r1c_confirmatory_ct.md"
+        return records / "followup" / plan
+    return records / "followup/r1c_flat_endpoint_radial_sweep_v1.md"
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--run", required=True, help="run_id from configs/RUNS.csv")
     parser.add_argument("--checkpoint", required=True, type=Path)
-    parser.add_argument("--output", required=True, type=Path, help="parent folder for evaluation outputs")
-    parser.add_argument("--protocol", type=Path, default=DEFAULT_PROTOCOL,
-                        help="protocol record whose SHA-256 is stored with the results")
-    parser.add_argument("--device", default=None,
-                        help="required GPU name substring (the paper used 'NVIDIA RTX A6000'); default: any")
+    parser.add_argument(
+        "--output", required=True, type=Path, help="parent folder for evaluation outputs"
+    )
+    parser.add_argument(
+        "--protocol", type=Path, help="protocol record whose SHA-256 is stored with the results"
+    )
+    parser.add_argument(
+        "--device",
+        default=None,
+        help="required GPU name substring (the paper used 'NVIDIA RTX A6000'); default: any",
+    )
     args = parser.parse_args()
-    runs = {row["run_id"]: row for row in csv.DictReader((REPO / "configs" / "RUNS.csv").open())}
-    run = runs[args.run]
-    source = REPO / "src"
-    if run.get("patch"):
-        target = Path(tempfile.mkdtemp(prefix="hypergan-src-"))
-        shutil.copytree(source, target / "src", ignore=shutil.ignore_patterns("__pycache__"))
-        with (REPO / run["patch"]).open() as fh:
-            subprocess.run(["patch", "-p1", "-s"], cwd=target, stdin=fh, check=True)
-        source = target / "src"
-    sys.path[:0] = [str(REPO / "third_party" / "hyperjax" / "src"), str(source)]
+    run = lookup(args.run)
+    if run["dataset"] == "fastmri":
+        parser.error("Use hypergan_exp.evaluation.fastmri_locked for fastMRI.")
+    if run["block"] == "follow-up (learning-rate selection)":
+        parser.error("Learning-rate trials only use the validation partition.")
+    args.protocol = args.protocol or protocol_for(run)
+    hyperjax = hyperjax_root()
+    with TemporaryDirectory() as work:
+        source = run_source(run, Path(work))
+        os.environ.update(HYPERGAN_EXPERIMENT_ROOT=str(REPO), HYPERGAN_HYPERJAX_ROOT=str(hyperjax))
+        sys.path[:0] = [str(hyperjax / "src"), str(source)]
+        evaluate(args, run)
+
+
+def evaluate(args: argparse.Namespace, run: dict[str, str]) -> None:
     from hypergan_exp.evaluation.phase1 import TilingSpec, _execute_evaluation
     from hypergan_exp.phase1_config import load_phase1_config
 
@@ -57,7 +77,9 @@ def main() -> None:
     context = {
         "schema": "hypergan-followup-r1-posthoc-locked-evaluation-context-v1",
         "label": "locked-test evaluation (reproduction)",
-        "protocol_path": str(args.protocol.relative_to(REPO)) if args.protocol.is_relative_to(REPO) else str(args.protocol),
+        "protocol_path": str(args.protocol.relative_to(REPO))
+        if args.protocol.is_relative_to(REPO)
+        else str(args.protocol),
         "protocol_sha256": hashlib.sha256(args.protocol.read_bytes()).hexdigest(),
         "training_identity": config.experiment.id,
         "generator_implementation": config.model.generator.implementation,

@@ -574,7 +574,7 @@ def _execute_evaluation(
     device = _require_cuda(required_device_substring)
     project = _project_root()
     hyperjax_root = Path(
-        os.environ.get("HYPERGAN_HYPERJAX_ROOT", project / "../../HyperJAX")
+        os.environ.get("HYPERGAN_HYPERJAX_ROOT", project / "third_party/hyperjax")
     ).resolve()
     state_report = collect_full_git_state(project, hyperjax_root)
     hyperjax_state = state_report["hyperjax"]

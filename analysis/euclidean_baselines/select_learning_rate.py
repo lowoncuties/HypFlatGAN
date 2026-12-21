@@ -65,9 +65,12 @@ def main() -> None:
         selected = "lrx1"
     print(json.dumps({"selected": selected, "learning_rate": RATES[selected], "scores_mean_clean_psnr_db": scores,
                       "identity_mean_psnr_db": identity, "eligible": eligible}, indent=2))
-    same = selected == record["selected"] and all(
-        abs(scores[t] - record["scores_mean_clean_psnr_db"][t]) < 1e-9 for t in RATES if scores[t] is not None)
-    print("matches the recorded selection" if same else "DIFFERS from the recorded selection")
+    expected = record["scores_mean_clean_psnr_db"]
+    if (selected != record["selected"] or RATES[selected] != record["learning_rate"]
+            or eligible != record["eligible"]
+            or any(scores[t] is None or abs(scores[t] - expected[t]) >= 1e-9 for t in RATES)):
+        raise SystemExit("Tuning results differ from the recorded selection.")
+    print("Matches the recorded selection.")
 
 
 if __name__ == "__main__":

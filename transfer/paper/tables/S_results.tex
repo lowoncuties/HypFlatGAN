@@ -1,0 +1,49 @@
+\begin{table}[!htbp]
+\caption{Transfer Study: Tested Contrasts on the Four Datasets}
+\label{tab:supp-tr-results}
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccccccl@{}}
+\toprule
+\textbf{Contrast} & \textbf{Seeds} & \textbf{Est.} & \textbf{Bootstrap 95\%} & \textbf{Seed-level 95\%} & \textbf{$p$ (corr.)} & \textbf{$\delta_{\mathrm{T}}$} & \textbf{Mean PSNR, harder levels} & \textbf{PSNR, trained level} & \textbf{Verdict} & \textbf{Prediction}\\
+\midrule
+\multicolumn{11}{@{}l}{\emph{Mayo abdomen CT (8 patients)}}\\
+Down-scaling in NAFNet & 5 & +0.02 & [$-$0.06, 0.11] & [$-$0.09, 0.13] & 0.403 & 0.20 & $-$0.09 [$-$0.50, 0.32] & $-$0.11 [$-$0.51, 0.29] & does not help & not confirmed\\
+Down-scaling with augmentation & 3 & $-$0.53 & [$-$0.82, $-$0.20] & [$-$1.28, 0.22] & 0.009 & 0.20 & $-$0.14 [$-$0.81, 0.59] & +0.39 [$-$0.61, 1.29] & undecided & undecided\\
+Down-scaling in E/E & 5 & +0.05 & [0.01, 0.09] & [0.02, 0.09] & 0.009 & 0.20 & +0.14 [$-$0.05, 0.31] & +0.08 [$-$0.11, 0.26] & undecided & undecided\\
+Down-scaling in E/E (IN) & 2 & $-$0.27 & [$-$0.51, $-$0.10] & -- & 0.009 & 0.20 & +0.46 [$-$0.28, 1.24] & +0.73 [$-$0.03, 1.61] & undecided & undecided\\
+Mechanism & 2 & +0.34 & [0.14, 0.59] & -- & 0.009 & -- & $-$0.22 [$-$1.00, 0.37] & $-$0.56 [$-$1.50, 0.06] & undecided & undecided\\
+NAFNet against E/E (IN) & 2 & +0.33 & [0.06, 0.67] & -- & 0.010 & -- & $-$0.54 [$-$1.72, 0.78] & $-$0.86 [$-$1.91, 0.39] & undecided & undecided\\
+Curvature & 5 & $-$0.03 & [$-$0.17, 0.10] & [$-$0.22, 0.16] & 0.383 & 0.20 & $-$0.06 [$-$0.40, 0.15] & $-$0.03 [$-$0.26, 0.15] & undecided & undecided\\
+\midrule
+\multicolumn{11}{@{}l}{\emph{Mayo chest CT (8 patients)}}\\
+Down-scaling in NAFNet & 5 & +0.53 & [0.43, 0.64] & [0.38, 0.67] & 0.009 & 0.86 & +0.84 [0.56, 1.13] & +0.31 [0.09, 0.56] & helps & confirmed\\
+Down-scaling with augmentation & 5 & $-$0.42 & [$-$0.54, $-$0.30] & [$-$0.56, $-$0.27] & 0.009 & 0.86 & $-$0.87 [$-$1.00, $-$0.73] & $-$0.45 [$-$0.57, $-$0.36] & does not help & not confirmed\\
+Down-scaling in E/E & 5 & $-$0.34 & [$-$0.55, $-$0.11] & [$-$0.67, $-$0.01] & 0.009 & 0.20 & $-$0.33 [$-$0.54, $-$0.10] & +0.01 [$-$0.07, 0.08] & does not help & not confirmed\\
+Down-scaling in E/E (IN) & 5 & $-$0.00 & [$-$0.16, 0.15] & [$-$0.24, 0.24] & 0.945 & 0.20 & $-$0.09 [$-$0.31, 0.18] & $-$0.09 [$-$0.24, 0.07] & undecided & undecided\\
+Mechanism & 5 & $-$0.34 & [$-$0.65, $-$0.05] & [$-$0.79, 0.12] & 0.009 & -- & $-$0.24 [$-$0.61, 0.12] & +0.10 [$-$0.01, 0.22] & undecided & undecided\\
+NAFNet against E/E (IN) & 5 & +0.53 & [0.34, 0.68] & [0.26, 0.80] & 0.010 & -- & +0.93 [0.38, 1.42] & +0.40 [0.03, 0.76] & positive & confirmed\\
+Curvature & 4 & +0.27 & [0.01, 0.46] & [$-$0.17, 0.71] & 0.010 & 0.20 & +0.53 [0.12, 0.94] & +0.26 [0.04, 0.47] & undecided & undecided\\
+\midrule
+\multicolumn{11}{@{}l}{\emph{M4Raw (25 subjects)}}\\
+Down-scaling in NAFNet & 5 & +0.19 & [$-$0.15, 0.60] & [$-$0.40, 0.78] & $<$0.001 & 0.26 & $-$0.09 [$-$0.20, 0.01] & $-$0.27 [$-$0.80, 0.15] & undecided & undecided\\
+Down-scaling with augmentation & 5 & +0.01 & [$-$0.29, 0.33] & [$-$0.47, 0.50] & 0.403 & 0.26 & +0.08 [$-$0.06, 0.26] & +0.06 [$-$0.34, 0.45] & undecided & undecided\\
+Down-scaling in E/E & 5 & $-$0.03 & [$-$0.11, 0.07] & [$-$0.16, 0.11] & 0.009 & 0.20 & +0.03 [$-$0.05, 0.11] & +0.06 [$-$0.04, 0.15] & does not help & not confirmed\\
+Down-scaling in E/E (IN) & 4 & $-$0.74 & [$-$1.43, $-$0.06] & [$-$1.96, 0.48] & $<$0.001 & 0.20 & $-$0.25 [$-$0.92, 0.39] & +0.49 [0.24, 0.75] & undecided & undecided\\
+Mechanism & 4 & +0.73 & [0.07, 1.40] & [$-$0.47, 1.92] & $<$0.001 & -- & +0.30 [$-$0.42, 1.04] & $-$0.42 [$-$0.64, $-$0.25] & undecided & undecided\\
+NAFNet against E/E (IN) & 4 & +0.98 & [0.24, 1.91] & [$-$0.61, 2.56] & $<$0.001 & -- & +0.16 [$-$0.44, 0.77] & $-$0.82 [$-$1.35, $-$0.35] & undecided & undecided\\
+Curvature & 5 & $-$0.26 & [$-$0.63, 0.07] & [$-$0.79, 0.28] & $<$0.001 & 0.20 & $-$0.31 [$-$0.66, 0.01] & $-$0.05 [$-$0.21, 0.09] & undecided & undecided\\
+\midrule
+\multicolumn{11}{@{}l}{\emph{ct2xr (250 patients)}}\\
+Down-scaling in NAFNet & 5 & +0.44 & [$-$0.16, 1.01] & [$-$0.48, 1.37] & $<$0.001 & 5.09 & $-$0.59 [$-$0.87, $-$0.31] & $-$1.04 [$-$1.43, $-$0.57] & does not help & not confirmed\\
+Down-scaling with augmentation & 5 & +0.09 & [$-$0.00, 0.21] & [$-$0.08, 0.25] & $<$0.001 & 5.09 & $-$0.58 [$-$0.99, $-$0.15] & $-$0.67 [$-$1.09, $-$0.22] & does not help & confirmed\\
+Down-scaling in E/E & 5 & +1.02 & [0.76, 1.29] & [0.61, 1.43] & $<$0.001 & 0.94 & +0.84 [0.49, 1.14] & $-$0.18 [$-$0.38, $-$0.01] & helps & confirmed\\
+Down-scaling in E/E (IN) & 5 & $-$0.36 & [$-$0.84, 0.10] & [$-$1.09, 0.37] & $<$0.001 & 0.51 & $-$0.28 [$-$1.11, 0.77] & +0.08 [$-$0.66, 0.82] & undecided & undecided\\
+Mechanism & 5 & +1.38 & [0.86, 1.97] & [0.49, 2.27] & $<$0.001 & -- & +1.12 [0.20, 1.72] & $-$0.26 [$-$0.96, 0.44] & positive & confirmed\\
+NAFNet against E/E (IN) & 5 & +0.81 & [$-$0.04, 1.75] & [$-$0.63, 2.24] & $<$0.001 & -- & $-$0.31 [$-$1.53, 0.60] & $-$1.11 [$-$2.14, $-$0.09] & undecided & undecided\\
+Curvature & 5 & +0.91 & [$-$0.04, 1.82] & [$-$0.56, 2.39] & $<$0.001 & 0.94 & $-$0.10 [$-$0.60, 0.70] & $-$1.02 [$-$1.82, $-$0.20] & undecided & undecided\\
+\bottomrule
+\end{tabular}}
+\par\smallskip\begin{minipage}{0.95\linewidth}\scriptsize Est.: difference in the PSNR lost at the unseen levels (dB); positive values favor the first-named arm. Seeds: seeds valid in all arms of the contrast. $p$ (corr.): exact Wilcoxon signed-rank test over units, Benjamini--Hochberg corrected within the family. $\delta_{\mathrm{T}}$: margin; the mechanism contrasts have none. Mean PSNR, harder levels, and PSNR, trained level: difference in dB with its bootstrap interval. Prediction: the prediction of Table~\ref{tab:supp-tr-contrasts}, scored by the fixed analysis.\end{minipage}
+\end{table}

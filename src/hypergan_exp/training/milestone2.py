@@ -176,7 +176,7 @@ def execute_milestone2_run(
     hyperjax = (
         Path(hyperjax_root).resolve()
         if hyperjax_root
-        else (project / "../../HyperJAX").resolve()
+        else (project / "third_party/hyperjax").resolve()
     )
     state_report = collect_full_git_state(project, hyperjax)
     actual_hyperjax = state_report["hyperjax"]

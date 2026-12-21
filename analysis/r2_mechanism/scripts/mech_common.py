@@ -1,17 +1,17 @@
-"""Shared definitions for the post hoc mechanism analysis (see ../README.md). CPU only."""
+"""Shared definitions for the post hoc mechanism analysis. CPU only."""
 from __future__ import annotations
 
 import hashlib
-import json
 import os
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-HG = Path(os.environ.get("HYPERGAN_SHARED_ROOT", "shared"))
-EVAL0 = HG / "post-m4-generator-confirmatory-v2/evaluation"
-FLAT = HG / "followup_r1/flat_v1"
+REPO = Path(__file__).resolve().parents[3]
+HG = Path(os.environ.get("HYPERGAN_SHARED_ROOT", REPO / "shared"))
+EVAL0 = HG / "evaluation/original_comparison"
+FOLLOW = HG / "evaluation/followup"
 SUBSET_SEED = 20261113
 SIGMA_ORDER = {0: 0, 15: 3, 35: 5, 75: 7}  # 8-bit sigma -> evaluator severity_order (Gaussian axis)
 TASKS = ("jsrt_bone", "lodopab_ct_exploratory")
@@ -22,16 +22,15 @@ def run_dir(task: str, arm: str, seed: int) -> Path:
         if arm in ("ee", "he"):
             return EVAL0 / f"jsrt_bone_{arm}_m7_generator_confirmatory_fold0_seed{seed}"
         tag = {"c0": "r0", "c1": "r1reduced"}[arm]
-        return FLAT / "evaluation" / f"jsrt_bone_he_followup_r1c_{tag}_fold0_seed{seed}"
+        return FOLLOW / f"jsrt_bone_he_followup_r1c_{tag}_fold0_seed{seed}"
     if arm in ("ee", "he"):
         return EVAL0 / f"lodopab_ct_{arm}_m7_generator_confirmatory_seed{seed}"
     tag = {"c0": "r0", "c1": "r1reduced"}[arm]
-    return FLAT / "evaluation" / f"lodopab_ct_exploratory_he_followup_r1c_{tag}_seed{seed}"
+    return FOLLOW / f"lodopab_ct_exploratory_he_followup_r1c_{tag}_seed{seed}"
 
 
 def config_path(task: str, arm: str, seed: int) -> Path:
-    tree = "code_a3" if task == "jsrt_bone" else "code_a2"
-    return FLAT / tree / "train/configs/experiment/followup_r1c" / f"{run_dir(task, arm, seed).name}.yaml"
+    return REPO / "configs/runs" / f"{run_dir(task, arm, seed).name}.yaml"
 
 
 SEEDS = {
@@ -76,8 +75,8 @@ def select_subset(task: str) -> list[str]:
 
 def load_test_images(task: str, ids: list[str]) -> dict[str, tuple[np.ndarray, np.ndarray]]:
     """Clean source and target (uint8, HxWx1) for the given ids, decoded with sha checks."""
-    settings = json.loads((run_dir(task, "he", 1001) / "artifacts/evaluation_settings.json").read_text())
-    root, manifest = Path(settings["data_root"]), Path(settings["manifest_path"])
+    root = Path(os.environ.get("HGC_DATA", REPO / "data/raw")) / "locked_test" / task / "data"
+    manifest = REPO / "data/manifests/locked_test" / task / "manifest.parquet"
     out = {}
     if task == "lodopab_ct_exploratory":
         from hypergan_exp.data.lodopab_real import MemoryCachedLodopabDataset
@@ -122,7 +121,7 @@ def corrupted_inputs(task: str, src_u8: np.ndarray, sid: str, pm: pd.DataFrame) 
 
 
 def load_prediction(task: str, arm: str, seed: int, r) -> np.ndarray:
-    from hypergan_exp.evaluation.post_m4_lpips import _load_prediction
+    from hypergan_exp.evaluation.predictions import load_prediction as _load_prediction
     p = _load_prediction(run_dir(task, arm, seed) / "artifacts" / r.prediction_artifact_relpath,
                          expected_sha256=str(r.prediction_artifact_sha256))
     p = np.asarray(p, dtype=np.float64)

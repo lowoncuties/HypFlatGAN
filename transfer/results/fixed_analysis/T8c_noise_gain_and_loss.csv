@@ -1,0 +1,5 @@
+train_dataset,runs,spearman_gain_loss,spearman_within_arm
+mayo_ldct_abdomen,43,-0.217004,-0.0295983
+mayo_ldct_chest,49,0.759184,0.107959
+m4raw_denoise,49,-0.0377551,-0.0567347
+ct2xr_bone,50,0.806579,0.492053

@@ -1,8 +1,8 @@
-"""Post hoc bone-suppression metric on JSRT (definition in README.md). CPU only, evaluation server.
+"""Post hoc bone-suppression metric on JSRT. CPU only.
 
 Usage (needs predictions and data under HYPERGAN_SHARED_ROOT):
-  CUDA_VISIBLE_DEVICES= JAX_PLATFORMS=cpu PYTHONPATH=$HJ/src:$FE/src \
-      python server_bone_metric.py OUTDIR [workers]
+  CUDA_VISIBLE_DEVICES= JAX_PLATFORMS=cpu PYTHONPATH=third_party/hyperjax/src:src \
+      python analysis/r2_bone_metric/server_bone_metric.py OUTDIR [workers]
 Writes thresholds.json, per_image.csv (arms x seeds x sigma x threshold x image), inputs.csv (identity
 and noisy-input references) and validation_v2.json (loop-based recomputation of one image window).
 """
@@ -18,30 +18,30 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-HG = Path(os.environ.get("HYPERGAN_SHARED_ROOT", "shared"))
-EVAL0 = HG / "post-m4-generator-confirmatory-v2/evaluation"
-FLAT = HG / "followup_r1/flat_v1/evaluation"
-AUG = HG / "followup_r1/noiseaug_v1/evaluation"
-BF = HG / "followup_r1/biasfree_v1/evaluation"
-TRAIN_ROOT = Path(os.environ.get("HGC_DATA", "data/raw")) / "jsrt_bone"
-TRAIN_MAN = HG / "manifests/jsrt_bone/confirmatory_outer_fold0_train_v1.parquet"
-TEST_ROOT = HG / "m7-confirmatory-v1/locked_test/jsrt_bone/data"
-TEST_MAN = HG / "m7-confirmatory-v1/locked_test/jsrt_bone/manifest.parquet"
+REPO = Path(__file__).resolve().parents[2]
+HG = Path(os.environ.get("HYPERGAN_SHARED_ROOT", REPO / "shared"))
+EVAL0 = HG / "evaluation/original_comparison"
+FOLLOW = HG / "evaluation/followup"
+DATA = Path(os.environ.get("HGC_DATA", REPO / "data/raw"))
+TRAIN_ROOT = DATA / "jsrt_bone"
+TRAIN_MAN = REPO / "data/manifests/jsrt_bone/confirmatory_outer_fold0_train_v1.parquet"
+TEST_ROOT = DATA / "locked_test/jsrt_bone/data"
+TEST_MAN = REPO / "data/manifests/locked_test/jsrt_bone/manifest.parquet"
 SEEDS = (1001, 1002, 1003)
 SIGMA_ORDER = {0: 0, 15: 3, 35: 5, 50: 6, 75: 7}
 PERCENTILES = (70, 80, 90)
 ARMS = {
     "E/E": lambda s: EVAL0 / f"jsrt_bone_ee_m7_generator_confirmatory_fold0_seed{s}",
     "H/E": lambda s: EVAL0 / f"jsrt_bone_he_m7_generator_confirmatory_fold0_seed{s}",
-    "C0": lambda s: FLAT / f"jsrt_bone_he_followup_r1c_r0_fold0_seed{s}",
-    "C1": lambda s: FLAT / f"jsrt_bone_he_followup_r1c_r1reduced_fold0_seed{s}",
-    "A1": lambda s: FLAT / f"jsrt_bone_he_followup_r1c_a1freebias_fold0_seed{s}",
-    "A2": lambda s: FLAT / f"jsrt_bone_he_followup_r1c_a2stdscale_fold0_seed{s}",
-    "A3": lambda s: FLAT / f"jsrt_bone_he_followup_r1c_a3kaiming_fold0_seed{s}",
-    "A4": lambda s: FLAT / f"jsrt_bone_he_followup_r1c_a4euclidend_fold0_seed{s}",
-    "H/E+aug": lambda s: FLAT / f"jsrt_bone_he_followup_r1d_r1reduced_noiseaug_fold0_seed{s}",
-    "E/E+aug": lambda s: AUG / f"jsrt_bone_ee_followup_r1_noiseaug_fold0_seed{s}",
-    "zero-bias": lambda s: BF / f"jsrt_bone_ee_followup_r1_biasfree_fold0_seed{s}",
+    "C0": lambda s: FOLLOW / f"jsrt_bone_he_followup_r1c_r0_fold0_seed{s}",
+    "C1": lambda s: FOLLOW / f"jsrt_bone_he_followup_r1c_r1reduced_fold0_seed{s}",
+    "A1": lambda s: FOLLOW / f"jsrt_bone_he_followup_r1c_a1freebias_fold0_seed{s}",
+    "A2": lambda s: FOLLOW / f"jsrt_bone_he_followup_r1c_a2stdscale_fold0_seed{s}",
+    "A3": lambda s: FOLLOW / f"jsrt_bone_he_followup_r1c_a3kaiming_fold0_seed{s}",
+    "A4": lambda s: FOLLOW / f"jsrt_bone_he_followup_r1c_a4euclidend_fold0_seed{s}",
+    "H/E+aug": lambda s: FOLLOW / f"jsrt_bone_he_followup_r1d_r1reduced_noiseaug_fold0_seed{s}",
+    "E/E+aug": lambda s: FOLLOW / f"jsrt_bone_ee_followup_r1_noiseaug_fold0_seed{s}",
+    "zero-bias": lambda s: FOLLOW / f"jsrt_bone_ee_followup_r1_biasfree_fold0_seed{s}",
 }
 
 

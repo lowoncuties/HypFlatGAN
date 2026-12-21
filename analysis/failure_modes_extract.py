@@ -10,7 +10,7 @@ recorded corrupted-input hashes; predictions are loaded with their recorded hash
 Sampling: all images for DIV2K and JSRT; for LoDoPaB-CT and fastMRI five evenly spaced slices
 per patient or volume (fixed rule). Output: one CSV row per (task, arm, seed, slice, level).
 
-Usage: PYTHONPATH=<evaluation snapshot>/src python failure_modes_extract.py OUT.csv [workers]
+Usage: PYTHONPATH=src python analysis/failure_modes_extract.py OUT.csv [workers]
 """
 from __future__ import annotations
 
@@ -25,7 +25,7 @@ import numpy as np
 import pandas as pd
 from scipy import ndimage
 
-EVAL = Path(os.environ.get("HYPERGAN_SHARED_ROOT", "shared")) / "evaluation" / "original_comparison"
+EVAL = Path(os.environ.get("HYPERGAN_SHARED_ROOT", Path(__file__).resolve().parents[1] / "shared")) / "evaluation" / "original_comparison"
 PREFIX = {"div2k": "div2k", "jsrt_bone": "jsrt_bone", "lodopab_ct_exploratory": "lodopab_ct", "fastmri": "fastmri"}
 SEEDS = {"div2k": (1001, 1002, 1003), "jsrt_bone": (1001, 1002, 1003),
          "lodopab_ct_exploratory": (1001, 1002, 1003), "fastmri": (2001, 2002, 2003, 2004, 2005)}
@@ -60,7 +60,7 @@ def job(args):
     ds, arm, seed = args
     from hypergan_exp.data.real import _decode_verified
     from hypergan_exp.evaluation.corruptions import apply_corruption, fastmri_rician_cases, paper_corruption_cases
-    from hypergan_exp.evaluation.post_m4_lpips import _load_prediction
+    from hypergan_exp.evaluation.predictions import load_prediction as _load_prediction
 
     settings = json.loads((run_dir(ds, arm, seed) / "artifacts/evaluation_settings.json").read_text())
     test = pd.read_parquet(settings["manifest_path"]).set_index("source_unit_id", drop=False)
@@ -76,7 +76,6 @@ def job(args):
             idx = np.unique(np.linspace(0, len(ids) - 1, 5).round().astype(int))
             keep += [ids[i] for i in idx]
         man = man[man.source_unit_id.astype(str).isin(keep)]
-    cache = {}
     if ds == "lodopab_ct_exploratory":
         from hypergan_exp.data.lodopab_real import MemoryCachedLodopabDataset
         cached = MemoryCachedLodopabDataset(root=root, manifest=settings["manifest_path"], partition="test",

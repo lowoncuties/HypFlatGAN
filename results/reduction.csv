@@ -1,0 +1,14 @@
+measure,value
+prediction_max_abs,1.1768364e-14
+block_max_rel_l2,6.71462e-14
+parameter_gradient_max_global_rel_l2,1.0564573e-14
+parameter_gradient_max_array_rel_l2,9.8309311e-14
+input_gradient_max_rel_l2,3.1674329e-14
+rescaling_max_rel_l2,9.4630546e-16
+negative_control_min_rel_l2,0.0094509879
+negative_control_max_rel_l2,2.5324271
+flat_error_over_R_squared_min,0.48869827
+flat_error_over_R_squared_max,2.0118688
+trainer_R1_max_output_rel_l2,6.254088e-09
+trainer_R1_max_gradient_rel_l2,8.7332832e-08
+trainer_R0_max_output_rel_l2,2.5999536e-08

@@ -1,0 +1,1140 @@
+diff --git a/src/hyptorch/models/__init__.py b/src/hyptorch/models/__init__.py
+index 462c594..c5202c1 100644
+--- a/src/hyptorch/models/__init__.py
++++ b/src/hyptorch/models/__init__.py
+@@ -4,6 +4,8 @@
+   Berkhout and Mettes and its Euclidean baseline with the same topology.
+ * :mod:`~hyptorch.models.unet`: Euclidean, Poincare and hybrid U-Nets, with
+   one geometry per stage and explicit bridges between the stages.
++* :mod:`~hyptorch.models.reduced`: the reduced form of the Poincare U-Net
++  with a curvature knob, from the hyperbolic network to its flat endpoint.
+ * :mod:`~hyptorch.models.patchgan`: conditional Euclidean and Poincare
+   PatchGAN discriminators.
+ * :mod:`~hyptorch.models.adversarial`: the matrix of the four
+@@ -39,6 +41,7 @@ from hyptorch.models.patchgan import (
+     PoincareConditionalPatchGAN,
+     conditional_patchgan_parameter_count,
+ )
++from hyptorch.models.reduced import ReducedPoincareUNet, free_bias_
+ from hyptorch.models.resnet import (
+     EuclideanResidualBlock,
+     EuclideanResNet,
+@@ -67,8 +70,10 @@ __all__ = [
+     "PoincareResNet",
+     "PoincareResidualBlock",
+     "PoincareUNet",
++    "ReducedPoincareUNet",
+     "UNetIntermediates",
+     "adversarial_geometry_matrix",
+     "conditional_patchgan_parameter_count",
++    "free_bias_",
+     "unet_parameter_count",
+ ]
+diff --git a/tests/test_public_api.py b/tests/test_public_api.py
+index a200d68..559c787 100644
+--- a/tests/test_public_api.py
++++ b/tests/test_public_api.py
+@@ -165,8 +165,10 @@ MODELS_NAMES = {
+     "PoincareResNet",
+     "PoincareResidualBlock",
+     "PoincareUNet",
++    "ReducedPoincareUNet",
+     "UNetIntermediates",
+     "adversarial_geometry_matrix",
+     "conditional_patchgan_parameter_count",
++    "free_bias_",
+     "unet_parameter_count",
+ }
+diff --git a/src/hyptorch/models/reduced.py b/src/hyptorch/models/reduced.py
+new file mode 100644
+index 0000000..a318d79
+--- /dev/null
++++ b/src/hyptorch/models/reduced.py
+@@ -0,0 +1,663 @@
++r"""Reduced form of the Poincare U-Net, with a curvature knob.
++
++The uniform-curvature :class:`~hyptorch.models.PoincareUNet` (HNN++ convolutions
++[SMH21]_, tangent layer normalization) is evaluated here in origin-tangent
++coordinates. Between two operators every ``expmap0``/``logmap0`` pair cancels,
++so one HNN++ convolution needs only the inner products
++:math:`\langle q, z_k\rangle` (an ordinary convolution) and
++:math:`\lVert q\rVert^2` (a box sum of squared norms), the sufficient
++statistics of the factorized convolution [JVG26]_, and never the patch points
++on the ball. At ``radial_scale=1`` the module computes the same function as
++:class:`~hyptorch.models.PoincareUNet` with ``max_radial_argument`` set and
++the same parameters.
++
++**Knob family** :math:`F_R`. With the configured curvature magnitude
++:math:`c_1` and radial bound :math:`m_1` of the layer normalization,
++
++.. math::  c = c_1 R^2, \qquad m = m_1 R.
++
++Parameters, the layer-norm epsilon and the input scale do not depend on
++:math:`R`. The radial factor after the layer normalization is
++:math:`\min(1, m / (\sqrt{c}\sqrt{C}))` for ``C`` channels, which depends
++only on :math:`m_1/\sqrt{c_1}`; changing the curvature alone only rescales
++constants, so the knob moves the curvature and the feature radius together.
++
++* :math:`R = 1` is the Poincare U-Net.
++* :math:`R = 0` is the *flat endpoint*: a convolution with kernel
++  :math:`2 (\beta_{9C}/\beta_C) Z` and bias :math:`-2 \lVert z_k\rVert r_k`,
++  the same normalization, the activation, average pooling, origin-aligned
++  bilinear upsampling, beta-scaled skip concatenation and a ``1 x 1`` head.
++  It is a Euclidean network that keeps three properties of the hyperbolic
++  layers: every bias is tied to the norm of its kernel, the input and the
++  normalized features are scaled by small fixed factors, and the parameters
++  are those of the hyperbolic network.
++* :math:`\lVert F_R - F_0\rVert = O(R^2)` for fixed parameters and input.
++
++**Property switches** (flat endpoint only): ``bias_tie=False`` replaces the
++tied bias by a free one stored in ``offset`` (:func:`free_bias_` converts a
++tied network to the same function), and ``feature_down_scaling=False`` uses
++input scale one and no radial factor after the layer normalization.
++
++Tensors are NCHW. Parameter names equal those of
++:class:`~hyptorch.models.PoincareUNet` (``encoder.i.first.weight``,
++``...offset``, ``bottleneck``, ``decoder.i``, ``head``), so the parameters of
++one load into the other. Even functions of squared norms use series near
++zero, large offsets use a log-domain branch, and the tangent reconstruction
++and the layer normalization are the library's routines.
++
++.. note:: Experimental. The reduced form covers the uniform-curvature
++   Poincare U-Net with the radially bounded tangent layer normalization; it
++   does not cover learnable or per-stage curvatures.
++
++References
++----------
++.. [SMH21] R. Shimizu, Y. Mukuta and T. Harada. "Hyperbolic Neural Networks++."
++   ICLR 2021. arXiv:2006.08210.
++   TL;DR: HNN++ rebuilds multinomial logistic regression, fully connected,
++   convolutional and attention layers in the Poincare ball under one
++   formulation, without increasing the parameter count.
++
++.. [JVG26] L. Jochymek, M. Vasinkova and P. Gajdos. "Efficient Poincare
++   Convolutions through Patch-Statistics Factorization." Manuscript
++   submitted, 2026. Software: ExPoConv v0.2.0,
++   https://github.com/lowoncuties/ExPoConv.
++   TL;DR: the HNN++ convolution score depends on each patch only through its
++   squared norm and its inner products with the filters, which a box filter
++   and a native convolution compute, so the layer runs without ball-valued
++   patches and trains faster with less memory.
++"""
++
++from __future__ import annotations
++
++import math
++from collections.abc import Callable, Sequence
++
++import torch
++import torch.nn as nn
++import torch.nn.functional as F
++
++from hyptorch.manifolds.poincare import PoincareBall
++from hyptorch.models.unet import UNetIntermediates
++from hyptorch.nn.beta import _beta_ratio
++from hyptorch.nn.hnnpp import (
++    _asinh_exp_scaled,
++    _asinh_over_positive_scale,
++    _tangent_reconstruction,
++    _twice_product_over_positive_scale,
++)
++from hyptorch.nn.tangent import poincare_tangent_layer_norm_coordinates
++from hyptorch.numerics import sinhc
++
++__all__ = ["ReducedPoincareUNet", "free_bias_"]
++
++# Squared argument below which the even functions use their series.
++_SERIES_SQUARED_CUTOFF = 1e-6
++# Taylor coefficients in the squared argument, constant term first.
++_SINHC_TWICE_SERIES = (1.0, 4 / 6, 16 / 120, 64 / 5040)
++_COSH_TWICE_SERIES = (1.0, 4 / 2, 16 / 24, 64 / 720)
++_ASINHC_SERIES = (1.0, -1 / 6, 3 / 40, -5 / 112)
++# Share of the largest finite logarithm above which an offset uses the log domain.
++_LARGE_OFFSET_FRACTION = 0.2
++# Share of the largest finite logarithm up to which scores are reconstructed directly.
++_DIRECT_SCORE_FRACTION = 0.2
++_MAX_RADIAL_SCALE = 2.0
++
++
++def _even(
++    x2: torch.Tensor,
++    direct: Callable[[torch.Tensor], torch.Tensor],
++    coefficients: Sequence[float],
++) -> torch.Tensor:
++    """Evaluate an even analytic ``f(sqrt(x2))`` with a series in ``x2`` near zero."""
++
++    small = x2 < _SERIES_SQUARED_CUTOFF
++    root = torch.sqrt(torch.where(small, torch.ones_like(x2), x2))
++    z = torch.where(small, x2, torch.zeros_like(x2))
++    series = torch.full_like(x2, coefficients[-1])
++    for coefficient in reversed(coefficients[:-1]):
++        series = series * z + coefficient
++    return torch.where(small, series, direct(root))
++
++
++def _sinhc_twice(s2: torch.Tensor) -> torch.Tensor:
++    """Evaluate ``sinh(2 s) / (2 s)`` from ``s2 = s ** 2``."""
++
++    return _even(s2, lambda s: torch.sinh(2 * s) / (2 * s), _SINHC_TWICE_SERIES)
++
++
++def _cosh_twice(s2: torch.Tensor) -> torch.Tensor:
++    """Evaluate ``cosh(2 s)`` from ``s2 = s ** 2``."""
++
++    return _even(s2, lambda s: torch.cosh(2 * s), _COSH_TWICE_SERIES)
++
++
++def _asinhc_even(g2: torch.Tensor) -> torch.Tensor:
++    """Evaluate ``asinh(g) / g`` from ``g2 = g ** 2``."""
++
++    return _even(g2, lambda g: torch.asinh(g) / g, _ASINHC_SERIES)
++
++
++def _kernel_norms(weight: torch.Tensor) -> torch.Tensor:
++    """Return the Euclidean norm of every filter of an OIHW kernel."""
++
++    return torch.sqrt(torch.sum(torch.square(weight.flatten(1)), dim=1))
++
++
++class _Conv(nn.Module):
++    """Kernel and offset of one HNN++ convolution, without a forward pass."""
++
++    def __init__(
++        self,
++        in_channels: int,
++        out_channels: int,
++        kernel_size: int,
++        device: torch.device | str | None,
++        dtype: torch.dtype | None,
++    ) -> None:
++        super().__init__()
++        shape = (out_channels, in_channels, kernel_size, kernel_size)
++        self.weight = nn.Parameter(torch.zeros(shape, device=device, dtype=dtype))
++        self.offset = nn.Parameter(
++            torch.zeros(out_channels, device=device, dtype=dtype)
++        )
++
++
++class _Block(nn.Module):
++    """Two convolutions of one stage."""
++
++    def __init__(
++        self,
++        in_channels: int,
++        out_channels: int,
++        kernel_size: int,
++        device: torch.device | str | None,
++        dtype: torch.dtype | None,
++    ) -> None:
++        super().__init__()
++        self.first = _Conv(in_channels, out_channels, kernel_size, device, dtype)
++        self.second = _Conv(out_channels, out_channels, kernel_size, device, dtype)
++
++
++class ReducedPoincareUNet(nn.Module):
++    r"""Poincare U-Net in origin-tangent coordinates, at radial scale ``R``.
++
++    The module computes :math:`F_R` of the module docstring: the
++    uniform-curvature Poincare U-Net with curvature magnitude
++    :math:`c_1 R^2` and radial bound :math:`m_1 R`. Its parameters are zero
++    after construction; they are meant to be loaded or initialized by the
++    caller.
++
++    .. note:: Experimental (reduced form and curvature knob).
++
++    Parameters
++    ----------
++    in_channels, out_channels : int
++        Channels of the input image and of the output map.
++    features : sequence of int
++        Stage widths, shallow to deep; the last one is the bottleneck.
++    curvature : float, default 0.1
++        Curvature magnitude :math:`c_1 > 0` at :math:`R = 1`.
++    max_radial_argument : float, default 1.0
++        Radial bound :math:`m_1 > 0` of the layer normalization at
++        :math:`R = 1`.
++    input_tangent_scale : float, default 0.1
++        Scale :math:`a` of the raw image.
++    layer_norm_eps : float, default 1e-5
++        Variance regularizer of the tangent layer normalization.
++    radial_scale : float, default 1.0
++        The knob :math:`R`, in ``[0, 2]``; ``0`` is the flat endpoint.
++    bias_tie : bool, default True
++        ``False`` stores a free bias in ``offset`` (flat endpoint only).
++    feature_down_scaling : bool, default True
++        ``False`` uses input scale one and no radial factor (flat endpoint
++        only).
++    kernel_size : int, default 3
++        Odd kernel size of the block convolutions.
++    activation : callable, default torch.nn.functional.relu
++        Activation of the origin-tangent coordinates.
++    device, dtype : optional
++        Factory options.
++
++    Shape
++    -----
++    ``(N, in_channels, H, W) -> (N, out_channels, H, W)``, with ``H`` and
++    ``W`` divisible by ``2 ** (len(features) - 1)``.
++
++    References
++    ----------
++    [SMH21]_ Sec. 3.4 (convolution), Sec. 3.3 (beta-concatenation), Eqs. (6)
++    and (7) (scores and reconstruction); [JVG26]_ (patch statistics).
++
++    Example
++    -------
++    >>> from hyptorch import PoincareBall
++    >>> from hyptorch.models import PoincareUNet
++    >>> _ = torch.manual_seed(0)
++    >>> ball = PoincareBall(curvature=-0.1)
++    >>> full = PoincareUNet(1, 1, (4, 8), manifold=ball, dtype=torch.float64)
++    >>> reduced = ReducedPoincareUNet(1, 1, (4, 8), dtype=torch.float64)
++    >>> _ = reduced.load_state_dict(full.state_dict(), strict=False)
++    >>> x = torch.rand(1, 1, 8, 8, dtype=torch.float64)
++    >>> bool(torch.allclose(reduced(x), full(x), atol=1e-12))
++    True
++    """
++
++    def __init__(
++        self,
++        in_channels: int,
++        out_channels: int,
++        features: Sequence[int],
++        *,
++        curvature: float = 0.1,
++        max_radial_argument: float = 1.0,
++        input_tangent_scale: float = 0.1,
++        layer_norm_eps: float = 1e-5,
++        radial_scale: float = 1.0,
++        bias_tie: bool = True,
++        feature_down_scaling: bool = True,
++        kernel_size: int = 3,
++        activation: Callable[[torch.Tensor], torch.Tensor] = F.relu,
++        device: torch.device | str | None = None,
++        dtype: torch.dtype | None = None,
++    ) -> None:
++        super().__init__()
++        if not 0.0 <= radial_scale <= _MAX_RADIAL_SCALE:
++            raise ValueError("radial_scale must lie in [0, 2]")
++        if (not bias_tie or not feature_down_scaling) and radial_scale != 0.0:
++            raise ValueError("the property switches need radial_scale = 0")
++        if curvature <= 0.0 or max_radial_argument <= 0.0:
++            raise ValueError("curvature and max_radial_argument must be positive")
++        widths = tuple(int(width) for width in features)
++        if len(widths) < 2:
++            raise ValueError("features needs at least two entries")
++        self.activation = activation
++        self.features = widths
++        self.curvature = float(curvature)
++        self.max_radial_argument = float(max_radial_argument)
++        self.eps = float(layer_norm_eps)
++        self.radial_scale = float(radial_scale)
++        self.flat = self.radial_scale == 0.0
++        self.bias_tie = bool(bias_tie)
++        self.feature_down_scaling = bool(feature_down_scaling)
++        self.input_scale = float(input_tangent_scale) if feature_down_scaling else 1.0
++        self.effective_curvature = self.curvature * self.radial_scale**2
++        # The radial factor depends on m1 / sqrt(c1) only, so this ball serves every R.
++        # It stays out of the module registry to keep the state of the Poincare U-Net.
++        object.__setattr__(
++            self, "_norm_manifold", PoincareBall(curvature=-self.curvature)
++        )
++
++        self.encoder = nn.ModuleList()
++        previous = in_channels
++        for width in widths[:-1]:
++            self.encoder.append(_Block(previous, width, kernel_size, device, dtype))
++            previous = width
++        self.bottleneck = _Block(previous, widths[-1], kernel_size, device, dtype)
++        # Decoder blocks are in execution order, deep to shallow.
++        self.decoder = nn.ModuleList()
++        previous = widths[-1]
++        for width in reversed(widths[:-1]):
++            block = _Block(previous + width, width, kernel_size, device, dtype)
++            self.decoder.append(block)
++            previous = width
++        self.head = _Conv(previous, out_channels, 1, device, dtype)
++
++    def conv_tangent(
++        self, tangent: torch.Tensor, weight: torch.Tensor, offset: torch.Tensor
++    ) -> torch.Tensor:
++        r"""Apply one HNN++ convolution at this radial scale.
++
++        The kernel and the offset are arguments, so a caller can evaluate a
++        rescaled kernel without changing the parameters of the module.
++
++        Parameters
++        ----------
++        tangent : torch.Tensor
++            Origin-tangent coordinates of the input points, NCHW.
++        weight : torch.Tensor
++            Kernel :math:`Z`, ``(out_channels, in_channels, k, k)`` with odd
++            ``k``.
++        offset : torch.Tensor
++            Offsets :math:`r_k`, ``(out_channels,)``; the free bias if the
++            module was built with ``bias_tie=False``.
++
++        Returns
++        -------
++        torch.Tensor
++            Origin-tangent coordinates ``logmap0(y)`` of the output points;
++            at the flat endpoint the Euclidean convolution output.
++
++        Shape
++        -----
++        ``(N, in_channels, H, W) -> (N, out_channels, H, W)``.
++
++        References
++        ----------
++        [SMH21]_ Eqs. (6) and (7); [JVG26]_ (patch statistics).
++
++        Example
++        -------
++        >>> model = ReducedPoincareUNet(1, 1, (4, 8), radial_scale=0.0)
++        >>> weight, offset = torch.randn(4, 1, 3, 3), torch.zeros(4)
++        >>> model.conv_tangent(torch.randn(2, 1, 8, 8), weight, offset).shape
++        torch.Size([2, 4, 8, 8])
++        """
++
++        _, channels, kernel_height, kernel_width = weight.shape
++        beta = _beta_ratio(kernel_height * kernel_width * channels, channels)
++        padding = (kernel_height // 2, kernel_width // 2)
++        dot = beta * F.conv2d(tangent, weight, padding=padding)
++        kernel_norm = _kernel_norms(weight).view(1, -1, 1, 1)
++        offset = offset.view(1, -1, 1, 1)
++        if self.flat:
++            if not self.bias_tie:
++                return 2.0 * dot + offset
++            return 2.0 * (dot - kernel_norm * offset)
++
++        dtype, device = tangent.dtype, tangent.device
++        c = torch.tensor(self.effective_curvature, dtype=dtype, device=device)
++        sqrt_c = torch.sqrt(c)
++        squared = torch.sum(torch.square(tangent), dim=1, keepdim=True)
++        ones = torch.ones(1, 1, kernel_height, kernel_width, dtype=dtype, device=device)
++        s2 = c * (beta * beta) * F.conv2d(squared, ones, padding=padding)
++        sinhc_2s = _sinhc_twice(s2)
++        cosh_2s = _cosh_twice(s2)
++        oriented = dot / kernel_norm
++
++        doubled_offset = 2.0 * sqrt_c * offset
++        log_max = math.log(torch.finfo(dtype).max)
++        large = torch.abs(doubled_offset) > _LARGE_OFFSET_FRACTION * log_max
++
++        # Ordinary offsets use the score argument divided by sqrt(c).
++        rho = torch.where(large, torch.zeros_like(doubled_offset), doubled_offset)
++        r = torch.where(large, torch.zeros_like(offset), offset)
++        b = 2.0 * sinhc_2s * oriented * torch.cosh(rho)
++        b = b - cosh_2s * (2.0 * r) * sinhc(rho)
++
++        if not bool(large.any()):
++            # With moderate scores, v sinhc(sqrt(c) v) = sinh(sqrt(c) v) / sqrt(c).
++            scaled = (2.0 * kernel_norm) * torch.asinh(sqrt_c * b)
++            peak = float(torch.amax(torch.abs(scaled.detach())))
++            if peak <= _DIRECT_SCORE_FRACTION * log_max:
++                lifted = torch.sinh(scaled)
++                lifted_sq = torch.sum(torch.square(lifted), dim=1, keepdim=True)
++                return (0.5 / sqrt_c) * lifted * _asinhc_even(lifted_sq)
++
++        # Extreme offsets or scores use the overflow-safe routines.
++        signed_distance = _asinh_over_positive_scale(sqrt_c * b, b, sqrt_c)
++        direct_scores = _twice_product_over_positive_scale(
++            kernel_norm, signed_distance, torch.ones_like(sqrt_c)
++        )
++        rho_large = torch.where(large, doubled_offset, torch.zeros_like(doubled_offset))
++        log_scale = torch.abs(rho_large).detach()
++        grow = torch.exp(rho_large - log_scale)
++        decay = torch.exp(-rho_large - log_scale)
++        scaled_argument = 2.0 * sqrt_c * sinhc_2s * oriented * (0.5 * (grow + decay))
++        scaled_argument = scaled_argument - cosh_2s * (0.5 * (grow - decay))
++        large_scores = _twice_product_over_positive_scale(
++            kernel_norm,
++            _asinh_exp_scaled(scaled_argument, log_scale.expand_as(scaled_argument)),
++            sqrt_c,
++        )
++        scores = torch.where(large, large_scores, direct_scores)
++        # The reconstruction expects the channel axis last.
++        return _tangent_reconstruction(scores.movedim(1, -1), sqrt_c).movedim(-1, 1)
++
++    def _norm(self, tangent: torch.Tensor) -> torch.Tensor:
++        bound = self.max_radial_argument if self.feature_down_scaling else None
++        return poincare_tangent_layer_norm_coordinates(
++            tangent,
++            manifold=self._norm_manifold,
++            eps=self.eps,
++            max_radial_argument=bound,
++            dim=1,
++        )
++
++    def _block(
++        self,
++        block: _Block,
++        tangent: torch.Tensor,
++        label: str,
++        record: dict[str, torch.Tensor] | None,
++    ) -> torch.Tensor:
++        for name, conv in (("first", block.first), ("second", block.second)):
++            if record is not None:
++                record[f"{label}.{name}"] = tangent
++            tangent = self.conv_tangent(tangent, conv.weight, conv.offset)
++            tangent = self.activation(self._norm(tangent))
++        return tangent
++
++    def _midpoint(self, left: torch.Tensor, right: torch.Tensor) -> torch.Tensor:
++        """Return the geodesic midpoint of two points in origin-tangent coordinates."""
++
++        if self.flat:
++            return 0.5 * (left + right)
++        c = torch.tensor(self.effective_curvature, dtype=left.dtype, device=left.device)
++        left_sq = c * torch.sum(torch.square(left), dim=1, keepdim=True)
++        right_sq = c * torch.sum(torch.square(right), dim=1, keepdim=True)
++        left_sinhc = _sinhc_twice(left_sq)
++        right_sinhc = _sinhc_twice(right_sq)
++        # The midpoint is the normalized sum of the hyperboloid lifts.
++        inner = torch.sum(left * right, dim=1, keepdim=True)
++        lorentz = _cosh_twice(left_sq) * _cosh_twice(right_sq)
++        lorentz = lorentz - 4.0 * c * left_sinhc * right_sinhc * inner
++        mid = 2.0 * (left_sinhc * left + right_sinhc * right)
++        mid = mid / torch.sqrt(2.0 + 2.0 * lorentz)
++        mid_sq = c * torch.sum(torch.square(mid), dim=1, keepdim=True)
++        return 0.5 * _asinhc_even(mid_sq) * mid
++
++    def _upsample_axis(self, values: torch.Tensor, axis: int) -> torch.Tensor:
++        """Double one spatial axis by inserting the midpoints of neighbors."""
++
++        size = values.shape[axis]
++        # The neighbor of the last entry is that entry itself.
++        last = values.narrow(axis, size - 1, 1)
++        following = torch.cat([values.narrow(axis, 1, size - 1), last], dim=axis)
++        stacked = torch.stack([values, self._midpoint(values, following)], dim=axis + 1)
++        shape = list(values.shape)
++        shape[axis] = 2 * size
++        return stacked.reshape(shape)
++
++    def _forward(
++        self, image: torch.Tensor, record: dict[str, torch.Tensor] | None
++    ) -> UNetIntermediates:
++        tangent = self.input_scale * image
++        encoder = []
++        for index, block in enumerate(self.encoder):
++            tangent = self._block(block, tangent, f"encoder.{index}", record)
++            encoder.append(tangent)
++            n, channels, height, width = tangent.shape
++            if height % 2 or width % 2:
++                raise ValueError("every pooled feature map needs even sizes")
++            tangent = tangent.reshape(n, channels, height // 2, 2, width // 2, 2)
++            tangent = tangent.mean(dim=(3, 5))
++        bottleneck = self._block(self.bottleneck, tangent, "bottleneck", record)
++        tangent = bottleneck
++        decoder = []
++        skips = tuple(reversed(encoder))
++        for index, (block, skip) in enumerate(zip(self.decoder, skips, strict=True)):
++            up = self._upsample_axis(self._upsample_axis(tangent, 2), 3)
++            total = up.shape[1] + skip.shape[1]
++            parts = [
++                _beta_ratio(total, up.shape[1]) * up,
++                _beta_ratio(total, skip.shape[1]) * skip,
++            ]
++            tangent = torch.cat(parts, dim=1)
++            tangent = self._block(block, tangent, f"decoder.{index}", record)
++            decoder.append(tangent)
++        if record is not None:
++            record["output_head"] = tangent
++        raw = self.conv_tangent(tangent, self.head.weight, self.head.offset)
++        return UNetIntermediates(
++            encoder=tuple(encoder),
++            bottleneck=bottleneck,
++            decoder=tuple(decoder),
++            skip_transfer=skips,
++            output=raw,
++        )
++
++    def forward(self, image: torch.Tensor) -> torch.Tensor:
++        """Apply the U-Net.
++
++        Parameters
++        ----------
++        image : torch.Tensor
++            Raw NCHW image with ``in_channels`` channels.
++
++        Returns
++        -------
++        torch.Tensor
++            Raw head output, without an output activation.
++
++        Shape
++        -----
++        ``(N, in_channels, H, W) -> (N, out_channels, H, W)``.
++
++        Example
++        -------
++        >>> model = ReducedPoincareUNet(1, 2, (4, 8), radial_scale=0.5)
++        >>> model(torch.rand(2, 1, 8, 8)).shape
++        torch.Size([2, 2, 8, 8])
++        """
++
++        return self._forward(image, None).output
++
++    def forward_with_intermediates(self, image: torch.Tensor) -> UNetIntermediates:
++        """Apply the U-Net and keep the output of every stage.
++
++        Parameters
++        ----------
++        image : torch.Tensor
++            Raw NCHW image with ``in_channels`` channels.
++
++        Returns
++        -------
++        UNetIntermediates
++            Stage outputs in origin-tangent coordinates, that is ``logmap0``
++            of the ball features of the Poincare U-Net; ``skip_transfer``
++            holds the encoder outputs, deep to shallow; ``output`` equals
++            :meth:`forward`.
++
++        Shape
++        -----
++        Encoder entry ``l``: ``(N, features[l], H / 2 ** l, W / 2 ** l)``;
++        bottleneck: ``(N, features[-1], H / 2 ** L, W / 2 ** L)``; output:
++        ``(N, out_channels, H, W)``.
++
++        Example
++        -------
++        >>> model = ReducedPoincareUNet(1, 1, (4, 8))
++        >>> result = model.forward_with_intermediates(torch.rand(1, 1, 8, 8))
++        >>> result.bottleneck.shape
++        torch.Size([1, 8, 4, 4])
++        """
++
++        return self._forward(image, None)
++
++    def layer_inputs(self, image: torch.Tensor) -> dict[str, torch.Tensor]:
++        """Return the input of every convolution from one forward pass.
++
++        Parameters
++        ----------
++        image : torch.Tensor
++            Raw NCHW image with ``in_channels`` channels.
++
++        Returns
++        -------
++        dict of str to torch.Tensor
++            Origin-tangent input of each convolution, keyed by the labels of
++            :meth:`convolutions` and in forward order.
++
++        Shape
++        -----
++        Entry of a convolution with ``C`` input channels at stage resolution
++        ``(h, w)``: ``(N, C, h, w)``.
++
++        Example
++        -------
++        >>> model = ReducedPoincareUNet(1, 1, (4, 8))
++        >>> inputs = model.layer_inputs(torch.rand(1, 1, 8, 8))
++        >>> list(inputs)[:2], inputs["output_head"].shape
++        (['encoder.0.first', 'encoder.0.second'], torch.Size([1, 4, 8, 8]))
++        """
++
++        recorded: dict[str, torch.Tensor] = {}
++        self._forward(image, recorded)
++        return recorded
++
++    def convolutions(self) -> list[tuple[str, nn.Module]]:
++        """Return every convolution with its label, in forward order.
++
++        Returns
++        -------
++        list of (str, torch.nn.Module)
++            Labels ``"encoder.i.first"``, ``"encoder.i.second"``,
++            ``"bottleneck.first"``, ``"bottleneck.second"``,
++            ``"decoder.i.first"``, ``"decoder.i.second"`` and
++            ``"output_head"``; each module holds ``weight`` and ``offset``.
++
++        Shape
++        -----
++        ``weight``: ``(out_channels, in_channels, k, k)``; ``offset``:
++        ``(out_channels,)``.
++
++        Example
++        -------
++        >>> model = ReducedPoincareUNet(1, 1, (4, 8))
++        >>> [label for label, _ in model.convolutions()][-2:]
++        ['decoder.0.second', 'output_head']
++        """
++
++        blocks = [(f"encoder.{i}", block) for i, block in enumerate(self.encoder)]
++        blocks.append(("bottleneck", self.bottleneck))
++        blocks += [(f"decoder.{i}", block) for i, block in enumerate(self.decoder)]
++        items: list[tuple[str, nn.Module]] = []
++        for label, block in blocks:
++            items.append((f"{label}.first", block.first))
++            items.append((f"{label}.second", block.second))
++        items.append(("output_head", self.head))
++        return items
++
++
++@torch.no_grad()
++def free_bias_(model: ReducedPoincareUNet) -> ReducedPoincareUNet:
++    r"""Turn tied offsets into the free biases of the same flat network.
++
++    Every offset :math:`r_k` is replaced in place by
++    :math:`b_k = -2 \lVert z_k\rVert r_k`. A flat network built with
++    ``bias_tie=False`` that holds the parameters of a tied one computes the
++    function of the tied network after this call.
++
++    Parameters
++    ----------
++    model : ReducedPoincareUNet
++        Flat network built with ``bias_tie=False``.
++
++    Returns
++    -------
++    ReducedPoincareUNet
++        ``model``, modified in place.
++
++    Shape
++    -----
++    Parameter shapes are unchanged.
++
++    Example
++    -------
++    >>> tied = ReducedPoincareUNet(1, 1, (4, 8), radial_scale=0.0)
++    >>> _ = torch.manual_seed(0)
++    >>> for parameter in tied.parameters():
++    ...     _ = torch.nn.init.normal_(parameter, std=0.3)
++    >>> free = ReducedPoincareUNet(1, 1, (4, 8), radial_scale=0.0, bias_tie=False)
++    >>> _ = free.load_state_dict(tied.state_dict())
++    >>> _ = free_bias_(free)
++    >>> x = torch.rand(1, 1, 8, 8)
++    >>> bool(torch.allclose(free(x), tied(x), atol=1e-5))
++    True
++    """
++
++    if model.bias_tie:
++        raise ValueError("free_bias_ needs a network built with bias_tie=False")
++    for _, conv in model.convolutions():
++        conv.offset.copy_(-2.0 * _kernel_norms(conv.weight) * conv.offset)
++    return model
+diff --git a/tests/test_models_reduced.py b/tests/test_models_reduced.py
+new file mode 100644
+index 0000000..c44145e
+--- /dev/null
++++ b/tests/test_models_reduced.py
+@@ -0,0 +1,418 @@
++"""Reduced form of the Poincare U-Net and the curvature knob.
++
++Two independent validations and the unit tests:
++
++* V1: the reduced form at R = 1 against :class:`PoincareUNet`, both execution
++  methods, in float64 and float32.
++* V2: one convolution of the reduced form against a NumPy float64
++  transcription of the HNN++ equations on the ball ([SMH21]_ Eqs. (6) and
++  (7)) with explicit patches, and the midpoint of the upsampling against the
++  geodesic midpoint.
++* The flat limit, the property switches, negative controls and the helpers
++  for calibrated initializations.
++"""
++
++from __future__ import annotations
++
++import math
++
++import numpy as np
++import pytest
++import torch
++
++from hyptorch import PoincareBall
++from hyptorch.models import PoincareUNet, ReducedPoincareUNet, free_bias_
++
++C1 = 0.1
++FEATURES = (4, 8, 6)
++
++
++def _random_parameters(
++    model: torch.nn.Module, seed: int, offset_std: float = 0.3
++) -> None:
++    generator = torch.Generator().manual_seed(seed)
++    with torch.no_grad():
++        for name, parameter in model.named_parameters():
++            std = offset_std if name.endswith("offset") else 0.4
++            parameter.copy_(
++                std
++                * torch.randn(
++                    parameter.shape, generator=generator, dtype=torch.float64
++                ).to(parameter)
++            )
++
++
++def _pair(dtype=torch.float64, radial_scale: float = 1.0, **options):
++    hyperbolic = PoincareUNet(
++        2,
++        3,
++        FEATURES,
++        manifold=PoincareBall(-C1),
++        dtype=dtype,
++        **options.pop("hyperbolic", {}),
++    )
++    _random_parameters(hyperbolic, 11)
++    reduced = ReducedPoincareUNet(
++        2, 3, FEATURES, curvature=C1, radial_scale=radial_scale, dtype=dtype, **options
++    )
++    state = {
++        name: value
++        for name, value in hyperbolic.state_dict().items()
++        if name in reduced.state_dict()
++    }
++    reduced.load_state_dict(state, strict=True)
++    return hyperbolic, reduced
++
++
++def _image(dtype=torch.float64, size=(16, 12), seed=3):
++    generator = torch.Generator().manual_seed(seed)
++    return torch.rand((2, 2, *size), generator=generator, dtype=torch.float64).to(dtype)
++
++
++# V1: against the library's Poincare U-Net.
++@pytest.mark.parametrize("method", ["factorized", "unfold"])
++def test_v1_equals_poincare_unet_float64(method):
++    hyperbolic, reduced = _pair(hyperbolic={"conv_method": method})
++    x = _image()
++    expected, actual = hyperbolic(x), reduced(x)
++    assert torch.max(torch.abs(expected - actual)) <= 1e-11 * (
++        1.0 + torch.max(torch.abs(expected))
++    )
++
++
++def test_v1_equals_poincare_unet_float32():
++    hyperbolic, reduced = _pair(dtype=torch.float32)
++    x = _image(torch.float32)
++    expected, actual = hyperbolic(x), reduced(x)
++    assert torch.max(torch.abs(expected - actual)) <= 2e-4 * (
++        1.0 + torch.max(torch.abs(expected))
++    )
++
++
++def test_v1_gradients_equal_poincare_unet():
++    hyperbolic, reduced = _pair()
++    x = _image()
++    target = torch.sin(torch.arange(2 * 3 * 16 * 12, dtype=torch.float64)).reshape(
++        2, 3, 16, 12
++    )
++    for model in (hyperbolic, reduced):
++        torch.mean(torch.abs(torch.sigmoid(model(x)) - target)).backward()
++    reference = dict(hyperbolic.named_parameters())
++    for name, parameter in reduced.named_parameters():
++        expected = reference[name].grad
++        assert torch.linalg.norm(parameter.grad - expected) <= 1e-9 * (
++            1e-12 + torch.linalg.norm(expected)
++        ), name
++
++
++def test_intermediates_are_tangent_coordinates_of_the_ball_features():
++    hyperbolic, reduced = _pair()
++    x = _image()
++    ball = PoincareBall(-C1)
++    expected = hyperbolic.forward_with_intermediates(x)
++    actual = reduced.forward_with_intermediates(x)
++    for ball_feature, tangent in zip(
++        (*expected.encoder, expected.bottleneck, *expected.decoder),
++        (*actual.encoder, actual.bottleneck, *actual.decoder),
++        strict=True,
++    ):
++        assert torch.allclose(ball.logmap0(ball_feature, dim=1), tangent, atol=1e-11)
++
++
++# V2: against the HNN++ equations on the ball, in NumPy with explicit patches.
++def _beta(n: int) -> float:
++    return math.exp(math.lgamma(n / 2) + math.lgamma(0.5) - math.lgamma(n / 2 + 0.5))
++
++
++def _numpy_hnnpp_conv_tangent(
++    tangent: np.ndarray, weight: np.ndarray, offset: np.ndarray, c: float
++) -> np.ndarray:
++    """Return log0 of the HNN++ convolution of the ball points exp0(tangent)."""
++
++    n, channels, height, width = tangent.shape
++    out_channels, _, kh, kw = weight.shape
++    padded = np.pad(tangent, ((0, 0), (0, 0), (kh // 2, kh // 2), (kw // 2, kw // 2)))
++    sqrt_c = math.sqrt(c)
++    result = np.zeros((n, out_channels, height, width))
++    ratio = _beta(kh * kw * channels) / _beta(channels)
++    for b in range(n):
++        for i in range(height):
++            for j in range(width):
++                # Beta-concatenate the receptive field, then map it to the ball.
++                q = ratio * padded[b, :, i : i + kh, j : j + kw].reshape(-1)
++                norm_q = np.linalg.norm(q)
++                x = (
++                    np.tanh(sqrt_c * norm_q) * q / (sqrt_c * norm_q)
++                    if norm_q > 0
++                    else np.zeros_like(q)
++                )
++                lam = 2.0 / (1.0 - c * x @ x)
++                scores = np.zeros(out_channels)
++                for k in range(out_channels):
++                    z = weight[k].reshape(-1)
++                    z_norm = np.linalg.norm(z)
++                    r = offset[k]
++                    # HNN++ Eq. (6), the signed distance to the hyperplane.
++                    argument = lam * sqrt_c * (x @ z) / z_norm * math.cosh(
++                        2 * sqrt_c * r
++                    ) - (lam - 1.0) * math.sinh(2 * sqrt_c * r)
++                    scores[k] = 2.0 * z_norm / sqrt_c * math.asinh(argument)
++                # HNN++ Eq. (7), the point with these distances.
++                w = np.sinh(sqrt_c * scores) / sqrt_c
++                y = w / (1.0 + math.sqrt(1.0 + c * w @ w))
++                norm_y = np.linalg.norm(y)
++                result[b, :, i, j] = (
++                    np.arctanh(sqrt_c * norm_y) * y / (sqrt_c * norm_y)
++                    if norm_y > 0
++                    else 0.0
++                )
++    return result
++
++
++@pytest.mark.parametrize("radial_scale", [0.25, 1.0, 2.0])
++def test_v2_convolution_equals_hnnpp_equations(radial_scale):
++    reduced = ReducedPoincareUNet(
++        3, 2, (5, 4), curvature=C1, radial_scale=radial_scale, dtype=torch.float64
++    )
++    generator = torch.Generator().manual_seed(5)
++    tangent = 0.8 * torch.randn((1, 3, 5, 4), generator=generator, dtype=torch.float64)
++    weight = 0.5 * torch.randn((5, 3, 3, 3), generator=generator, dtype=torch.float64)
++    offset = 0.4 * torch.randn((5,), generator=generator, dtype=torch.float64)
++    actual = reduced.conv_tangent(tangent, weight, offset).numpy()
++    expected = _numpy_hnnpp_conv_tangent(
++        tangent.numpy(), weight.numpy(), offset.numpy(), C1 * radial_scale**2
++    )
++    assert np.max(np.abs(actual - expected)) <= 1e-11 * (1.0 + np.max(np.abs(expected)))
++
++
++def test_v2_overflow_safe_routines_equal_the_direct_evaluation(monkeypatch):
++    reduced = ReducedPoincareUNet(
++        3, 2, (5, 4), curvature=C1, radial_scale=1.0, dtype=torch.float64
++    )
++    generator = torch.Generator().manual_seed(5)
++    tangent = 0.8 * torch.randn((1, 3, 5, 4), generator=generator, dtype=torch.float64)
++    weight = 0.5 * torch.randn((5, 3, 3, 3), generator=generator, dtype=torch.float64)
++    offset = 0.4 * torch.randn((5,), generator=generator, dtype=torch.float64)
++    tangent.requires_grad_(True)
++    direct = reduced.conv_tangent(tangent, weight, offset)
++    (direct_gradient,) = torch.autograd.grad(direct.square().sum(), tangent)
++    # A zero threshold sends every score through the overflow-safe routines.
++    monkeypatch.setattr("hyptorch.models.reduced._DIRECT_SCORE_FRACTION", 0.0)
++    safe = reduced.conv_tangent(tangent, weight, offset)
++    (safe_gradient,) = torch.autograd.grad(safe.square().sum(), tangent)
++    expected = _numpy_hnnpp_conv_tangent(
++        tangent.detach().numpy(), weight.numpy(), offset.numpy(), C1
++    )
++    assert np.max(np.abs(safe.detach().numpy() - expected)) <= 1e-11
++    assert torch.allclose(direct, safe, rtol=1e-12, atol=1e-13)
++    assert torch.allclose(direct_gradient, safe_gradient, rtol=1e-10, atol=1e-12)
++
++
++def test_large_offsets_and_scores_stay_finite():
++    reduced = ReducedPoincareUNet(
++        3, 2, (5, 4), curvature=C1, radial_scale=1.0, dtype=torch.float32
++    )
++    generator = torch.Generator().manual_seed(6)
++    tangent = torch.randn((1, 3, 5, 4), generator=generator)
++    weight = torch.randn((5, 3, 3, 3), generator=generator)
++    # Offsets beyond the log-domain threshold and kernels that give large scores.
++    for offset_value, kernel_scale in ((60.0, 1.0), (0.1, 500.0)):
++        offset = torch.full((5,), offset_value)
++        output = reduced.conv_tangent(tangent, kernel_scale * weight, offset)
++        assert bool(torch.isfinite(output).all())
++
++
++def test_v2_upsampling_midpoint_is_the_gyromidpoint():
++    reduced = ReducedPoincareUNet(
++        1, 1, (4, 4), curvature=C1, radial_scale=1.0, dtype=torch.float64
++    )
++    ball = PoincareBall(-C1)
++    generator = torch.Generator().manual_seed(9)
++    left = torch.randn((3, 6, 1, 1), generator=generator, dtype=torch.float64)
++    right = torch.randn((3, 6, 1, 1), generator=generator, dtype=torch.float64)
++    points = torch.stack([ball.expmap0(left, dim=1), ball.expmap0(right, dim=1)], dim=0)
++    # The midpoint lies half-way along the geodesic between the two points.
++    start, end = points[0], points[1]
++    midpoint = ball.expmap(start, 0.5 * ball.logmap(start, end, dim=1), dim=1)
++    assert torch.allclose(
++        reduced._midpoint(left, right), ball.logmap0(midpoint, dim=1), atol=1e-11
++    )
++
++
++# The knob: flat limit, constants and switches.
++def test_flat_limit_is_second_order_in_the_radius():
++    _, flat = _pair(radial_scale=0.0)
++    x = _image()
++    reference = flat(x)
++    ratios = []
++    for radius in (1e-1, 1e-2, 1e-3):
++        _, model = _pair(radial_scale=radius)
++        ratios.append(
++            float(
++                torch.linalg.norm(model(x) - reference)
++                / (radius**2 * torch.linalg.norm(reference))
++            )
++        )
++    # The error divided by R^2 is constant.
++    assert max(ratios) / min(ratios) < 1.05
++    assert 1e-4 < ratios[-1] < 1e2
++
++
++def test_flat_endpoint_is_a_euclidean_convolution_with_tied_bias():
++    _, flat = _pair(radial_scale=0.0)
++    generator = torch.Generator().manual_seed(2)
++    tangent = torch.randn((1, 2, 6, 6), generator=generator, dtype=torch.float64)
++    conv = flat.encoder[0].first
++    ratio = _beta(9 * 2) / _beta(2)
++    norm = torch.sqrt(
++        torch.sum(conv.weight.reshape(conv.weight.shape[0], -1) ** 2, dim=1)
++    )
++    expected = torch.nn.functional.conv2d(
++        tangent, 2.0 * ratio * conv.weight, bias=-2.0 * norm * conv.offset, padding=1
++    )
++    assert torch.allclose(
++        flat.conv_tangent(tangent, conv.weight, conv.offset), expected, atol=1e-12
++    )
++
++
++def test_negative_controls_fail():
++    hyperbolic, reduced = _pair()
++    x = _image()
++    reference = hyperbolic(x)
++    scale = float(torch.max(torch.abs(reference)))
++    # (a) The curvature changed without the radial bound.
++    wrong_curvature = ReducedPoincareUNet(
++        2, 3, FEATURES, curvature=4 * C1, radial_scale=1.0, dtype=torch.float64
++    )
++    wrong_curvature.load_state_dict(reduced.state_dict())
++    assert float(torch.max(torch.abs(wrong_curvature(x) - reference))) > 1e-3 * scale
++    # (b) The input scale left out.
++    wrong_input = ReducedPoincareUNet(
++        2,
++        3,
++        FEATURES,
++        curvature=C1,
++        radial_scale=1.0,
++        input_tangent_scale=1.0,
++        dtype=torch.float64,
++    )
++    wrong_input.load_state_dict(reduced.state_dict())
++    assert float(torch.max(torch.abs(wrong_input(x) - reference))) > 1e-3 * scale
++    # (c) The radial bound switched off; it acts above m^2 / c = 10 channels.
++    wide = (12, 16, 12)
++    bounded = PoincareUNet(2, 3, wide, manifold=PoincareBall(-C1), dtype=torch.float64)
++    _random_parameters(bounded, 4)
++    unbounded = PoincareUNet(
++        2,
++        3,
++        wide,
++        manifold=PoincareBall(-C1),
++        max_radial_argument=None,
++        dtype=torch.float64,
++    )
++    unbounded.load_state_dict(bounded.state_dict())
++    wide_reduced = ReducedPoincareUNet(
++        2, 3, wide, curvature=C1, radial_scale=1.0, dtype=torch.float64
++    )
++    wide_reduced.load_state_dict(
++        {
++            k: v
++            for k, v in bounded.state_dict().items()
++            if k in wide_reduced.state_dict()
++        }
++    )
++    assert torch.allclose(wide_reduced(x), bounded(x), atol=1e-10)
++    assert float(torch.max(torch.abs(unbounded(x) - wide_reduced(x)))) > 1e-3 * float(
++        torch.max(torch.abs(bounded(x)))
++    )
++
++
++def test_free_bias_keeps_the_function_and_then_decouples_the_bias():
++    _, tied = _pair(radial_scale=0.0)
++    free = ReducedPoincareUNet(
++        2,
++        3,
++        FEATURES,
++        curvature=C1,
++        radial_scale=0.0,
++        bias_tie=False,
++        dtype=torch.float64,
++    )
++    free.load_state_dict(tied.state_dict())
++    free_bias_(free)
++    x = _image()
++    assert torch.allclose(free(x), tied(x), atol=1e-12)
++    # Scaling a kernel moves a tied bias and leaves a free one.
++    with torch.no_grad():
++        tied.encoder[0].first.weight.mul_(2.0)
++        free.encoder[0].first.weight.mul_(2.0)
++    assert not torch.allclose(free(x), tied(x), atol=1e-6)
++    with pytest.raises(ValueError, match="bias_tie=False"):
++        free_bias_(tied)
++
++
++def test_feature_down_scaling_switch():
++    _, scaled = _pair(radial_scale=0.0)
++    unscaled = ReducedPoincareUNet(
++        2,
++        3,
++        FEATURES,
++        curvature=C1,
++        radial_scale=0.0,
++        feature_down_scaling=False,
++        dtype=torch.float64,
++    )
++    unscaled.load_state_dict(scaled.state_dict())
++    assert unscaled.input_scale == 1.0
++    assert scaled.input_scale == 0.1
++    x = _image()
++    assert not torch.allclose(unscaled(x), scaled(x), atol=1e-6)
++    normalized = unscaled._norm(torch.randn(1, 40, 3, 3, dtype=torch.float64))
++    assert torch.allclose(
++        torch.sqrt(torch.mean(normalized**2, dim=1)),
++        torch.ones(1, 3, 3, dtype=torch.float64),
++        atol=1e-3,
++    )
++
++
++def test_switches_are_restricted_to_the_flat_endpoint_and_arguments_are_checked():
++    with pytest.raises(ValueError, match="radial_scale = 0"):
++        ReducedPoincareUNet(1, 1, (4, 8), radial_scale=1.0, bias_tie=False)
++    with pytest.raises(ValueError, match="radial_scale = 0"):
++        ReducedPoincareUNet(1, 1, (4, 8), radial_scale=0.5, feature_down_scaling=False)
++    with pytest.raises(ValueError, match="radial_scale must lie"):
++        ReducedPoincareUNet(1, 1, (4, 8), radial_scale=2.5)
++    with pytest.raises(ValueError, match="at least two entries"):
++        ReducedPoincareUNet(1, 1, (4,))
++    with pytest.raises(ValueError, match="must be positive"):
++        ReducedPoincareUNet(1, 1, (4, 8), curvature=-0.1)
++    model = ReducedPoincareUNet(1, 1, (4, 8), dtype=torch.float64)
++    with pytest.raises(ValueError, match="even sizes"):
++        model(torch.rand(1, 1, 7, 8, dtype=torch.float64))
++
++
++def test_layer_inputs_and_labels():
++    _, reduced = _pair()
++    x = _image()
++    inputs = reduced.layer_inputs(x)
++    labels = [label for label, _ in reduced.convolutions()]
++    assert list(inputs) == labels
++    assert labels[0] == "encoder.0.first"
++    assert labels[-1] == "output_head"
++    assert torch.allclose(inputs["encoder.0.first"], reduced.input_scale * x)
++    head = reduced.head
++    assert torch.allclose(
++        reduced.conv_tangent(inputs["output_head"], head.weight, head.offset),
++        reduced(x),
++    )
++
++
++def test_zero_input_has_finite_values_and_gradients():
++    _, reduced = _pair()
++    x = torch.zeros(1, 2, 8, 8, dtype=torch.float64, requires_grad=True)
++    output = reduced(x)
++    output.sum().backward()
++    assert bool(torch.isfinite(output).all())
++    assert bool(torch.isfinite(x.grad).all())
++    for parameter in reduced.parameters():
++        assert bool(torch.isfinite(parameter.grad).all())

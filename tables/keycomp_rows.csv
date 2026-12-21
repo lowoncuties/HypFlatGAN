@@ -24,6 +24,9 @@ group,contrast,n,estimate,boot_lo,boot_hi,re_lo,re_hi,phys,absm,clean,verdict
 "Euclidean controls, bone suppression",E/E (std.) vs C0,5,-6.2774,-7.2882,-5.2831,-7.6890,-4.8658,-7.3616,-5.8337,1.0236,--
 "Euclidean controls, bone suppression",E/E+scal.\ vs E/E,5,4.3439,3.3946,5.3379,2.8073,5.8805,6.8393,5.4665,0.3165,robust
 "Euclidean controls, bone suppression",E/E+scal.\ vs C0,5,0.3277,-0.6002,1.4252,-1.3047,1.9602,-0.1413,-0.4533,-0.6183,--
+"Euclidean generators, low-dose CT (new seeds)",C0 vs E/E,5,3.9425,3.4177,4.5265,3.0669,4.8182,,,0.3321,--
+"Euclidean generators, low-dose CT (new seeds)",E/E+scal.\ vs E/E,5,2.1749,0.8301,3.5379,-0.0446,4.3944,,,-0.5595,undecided
+"Euclidean generators, low-dose CT (new seeds)",E/E+scal.\ vs C0,5,-1.7676,-2.8604,-0.5518,-3.5970,0.0618,,,-0.8916,undecided
 "Augmentation, bone suppression",E/E+aug vs H/E,3,4.4399,2.6095,6.6685,-0.7288,9.6086,5.7045,4.3331,-0.4996,--
 "Augmentation, bone suppression",C1+aug vs E/E+aug,3,0.0840,-0.3267,0.5237,-1.0126,1.1806,0.2646,0.0467,-0.1819,equivalent
 Natural images (DIV2K),C0 vs H/E,3,-0.2412,-1.2152,0.5676,-2.5562,2.0737,0.0589,0.7865,0.9772,--

@@ -1,0 +1,75 @@
+measure,dtype,rtx_device,case,relative_difference,limit
+forward_max,float64,,ee_orig as ee,1.818e-15,1e-09
+forward_max,float64,,he_orig as he,1.383e-14,1e-09
+forward_max,float64,,c0 as c0,1.698e-15,1e-09
+forward_max,float64,,c1 as c1,2.004e-14,1e-09
+forward_max,float64,,c0p5 as c0p5,3.156e-15,1e-09
+forward_max,float64,,c2 as c2,4.443e-15,1e-09
+forward_max,float64,,ee_scal as ee_scal,1.273e-15,1e-09
+forward_max,float64,,std_unet as ee_std,3.812e-14,1e-09
+forward_max,float64,,he_orig as c1,1.410e-14,1e-09
+forward_max,float64,,c1 as he,1.703e-14,1e-09
+gradient_array_l2,float64,,ee_orig as trained arm generator,1.097e-14,1e-07
+gradient_array_l2,float64,,ee_orig as trained arm discriminator,4.227e-15,1e-07
+gradient_array_l2,float64,,ee_scal as trained arm generator,2.795e-14,1e-07
+gradient_array_l2,float64,,ee_scal as trained arm discriminator,2.177e-15,1e-07
+gradient_array_l2,float64,,c0 as trained arm generator,4.557e-14,1e-07
+gradient_array_l2,float64,,c0 as trained arm discriminator,4.969e-15,1e-07
+gradient_array_l2,float64,,c1 as trained arm generator,2.704e-13,1e-07
+gradient_array_l2,float64,,c1 as trained arm discriminator,8.442e-14,1e-07
+gradient_array_l2,float64,,he_orig as c1 generator,4.459e-13,1e-07
+gradient_array_l2,float64,,he_orig as c1 discriminator,2.502e-13,1e-07
+gradient_array_l2,float64,,he_orig as trained arm generator,3.814e-13,1e-07
+gradient_array_l2,float64,,he_orig as trained arm discriminator,2.505e-13,1e-07
+update_l2,float64,,ee_orig reconstruction 1 microbatch 2 generator,3.266e-14,1e-06
+update_l2,float64,,ee_orig reconstruction 2 microbatch 2 generator,9.593e-15,1e-06
+update_l2,float64,,ee_scal reconstruction 1 microbatch 2 generator,2.863e-14,1e-06
+update_l2,float64,,ee_scal reconstruction 2 microbatch 2 generator,9.309e-15,1e-06
+update_l2,float64,,c0 reconstruction 1 microbatch 2 generator,1.411e-13,1e-06
+update_l2,float64,,c0 reconstruction 2 microbatch 2 generator,1.573e-14,1e-06
+update_l2,float64,,c1 reconstruction 1 microbatch 2 generator,4.260e-13,1e-06
+update_l2,float64,,c1 reconstruction 2 microbatch 2 generator,3.522e-14,1e-06
+update_l2,float64,,ee_orig joint 1 microbatch 2 generator,6.763e-14,1e-06
+update_l2,float64,,ee_orig joint 1 microbatch 2 discriminator,1.262e-13,1e-06
+update_l2,float64,,ee_orig joint 2 microbatch 2 generator,7.894e-15,1e-06
+update_l2,float64,,ee_orig joint 2 microbatch 2 discriminator,2.347e-14,1e-06
+update_l2,float64,,ee_scal joint 1 microbatch 2 generator,4.552e-13,1e-06
+update_l2,float64,,ee_scal joint 1 microbatch 2 discriminator,1.172e-13,1e-06
+update_l2,float64,,ee_scal joint 2 microbatch 2 generator,1.141e-13,1e-06
+update_l2,float64,,ee_scal joint 2 microbatch 2 discriminator,1.763e-14,1e-06
+update_l2,float64,,c0 joint 1 microbatch 2 generator,8.075e-13,1e-06
+update_l2,float64,,c0 joint 1 microbatch 2 discriminator,2.382e-13,1e-06
+update_l2,float64,,c0 joint 2 microbatch 2 generator,5.464e-14,1e-06
+update_l2,float64,,c0 joint 2 microbatch 2 discriminator,8.913e-14,1e-06
+update_l2,float64,,c1 joint 1 microbatch 2 generator,5.158e-12,1e-06
+update_l2,float64,,c1 joint 1 microbatch 2 discriminator,1.160e-12,1e-06
+update_l2,float64,,c1 joint 2 microbatch 2 generator,2.824e-13,1e-06
+update_l2,float64,,c1 joint 2 microbatch 2 discriminator,1.413e-13,1e-06
+update_l2,float64,,ee_orig reconstruction 1 microbatch 8 generator,3.350e-14,1e-06
+update_l2,float64,,ee_orig reconstruction 2 microbatch 8 generator,9.619e-15,1e-06
+update_l2,float64,,ee_scal reconstruction 1 microbatch 8 generator,2.914e-14,1e-06
+update_l2,float64,,ee_scal reconstruction 2 microbatch 8 generator,9.197e-15,1e-06
+update_l2,float64,,c0 reconstruction 1 microbatch 8 generator,1.413e-13,1e-06
+update_l2,float64,,c0 reconstruction 2 microbatch 8 generator,1.577e-14,1e-06
+update_l2,float64,,c1 reconstruction 1 microbatch 8 generator,4.267e-13,1e-06
+update_l2,float64,,c1 reconstruction 2 microbatch 8 generator,3.402e-14,1e-06
+update_l2,float64,,ee_orig joint 1 microbatch 8 generator,6.773e-14,1e-06
+update_l2,float64,,ee_orig joint 1 microbatch 8 discriminator,1.263e-13,1e-06
+update_l2,float64,,ee_orig joint 2 microbatch 8 generator,8.017e-15,1e-06
+update_l2,float64,,ee_orig joint 2 microbatch 8 discriminator,2.388e-14,1e-06
+update_l2,float64,,ee_scal joint 1 microbatch 8 generator,4.586e-13,1e-06
+update_l2,float64,,ee_scal joint 1 microbatch 8 discriminator,1.151e-13,1e-06
+update_l2,float64,,ee_scal joint 2 microbatch 8 generator,1.153e-13,1e-06
+update_l2,float64,,ee_scal joint 2 microbatch 8 discriminator,1.741e-14,1e-06
+update_l2,float64,,c0 joint 1 microbatch 8 generator,8.047e-13,1e-06
+update_l2,float64,,c0 joint 1 microbatch 8 discriminator,2.387e-13,1e-06
+update_l2,float64,,c0 joint 2 microbatch 8 generator,5.546e-14,1e-06
+update_l2,float64,,c0 joint 2 microbatch 8 discriminator,8.881e-14,1e-06
+update_l2,float64,,c1 joint 1 microbatch 8 generator,5.156e-12,1e-06
+update_l2,float64,,c1 joint 1 microbatch 8 discriminator,1.161e-12,1e-06
+update_l2,float64,,c1 joint 2 microbatch 8 generator,2.811e-13,1e-06
+update_l2,float64,,c1 joint 2 microbatch 8 discriminator,1.408e-13,1e-06
+logged_loss_update_2,float32,RTX A6000,joint-ee_scal,0.0001624495441868852,0.0001
+logged_loss_update_2,float32,RTX A6000,joint-c0,0.0002783073174232237,0.0002229131447508146
+logged_loss_update_2,float32,RTX 4090,joint-ee_scal,0.00015911102589266264,0.0001
+logged_loss_update_2,float32,RTX 4090,joint-c0,0.0002837673825071995,0.0002229131447508146

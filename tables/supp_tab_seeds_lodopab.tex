@@ -27,6 +27,12 @@ C0 (repl.) & 3002 & 35.17 & 7.27 & 17.31 & 0.00 & no\\
 C0 (repl.) & 3003 & 35.10 & 6.73 & 18.90 & 0.00 & no\\
 C0 (repl.) & 3004 & 35.49 & 6.68 & 18.98 & 0.00 & no\\
 C0 (repl.) & 3005 & 35.38 & 7.90 & 17.48 & 0.00 & no\\
+\addlinespace[2pt]
+E/E & 3001 & 35.16 & 11.10 & 12.20 & 0.65 & collapse\\
+E/E & 3002 & 35.20 & 12.25 & 12.77 & 0.33 & no\\
+E/E & 3003 & 34.19 & 10.99 & 11.03 & 1.00 & collapse\\
+E/E & 3004 & 34.65 & 10.52 & 13.53 & 0.14 & no\\
+E/E & 3005 & 35.18 & 11.35 & 14.78 & 0.00 & no\\
 \bottomrule
 \end{tabular}\hfill
 \begin{tabular}[t]{@{}lrrrrrl@{}}
@@ -53,9 +59,15 @@ C1 (repl.) & 3002 & 35.52 & 8.08 & 16.22 & 0.00 & no\\
 C1 (repl.) & 3003 & 35.77 & 8.82 & 15.25 & 0.00 & no\\
 C1 (repl.) & 3004 & 35.25 & 6.41 & 19.83 & 0.00 & no\\
 C1 (repl.) & 3005 & 35.34 & 7.51 & 15.68 & 0.00 & no\\
+\addlinespace[2pt]
+E/E+scal. & 3001 & 34.35 & 10.37 & 12.87 & 0.00 & no\\
+E/E+scal. & 3002 & 34.19 & 8.07 & 15.01 & 0.00 & no\\
+E/E+scal. & 3003 & 33.99 & 10.24 & 9.05 & 1.00 & collapse\\
+E/E+scal. & 3004 & 34.39 & 6.46 & 19.34 & 0.00 & no\\
+E/E+scal. & 3005 & 34.66 & 10.22 & 12.70 & 0.32 & no\\
 \bottomrule
 \end{tabular}
-\par\smallskip\parbox{\linewidth}{\scriptsize Columns as in Table~\ref{tab:supp-seeds-jsrt}, over the 60 test patients (PSNR averaged within patient). Noisy input at $\sigma=75$: 12.55~dB; identity map: 33.84~dB. Below is computed on the fixed sample of five slices per patient (replicate 0). Seeds 1001--1003 of C0 form the first prespecified verdict. C0 seeds 1004--1005 and C1 seeds 1004--1005 were added after C0 seed 1001 collapsed; C1 seed 1006 replaces the invalid seed 1005, declared before its run; C1 seeds 1007--1009 were added after the first two valid C1 seeds had degraded less than every C0 seed. The C0.5 ($R=0.5$) and C2 ($R=2$) seeds come from later sets. C0 (repl.) and C1 (repl.): the paired replication on new seeds, the same in both arms, fixed before its runs and not pooled with the rows above. $^{\ddagger}$The AUC is 0 because the output is constant (saturated at zero) and does not change with the noise; the run never trained (Section~\ref{supp:deadstart}).}
+\par\smallskip\parbox{\linewidth}{\scriptsize Columns as in Table~\ref{tab:supp-seeds-jsrt}, over the 60 test patients (PSNR averaged within patient). Noisy input at $\sigma=75$: 12.55~dB; identity map: 33.84~dB. Below is computed on the fixed sample of five slices per patient (replicate 0). Seeds 1001--1003 of C0 form the first prespecified verdict. C0 seeds 1004--1005 and C1 seeds 1004--1005 were added after C0 seed 1001 collapsed; C1 seed 1006 replaces the invalid seed 1005, declared before its run; C1 seeds 1007--1009 were added after the first two valid C1 seeds had degraded less than every C0 seed. The C0.5 ($R=0.5$) and C2 ($R=2$) seeds come from later sets. C0 (repl.) and C1 (repl.): the paired replication on new seeds, the same in both arms, fixed before its runs and not pooled with the rows above. E/E seeds 3001--3005 and E/E+scal.: the test of the down-scaling on the seeds of the replication, fixed before its runs and not pooled with the rows above. $^{\ddagger}$The AUC is 0 because the output is constant (saturated at zero) and does not change with the noise; the run never trained (Section~\ref{supp:deadstart}).}
 \medskip
 {\footnotesize\itshape (b) DIV2K and fastMRI}\par\smallskip
 \begin{tabular}[t]{@{}lrrrrrl@{}}

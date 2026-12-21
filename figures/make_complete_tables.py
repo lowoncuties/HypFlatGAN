@@ -28,7 +28,7 @@ sys.path[:0] = [str(R2R), str(R1), str(R2S), str(SA)]
 
 import analyse_a7cdf as a  # noqa: E402
 import analyse_l0_lodopab as l0  # noqa: E402
-from analyse_r1_controls import collapse, endpoints, unit_table_confirmatory, unit_table_followup  # noqa: E402
+from analyse_r1_controls import collapse, endpoints, unit_table_confirmatory  # noqa: E402
 
 J, C, D = "jsrt_bone", "lodopab_ct_exploratory", "div2k"
 
@@ -95,7 +95,6 @@ SCAL_DONE = int(EUC_ARMS.loc["scal", "valid"]) == 5
 _scal_lo = EUC[(EUC.arm == "scal") & (EUC.ref == "ee") & (EUC.endpoint == "deg_auc")].boot_lo.iloc[0]
 SCAL_VERDICT = ("robust" if SCAL_DONE and int(EUC_ARMS.loc["scal", "collapsed"]) == 0 and _scal_lo > 1.9 else
                 "interim" if not SCAL_DONE else "inconclusive")
-WORD = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five"}
 
 
 def euc_arm(k: str) -> dict:
@@ -149,6 +148,11 @@ GLANCE = [
      lambda: follow_arm("lodopab_ct_exploratory_he_followup_r1c_r1reduced_seed", range(3001, 3006), C)),
     (C, "C0 (repl.)", "C0, paired replication on new seeds", "--",
      lambda: follow_arm("lodopab_ct_exploratory_he_followup_r1c_r0_seed", range(3001, 3006), C)),
+    # Down-scaling test on low-dose CT, on the seeds of the replication; fixed in advance, analysed on its own.
+    (C, "E/E (new seeds)", "E/E on the seeds of the replication", "--",
+     lambda: follow_arm("lodopab_ct_exploratory_ee_followup_r1c_ee_seed", range(3001, 3006), C)),
+    (C, "E/E+scal.", "E/E with C0's feature down-scaling, same seeds", "--",
+     lambda: follow_arm("lodopab_ct_exploratory_ee_followup_r1c_eedownscale_seed", range(3001, 3006), C)),
     (C, "C0.5", "knob at $R=0.5$", "--",
      lambda: follow_arm("lodopab_ct_exploratory_he_followup_r1c_r0p5_seed", range(1001, 1004), C)),
     (C, "C2", "knob at $R=2$", "--",
@@ -168,53 +172,6 @@ def make_glance() -> None:
         rows.append(dict(task=task, arm=lab, configuration=cfg, verdict=verdict, **r))
     df = pd.DataFrame(rows)
     df.to_csv(OUT / "glance_summary.csv", index=False, float_format="%.4f")
-    lines = [r"\begin{table*}[!t]",
-             r"\caption{Results at a Glance}\label{tab:glance}",
-             r"\centering\scriptsize",
-             r"\setlength{\tabcolsep}{4pt}",
-             r"\begin{tabular}{@{}llcccccl@{}}",
-             r"\toprule",
-             r"\textbf{Arm} & \textbf{Configuration} & \textbf{Seeds} & \textbf{Collapsed} & "
-             r"\textbf{Degr.\ AUC (dB)} & \textbf{PSNR at $\sigma=75$} & \textbf{Clean PSNR} & \textbf{Verdict}\\"]
-    for task in (J, C, D):
-        ref = reference(task)
-        lines.append(r"\midrule")
-        ident = f"; identity map: {ref['clean']:.2f}~dB" if np.isfinite(ref["clean"]) else ""
-        lines.append(rf"\multicolumn{{8}}{{@{{}}l}}{{\emph{{{TASKNAME[task]}}}; noisy input at $\sigma=75$: "
-                     rf"{ref['p75']:.1f}~dB{ident}}}\\")
-        for r in df[df.task == task].itertuples():
-            seeds = f"{r.valid}" if r.valid == r.total else f"{r.valid} of {r.total}"
-            lines.append(f"{r.arm} & {r.configuration} & {seeds} & {r.collapsed}/{r.valid} & {r.auc:.2f} & "
-                         f"{r.p75:.1f} & {r.clean:.2f} & {r.verdict}\\\\")
-    lines += [r"\bottomrule", r"\end{tabular}\\[3pt]",
-              r"\parbox{\textwidth}{\scriptsize Verdicts (fixed before each set of runs; Section~\ref{sec:stats}): "
-              r"\emph{kept}, within the margin $\delta$ of the reference (half the hyperbolic advantage: 1.9~dB on "
-              r"bone suppression, 2.0~dB on low-dose CT) with no collapse; \emph{lost}, below the margin or at least "
-              r"two collapses; \emph{inconclusive}, neither; \emph{equivalent}, within $\pm\delta$ with no collapse; "
-              r"--, no rule (observations, comparators, descriptive arms). "
-              r"Means over valid seeds (clean PSNR above the identity map), except the original E/E and H/E arms, "
-              r"whose plan had no validity rule ($^a$); contrasts in "
-              r"Table~\ref{tab:keycomp} pair the seeds two arms share (column $n$) and can differ from "
-              r"differences of these means (C0 on bone suppression: @C0ALL@ over eight seeds, @C0THREE@ over the "
-              r"three shared with H/E). Collapsed: more than half of the test images below the noisy input at "
-              r"$\sigma=75$. Degr.\ AUC: PSNR lost to noise, averaged over levels; smaller is more robust. PSNR in "
-              r"dB. Original trainer: E/E, H/E and the E/E variants; others: reduced-form trainer. "
-              r"$^a$Three original and five added seeds (Section~\ref{sec:res-euclid}); an original seed below the "
-              r"identity map is kept (Section~\ref{sec:observation}; without it, 5/6). "
-              r"$^b$Implementation check prespecified on seed 1001 (passed); equivalent on the three seeds shared with H/E; over all eight seeds, 1 of 7 valid C1 seeds "
-              r"collapsed. "
-              r"$^c$All seeds collapsed: the Euclidean collapse needs neither the adversarial loss nor the "
-              r"non-affine normalization (reading fixed in advance). $^d$Against H/E (compared first); against C1 "
-              r"(later runs), curvature carried part of the robustness. "
-              r"$^{e,f}$Added after the main results, readings fixed before the runs (Section~\ref{sec:res-euclid}); "
-              + ("$^f$no collapse in five seeds and the bootstrap interval against E/E above $+\\delta$." if SCAL_DONE
-                 else f"$^f${WORD[int(EUC_ARMS.loc['scal', 'valid'])]} of five planned seeds, reading not yet applied.")
-              + "}",
-              r"\end{table*}"]
-    c0all = df[(df.task == J) & (df.arm == "C0")].auc.iloc[0]
-    fac = pd.read_csv(R2R / "results" / "v77_factorial_cells.csv")
-    c0three = fac[fac.arm == "C0"].mean_auc.iloc[0]
-    text = "\n".join(lines).replace("@C0ALL@", f"{c0all:.2f}").replace("@C0THREE@", f"{c0three:.2f}")
 
 
 # Key comparisons. Each row: (group, label, primary csv relative to r1_controls, comparison name,
@@ -229,9 +186,12 @@ G_CJ = "Curvature, bone suppression"
 G_CC = "Curvature, low-dose CT (exploratory)"
 G_P = "Properties, bone suppression (Table~\\ref{tab:factorial})"
 G_E = "Euclidean controls, bone suppression"
+G_EC = "Euclidean generators, low-dose CT (new seeds)"
 G_A = "Augmentation, bone suppression"
 G_D = "Natural images (DIV2K)"
 V77 = "../r2_round2/results/v77_key_measures.csv"
+DSC = "downscaling_ct_inference.csv"  # the down-scaling test on low-dose CT, on the seeds of the replication
+DSC_SEEDS = " [3001, 3002, 3003, 3004, 3005]"
 KEY = [
     (G_CJ, "C0 vs H/E", "r1c_flat_inference.csv", "flat_vs_he", None, ("item", "JSRT", "flat_vs_he"), "kept", ""),
     (G_CJ, "C0 vs C1", "amendment6_inference.csv", "c0_vs_c1", None, ("item", "JSRT", "c0_vs_c1"), "kept", ""),
@@ -270,6 +230,9 @@ KEY = [
     (G_E, "E/E (std.) vs C0", "EUC", ("std", "c0"), None, ("euc",), "--", "$^j$"),
     (G_E, "E/E+scal.\\ vs E/E", "EUC", ("scal", "ee"), None, ("euc",), SCAL_VERDICT, "$^j$"),
     (G_E, "E/E+scal.\\ vs C0", "EUC", ("scal", "c0"), None, ("euc",), "--", "$^j$"),
+    (G_EC, "C0 vs E/E", DSC, "downscaling_ct C0 vs E/E" + DSC_SEEDS, None, ("none",), "--", ""),
+    (G_EC, "E/E+scal.\\ vs E/E", DSC, "downscaling_ct E/E+scal. vs E/E" + DSC_SEEDS, None, ("none",), "undecided", ""),
+    (G_EC, "E/E+scal.\\ vs C0", DSC, "downscaling_ct E/E+scal. vs C0" + DSC_SEEDS, None, ("none",), "undecided", ""),
     (G_A, "E/E+aug vs H/E", "r1_controls_inference.csv", "noiseaug_vs_he", None, ("item", "JSRT", "noiseaug_vs_he"),
      "--", ""),
     (G_A, "C1+aug vs E/E+aug", "r1d_c2_inference.csv", "heaug_vs_eeaug", "jsrt_bone",
@@ -284,7 +247,6 @@ def num(v: float) -> str:
     return "--" if np.isnan(v) else f"{v:+.2f}".replace("-", "$-$")
 
 
-PRIMARY = {(G_CJ, "C0 vs H/E"), (G_CC, "C1 vs C0 (unpaired)")}
 # Low-dose CT curvature rows list the curved arm first, so that positive values mean curvature helped,
 # matching the text; their estimates are the negated C0-first contrasts of the source files.
 FLIP = {(G_CC, "H/E vs C0"), (G_CC, "C1 vs C0 (unpaired)")}
@@ -303,36 +265,13 @@ def seeds_n(d: pd.Series, flip: bool) -> str:
     return str(int(d["seeds"]))
 
 
-def short_label(g: str, lab: str) -> str:
-    """Display label in the single-column Table III (n already marks unpaired contrasts as X+Y)."""
-    if g == G_P and lab.endswith(" vs C0"):
-        return lab[: -len(" vs C0")]
-    return {"C1 vs C0 (unpaired)": "C1 vs C0", "C2 vs C1 (unpaired)": "C2 vs C1",
-            "C0 vs C1, eight seeds": "C0 vs C1, 8 seeds", "C0 (L1) vs E/E (L1)": r"C0 vs E/E, $L_1$ only"}.get(lab, lab)
-
-
-def agree(est: float, alts) -> str:
-    """Sign check of the post hoc alternative measures against the primary estimate."""
-    vals = [v for v in alts if not np.isnan(v)]
-    if not vals:
-        return "--"
-    return r"\checkmark" if all(np.sign(v) == np.sign(est) for v in vals) else r"$\times$"
-
-
 def make_keycomp() -> None:
     item = pd.read_csv(R2S / "results" / "item2_3_measures.csv")
     v77 = pd.read_csv(R2R / "results" / "v77_key_measures.csv")
     kc = pd.read_csv(R2R / "results" / "key_contrasts.csv")
     alt_m = pd.read_csv(R2R / "results" / "supp_alt_measures.csv")
-    rows, lines, alt = [], [], []
-    def hd(*ls: str) -> str:  # stacked bold header cell
-        return r"\begin{tabular}[b]{@{}c@{}}" + r"\\".join(rf"\textbf{{{x}}}" for x in ls) + r"\end{tabular}"
-    lines += [r"\begin{table}[!t]", r"\caption{Key Comparisons}\label{tab:keycomp}", r"\centering\scriptsize",
-              r"\setlength{\tabcolsep}{2pt}", r"\begin{tabular}{@{}lcccccl@{}}", r"\toprule",
-              r"\textbf{Contrast X vs Y} & \textbf{$n$} & " + hd("Est.", "(dB)") + " & " + hd("Bootstrap", r"95\%")
-              + " & " + hd("Random", r"effects 95\%") + " & " + r"\textbf{Alt.}" + r" & \textbf{Verdict}\\"]
-    group = None
-    for g, lab, csv, cmpname, ds, src, verdict, mark in KEY:
+    rows = []
+    for g, lab, csv, cmpname, ds, src, verdict, _ in KEY:
         if csv == "EUC":
             d0 = EUC.assign(comparison=EUC.arm + "|" + EUC.ref)
             d = d0[d0.comparison == "|".join(cmpname)].assign(seeds_a=lambda x: x.n, seeds_b=lambda x: x.n)
@@ -379,54 +318,7 @@ def make_keycomp() -> None:
         rows.append(dict(group=g, contrast=lab, n=nstr, estimate=p.estimate, boot_lo=p.boot_lo, boot_hi=p.boot_hi,
                          re_lo=p.re_lo, re_hi=p.re_hi, phys=phys.estimate, absm=absm.estimate, clean=cl.estimate,
                          verdict=verdict))
-        if g != group:
-            head = g.replace("Properties, bone suppression", "Properties, bone suppression, vs C0 unless stated")
-            lines += [r"\midrule", rf"\multicolumn{{7}}{{@{{}}l}}{{\emph{{{head}}}}}\\"]
-            ghead = g.split(' (Table')[0].replace('$^j$', '')
-            alt += [r"\midrule", rf"\multicolumn{{5}}{{@{{}}l}}{{\emph{{{ghead}}}}}\\"]
-            group = g
-        boot = f"[{p.boot_lo:.2f}, {p.boot_hi:.2f}]".replace("-", "$-$")
-        re_ = f"[{p.re_lo:.2f}, {p.re_hi:.2f}]".replace("-", "$-$")
-        chk = agree(p.estimate, [phys.estimate, absm.estimate])
-        cells = [f"{short_label(g, lab)}{mark}", nstr, num(p.estimate), boot, re_, chk, verdict]
-        if (g, lab) in PRIMARY:  # decisive contrast: a dagger defined in the note, not bold
-            inner = mark.strip("$^{}")
-            dag = rf"$^{{\dagger{',' + inner if inner else ''}}}$"
-            cells[0] = f"{short_label(g, lab)}{dag}"
-        lines.append(" & ".join(cells) + r"\\")
-        alt.append(f"{lab} & {num(p.estimate)} & {num(phys.estimate)} & {num(absm.estimate)} & "
-                   f"{num(cl.estimate)}\\\\")
     pd.DataFrame(rows).to_csv(OUT / "keycomp_rows.csv", index=False, float_format="%.4f")
-    lines += [r"\bottomrule", r"\end{tabular}\\[3pt]",
-              r"\parbox{\columnwidth}{\scriptsize Contrast ``X vs Y'': degradation AUC of Y minus that of X, so "
-              r"positive values favor X (X degraded less). On low-dose CT the curved arm is listed first, so "
-              r"positive values there mean that curvature helped. $n$: seeds per arm, those shared by both arms "
-              r"for a paired contrast and X+Y for an unpaired one. $^{\dagger}$The contrast on which each task's "
-              r"curvature conclusion rests. Bootstrap: 95\% crossed bootstrap, which decides the verdicts fixed "
-              r"in advance; random effects: the wider seed-level interval (Section~\ref{sec:stats}). "
-              r"Verdicts and margin $\delta$ as in Table~\ref{tab:glance}. Alt.\ (alternative measures, "
-              r"post hoc): \checkmark{} if the AUC at the planned $\sigma/75$ spacing and the mean absolute PSNR "
-              r"have the same sign as the estimate, $\times$ if either differs (where only the mean PSNR was "
-              r"computed, it alone); values in Supplementary "
-              r"Table~\supptab{supp-alt-all}. $^b$Compared first. $^c$In runs added after interim results "
-              r"(Section~\ref{sec:res-curv}). $^d$Both intervals exclude zero, so curvature carried part of the "
-              r"robustness; whether more than half is inconclusive. $^e$Bootstrap verdict only; the random-effects "
-              r"interval extends below $-\delta$. $^f$Prevents the collapse; full robustness inconclusive. "
-              r"$^g$Reproducing E/E's degradation (prespecified: this contrast below $-\delta$ and at least two collapses) inconclusive; against E/E itself A4 degraded less (descriptive). $^h$All three Euclidean seeds collapsed. $^i$Post "
-              r"hoc. $^j$With runs added after the main results; readings fixed before the runs "
-              r"(Section~\ref{sec:res-euclid}); verdict: Table~\ref{tab:glance}.}",
-              r"\end{table}"]
-    # Body of the supplementary table "Key Comparisons Under the Alternative Measures"; the float and its
-    # caption are in the supplement's sensitivity section.
-    sup = [r"{\scriptsize\setlength{\tabcolsep}{3pt}", r"\begin{tabular}{@{}lcccc@{}}", r"\toprule",
-           r"\textbf{Contrast X vs Y} & \textbf{Primary} & \textbf{AUC, $\sigma/75$} & "
-           r"\textbf{Mean PSNR} & \textbf{$\Delta$ Clean}\\"] + alt + [
-           r"\bottomrule", r"\end{tabular}\par}",
-           r"\smallskip\parbox{\linewidth}{\scriptsize Positive values favor X. Primary: degradation AUC at the "
-           r"equal spacing $j/7$. AUC at the planned $\sigma/75$ spacing and the mean absolute PSNR over $\sigma>0$ "
-           r"are post hoc; $\Delta$ Clean: clean PSNR of X minus that of Y. --: not computed. Point estimates in dB "
-           r"for every row of the main text's Key Comparisons table. Intervals: Table~\ref{tab:supp-sens-measures}(b) "
-           r"and, for the C0 vs E/E, E/E (std.) and E/E+scal.\ rows, Table~\ref{tab:supp-euclid-comp}.}\par"]
 
 
 if __name__ == "__main__":

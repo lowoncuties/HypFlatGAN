@@ -29,25 +29,25 @@ from numpy.lib.stride_tricks import sliding_window_view
 
 C, EPS, M, ALPHA = 0.1, 1e-5, 1.0, 0.1  # curvature, LN epsilon, max radial argument, input scale
 BLOCKS = ("E1", "E2", "E3", "E4", "B", "D4", "D3", "D2", "D1")
-ROOT = os.environ.get("HYPERGAN_SHARED_ROOT", "shared")
+ROOT = os.environ.get("HYPERGAN_SHARED_ROOT", Path(__file__).resolve().parents[3] / "shared")
 CKPT = "artifacts/checkpoints/step_0100000/generator_ema.npz"
 MODELS = {  # (arm, task) -> (variant, run root); seed 1001 for every arm and task
-    ("EE", "jsrt_bone"): ("euclidean", f"{ROOT}/post-m4-generator-confirmatory-v2/training/"
+    ("EE", "jsrt_bone"): ("euclidean", f"{ROOT}/training/original_comparison/"
                                        "jsrt_bone_ee_m7_generator_confirmatory_fold0_seed1001"),
-    ("EE", "lodopab_ct"): ("euclidean", f"{ROOT}/post-m4-generator-confirmatory-v2/training/"
+    ("EE", "lodopab_ct"): ("euclidean", f"{ROOT}/training/original_comparison/"
                                         "lodopab_ct_ee_m7_generator_confirmatory_seed1001"),
-    ("HE", "jsrt_bone"): ("hyperbolic", f"{ROOT}/post-m4-generator-confirmatory-v2/training/"
+    ("HE", "jsrt_bone"): ("hyperbolic", f"{ROOT}/training/original_comparison/"
                                         "jsrt_bone_he_m7_generator_confirmatory_fold0_seed1001"),
-    ("HE", "lodopab_ct"): ("hyperbolic", f"{ROOT}/post-m4-generator-confirmatory-v2/training/"
+    ("HE", "lodopab_ct"): ("hyperbolic", f"{ROOT}/training/original_comparison/"
                                          "lodopab_ct_he_m7_generator_confirmatory_seed1001"),
-    ("EE_aug", "jsrt_bone"): ("euclidean", f"{ROOT}/followup_r1/noiseaug_v1/training/"
+    ("EE_aug", "jsrt_bone"): ("euclidean", f"{ROOT}/training/followup/"
                                            "jsrt_bone_ee_followup_r1_noiseaug_fold0_seed1001"),
-    ("C0", "jsrt_bone"): ("flat", f"{ROOT}/followup_r1/flat_v1/training/jsrt_bone_he_followup_r1c_r0_fold0_seed1001"),
-    ("A1", "jsrt_bone"): ("free_bias", f"{ROOT}/followup_r1/flat_v1/training/"
+    ("C0", "jsrt_bone"): ("flat", f"{ROOT}/training/followup/jsrt_bone_he_followup_r1c_r0_fold0_seed1001"),
+    ("A1", "jsrt_bone"): ("free_bias", f"{ROOT}/training/followup/"
                                        "jsrt_bone_he_followup_r1c_a1freebias_fold0_seed1001"),
-    ("HE_aug", "jsrt_bone"): ("hyperbolic", f"{ROOT}/followup_r1/flat_v1/training/"
+    ("HE_aug", "jsrt_bone"): ("hyperbolic", f"{ROOT}/training/followup/"
                                             "jsrt_bone_he_followup_r1d_r1reduced_noiseaug_fold0_seed1001"),
-    ("L0", "lodopab_ct"): ("flat", f"{ROOT}/followup_r1/flat_v1/training/"
+    ("L0", "lodopab_ct"): ("flat", f"{ROOT}/training/followup/"
                                    "lodopab_ct_exploratory_he_followup_r1c_r0_seed1001"),
 }
 

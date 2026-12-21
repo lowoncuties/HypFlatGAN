@@ -1,0 +1,45 @@
+dataset,contrast,explanation,role,sign,basis,property,value,threshold,borderline,observed_verdict,estimate_db,boot_low,boot_high,seed_low,seed_high,margin_db,result
+ct2xr_bone,Q1,expectation,expected,+,additive terms survive the normalization: the scaling acts,,,,,no,0.443276,-0.161362,1.01218,-0.478719,1.36527,5.0871,not confirmed
+ct2xr_bone,Q2,expectation,expected,0,augmentation covers the unseen levels,zero_mean;near_white;mean_amplitude,1;1;5.06191,1;1;25,,no,0.088017,-0.00445184,0.20985,-0.0778809,0.253915,5.0871,confirmed
+ct2xr_bone,QU,expectation,expected,+,convolution biases survive the channel-wise normalization: the scaling acts,,,,,yes,1.01993,0.763878,1.29277,0.614359,1.4255,0.938671,confirmed
+ct2xr_bone,N,expectation,expected,0,the next normalization absorbs the scaling: no difference expected,,,,,undecided,-0.362618,-0.839694,0.0974003,-1.09218,0.366947,0.509965,undecided
+ct2xr_bone,M,expectation,expected,+,"one U-Net body: the scaling helps where additive terms survive, not where they do not",,,,,yes,1.38255,0.855358,1.97317,0.490159,2.27494,,confirmed
+ct2xr_bone,MN,expectation,expected,+,supporting: the effect in NAFNet exceeds the effect in the instance-normalization U-Net,,,,,undecided,0.805893,-0.0433625,1.75416,-0.632753,2.24454,,undecided
+ct2xr_bone,Q3,expectation,expected,0,curvature benefit not confirmed in the first paper's replication: no difference beyond the margin,,,,,undecided,0.913724,-0.0429762,1.81575,-0.561109,2.38856,0.938671,undecided
+ct2xr_bone,Q3,intensity_range,revival pattern,+,benefit above the threshold,input_residual_over_range,0.0640794,0.037506,False,undecided,0.913724,-0.0429762,1.81575,-0.561109,2.38856,0.938671,undecided
+ct2xr_bone,Q3,noise_scale_texture,revival pattern,0,benefit above the threshold,target_share_1_8_1_4,0.00792332,0.00938627,False,undecided,0.913724,-0.0429762,1.81575,-0.561109,2.38856,0.938671,undecided
+ct2xr_bone,Q3,input_noise,revival pattern,0,training inputs are not noisy,task type,,,,undecided,0.913724,-0.0429762,1.81575,-0.561109,2.38856,0.938671,undecided
+ct2xr_bone,Q3,hierarchy,revival pattern,0,benefit below the threshold,delta_rel_patches_mean,0.235189,0.222894,True,undecided,0.913724,-0.0429762,1.81575,-0.561109,2.38856,0.938671,undecided
+m4raw_denoise,Q1,expectation,expected,+,additive terms survive the normalization: the scaling acts,,,,,undecided,0.188288,-0.151418,0.599165,-0.402919,0.779494,0.263575,undecided
+m4raw_denoise,Q2,expectation,expected,+,augmentation does not cover the unseen levels,zero_mean;near_white;mean_amplitude,0;1;14.8055,1;1;25,,undecided,0.0149041,-0.292367,0.329058,-0.472229,0.502037,0.263575,undecided
+m4raw_denoise,QU,expectation,expected,+,convolution biases survive the channel-wise normalization: the scaling acts,,,,,no,-0.0267908,-0.109651,0.0694791,-0.164039,0.110458,0.2,not confirmed
+m4raw_denoise,N,expectation,expected,0,the next normalization absorbs the scaling: no difference expected,,,,,undecided,-0.739905,-1.42525,-0.0630621,-1.9581,0.478288,0.2,undecided
+m4raw_denoise,M,expectation,expected,+,"one U-Net body: the scaling helps where additive terms survive, not where they do not",,,,,undecided,0.725095,0.0669228,1.40163,-0.466609,1.9168,,undecided
+m4raw_denoise,MN,expectation,expected,+,supporting: the effect in NAFNet exceeds the effect in the instance-normalization U-Net,,,,,undecided,0.976354,0.241357,1.91271,-0.611915,2.56462,,undecided
+m4raw_denoise,Q3,expectation,expected,0,curvature benefit not confirmed in the first paper's replication: no difference beyond the margin,,,,,undecided,-0.256412,-0.627379,0.0699704,-0.793415,0.28059,0.2,undecided
+m4raw_denoise,Q3,intensity_range,revival pattern,0,benefit above the threshold,input_residual_over_range,0.0369158,0.037506,True,undecided,-0.256412,-0.627379,0.0699704,-0.793415,0.28059,0.2,undecided
+m4raw_denoise,Q3,noise_scale_texture,revival pattern,+,benefit above the threshold,target_share_1_8_1_4,0.0592192,0.00938627,False,undecided,-0.256412,-0.627379,0.0699704,-0.793415,0.28059,0.2,undecided
+m4raw_denoise,Q3,input_noise,revival pattern,+,training inputs are noisy,task type,,,,undecided,-0.256412,-0.627379,0.0699704,-0.793415,0.28059,0.2,undecided
+m4raw_denoise,Q3,hierarchy,revival pattern,0,benefit below the threshold,delta_rel_patches_mean,0.440643,0.222894,False,undecided,-0.256412,-0.627379,0.0699704,-0.793415,0.28059,0.2,undecided
+mayo_ldct_abdomen,Q1,expectation,expected,+,additive terms survive the normalization: the scaling acts,,,,,no,0.0187457,-0.0579817,0.112341,-0.0892311,0.126722,0.2,not confirmed
+mayo_ldct_abdomen,Q2,expectation,expected,+,augmentation does not cover the unseen levels,zero_mean;near_white;mean_amplitude,1;0;21.5058,1;1;25,,undecided,-0.529586,-0.823918,-0.203605,-1.27857,0.219398,0.2,undecided
+mayo_ldct_abdomen,QU,expectation,expected,+,convolution biases survive the channel-wise normalization: the scaling acts,,,,,undecided,0.0548342,0.0137185,0.0930075,0.0165664,0.093102,0.2,undecided
+mayo_ldct_abdomen,N,expectation,expected,0,the next normalization absorbs the scaling: no difference expected,,,,,undecided,-0.268198,-0.512896,-0.101885,,,0.2,undecided
+mayo_ldct_abdomen,M,expectation,expected,+,"one U-Net body: the scaling helps where additive terms survive, not where they do not",,,,,undecided,0.336677,0.144828,0.594717,,,,undecided
+mayo_ldct_abdomen,MN,expectation,expected,+,supporting: the effect in NAFNet exceeds the effect in the instance-normalization U-Net,,,,,undecided,0.325448,0.0559461,0.670562,,,,undecided
+mayo_ldct_abdomen,Q3,expectation,expected,0,curvature benefit not confirmed in the first paper's replication: no difference beyond the margin,,,,,undecided,-0.0337174,-0.165307,0.0969819,-0.224615,0.15718,0.2,undecided
+mayo_ldct_abdomen,Q3,intensity_range,revival pattern,+,benefit above the threshold,input_residual_over_range,0.0389245,0.037506,True,undecided,-0.0337174,-0.165307,0.0969819,-0.224615,0.15718,0.2,undecided
+mayo_ldct_abdomen,Q3,noise_scale_texture,revival pattern,+,benefit above the threshold,target_share_1_8_1_4,0.0410827,0.00938627,False,undecided,-0.0337174,-0.165307,0.0969819,-0.224615,0.15718,0.2,undecided
+mayo_ldct_abdomen,Q3,input_noise,revival pattern,+,training inputs are noisy,task type,,,,undecided,-0.0337174,-0.165307,0.0969819,-0.224615,0.15718,0.2,undecided
+mayo_ldct_abdomen,Q3,hierarchy,revival pattern,0,benefit below the threshold,delta_rel_patches_mean,0.406517,0.222894,False,undecided,-0.0337174,-0.165307,0.0969819,-0.224615,0.15718,0.2,undecided
+mayo_ldct_chest,Q1,expectation,expected,+,additive terms survive the normalization: the scaling acts,,,,,yes,0.526106,0.432132,0.636692,0.381943,0.670268,0.856565,confirmed
+mayo_ldct_chest,Q2,expectation,expected,+,augmentation does not cover the unseen levels,zero_mean;near_white;mean_amplitude,1;1;62.7419,1;1;25,,no,-0.41615,-0.541536,-0.30246,-0.563794,-0.268506,0.856565,not confirmed
+mayo_ldct_chest,QU,expectation,expected,+,convolution biases survive the channel-wise normalization: the scaling acts,,,,,no,-0.339817,-0.547049,-0.106461,-0.672828,-0.00680638,0.2,not confirmed
+mayo_ldct_chest,N,expectation,expected,0,the next normalization absorbs the scaling: no difference expected,,,,,undecided,-0.00444767,-0.158426,0.14796,-0.244649,0.235754,0.2,undecided
+mayo_ldct_chest,M,expectation,expected,+,"one U-Net body: the scaling helps where additive terms survive, not where they do not",,,,,undecided,-0.33537,-0.64533,-0.0463106,-0.792906,0.122167,,undecided
+mayo_ldct_chest,MN,expectation,expected,+,supporting: the effect in NAFNet exceeds the effect in the instance-normalization U-Net,,,,,yes,0.530553,0.339182,0.6833,0.260908,0.800199,,confirmed
+mayo_ldct_chest,Q3,expectation,expected,0,curvature benefit not confirmed in the first paper's replication: no difference beyond the margin,,,,,undecided,0.270941,0.00927982,0.464796,-0.16667,0.708553,0.2,undecided
+mayo_ldct_chest,Q3,intensity_range,revival pattern,+,benefit above the threshold,input_residual_over_range,0.144789,0.037506,False,undecided,0.270941,0.00927982,0.464796,-0.16667,0.708553,0.2,undecided
+mayo_ldct_chest,Q3,noise_scale_texture,revival pattern,+,benefit above the threshold,target_share_1_8_1_4,0.023804,0.00938627,False,undecided,0.270941,0.00927982,0.464796,-0.16667,0.708553,0.2,undecided
+mayo_ldct_chest,Q3,input_noise,revival pattern,+,training inputs are noisy,task type,,,,undecided,0.270941,0.00927982,0.464796,-0.16667,0.708553,0.2,undecided
+mayo_ldct_chest,Q3,hierarchy,revival pattern,0,benefit below the threshold,delta_rel_patches_mean,0.453752,0.222894,False,undecided,0.270941,0.00927982,0.464796,-0.16667,0.708553,0.2,undecided

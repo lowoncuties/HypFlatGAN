@@ -1,4 +1,14 @@
-# Reproducibility notes
+# Core experiments
+
+Use the [CPU replay](../README.md) for all studies. For the core statistical analysis alone,
+extract both metric archives as described in the [data guide](../data/README.md) and run
+
+```bash
+uv run --isolated --python 3.11.16 --with-requirements requirements-analysis.txt python analysis/reproduce_paper.py
+```
+
+This shorter command rewrites the analysis, table and figure files in the checkout. Use `--tables`
+to render from existing results. The full replay runs the numerical and tuning checks separately.
 
 ## 1. Code used by the runs
 
@@ -6,7 +16,7 @@
   - Training modules come from the training code tree.
   - The evaluation-only modules for fastMRI and locked-test materialization (`evaluation/frozen.py`, `evaluation/fastmri_locked.py`, `data/fastmri_knee_locked.py`, `frozen_test_materialization.py` and their imports) come from the evaluation code tree.
   - `evaluation/phase1.py`, which evaluated every follow-up run, is identical in both trees.
-- **Only absolute storage paths were changed.** They now read from repository-relative paths or from `HYPERGAN_SHARED_ROOT`. No numerical code was changed.
+- The public paths are relative to the repository or to `HYPERGAN_SHARED_ROOT`. The prediction reader retains the original file digest and value checks.
 - **HyperJAX** is the library the runs used; it is not included in this repository.
   - Its source-tree hash over `src`, `pyproject.toml` and `uv.lock` is `332c5f488440f02f8116e7ca964c8c562b8d63a7430e390d9716aebbf26ac7b8`, the value recorded in every configuration (`software.hyperjax_source_hash`).
   - The trainer verifies this hash before training; `scripts/train.py` prepares the copy it checks.
@@ -35,7 +45,7 @@
 |---|---|---|
 | Training, evaluation | 3.11.16 | JAX/jaxlib 0.5.3 (CUDA 12), optax 0.2.4, numpy 1.26.4, scipy 1.13.1, pandas 2.2.3, pyarrow 17.0.0, pydantic 2.11.7 |
 | LoDoPaB-CT runs | 3.11.16 | as above plus h5py 3.11.0 |
-| Analyses, figures | 3.11 | `requirements-analysis.txt` (CPU) |
+| Analyses, figures | 3.11.16 | `requirements-analysis.txt` (CPU) |
 
 Training ran on single NVIDIA RTX A6000 GPUs in float32. The trainers require exactly one visible CUDA device and stop otherwise; model construction, forward passes and gradients can be checked on a CPU with `tests/`. Wall times (from the trainers' logs):
 - H/E, original implementation: 33.4–33.5 h;
@@ -47,11 +57,17 @@ Training ran on single NVIDIA RTX A6000 GPUs in float32. The trainers require ex
 
 `configs/runs/<run_id>.yaml` are the resolved configurations the trainers wrote at the start of each run.
 
-Storage prefixes were replaced as follows:
-- the local data root → `data/raw/`;
-- the shared manifest root → `data/manifests/`;
-- derived fastMRI data → `data/derived/`;
-- other shared paths → `shared/`.
+[Data layout](../data/README.md) describes the relative paths under `data/` and `shared/`.
+The registry gives the trainer and any required patch, including the three zero-bias runs.
+For researchers with the original inputs, `python scripts/train.py --help` and `python scripts/evaluate.py --help`
+describe how to run an individual experiment. The scripts use `third_party/hyperjax/` or
+`HYPERGAN_HYPERJAX_ROOT` and require the matching replica metadata. The [A6000 environment](../constraints/a6000-cuda12-py311.txt)
+and [CT environment](../constraints/a6000-cuda12-ct-py311.txt) list the package versions.
+The CT trainer additionally checks the original CUDA overlay audit (`ct_overlay_environment.json`)
+against the source tree and CT lock file. Installing `requirements.txt` alone
+does not reconstruct those private inputs. The locked fastMRI evaluation has a separate entry point.
+For follow-up runs outside the two replications and the CT down-scaling block, supply
+`--protocol` to record the specific amendment in place of the default radial-sweep plan.
 
 The `config_hash` stored with a run was computed with the original paths, so it differs from a hash of the edited file. All other fields are unchanged.
 
@@ -77,11 +93,12 @@ The standard U-Net's learning rate was chosen before its main runs, on training 
 
 `docs/protocol/original_comparison/` holds the evaluation plan and the statistical analysis plan of the 28-model comparison.
 
-`docs/protocol/followup/` holds the follow-up protocol, its amendments and the deviation log. Each record was written,
-with its timestamp, before the runs it governs; only host names, other site details (processes of other projects, the
-name of the time zone), local paths and the name of the internal study log were replaced. The records map to the
-blocks of runs as follows (`protocol/study_history.md`, Section 11, lists every block with its reading and outcome;
-Supplementary Table S6 gives the sets that a specific result prompted):
+The [follow-up protocols](protocol/followup/) record what was known at the start of each block.
+Some records use generic host names and paths in this copy. The [CT down-scaling plan](protocol/followup/r1c_downscaling_ct.md)
+is the fixed file with one item omitted and marked in its text: an item of the list of results seen when the
+record was fixed, which concerns results of another study. The evaluations of its runs recorded the SHA-256 of
+the complete file, `fd62bc2347ebef8a5654b9b4e4559b40616aa38be7a527379a3436a70dbeb605`.
+[Study history](protocol/study_history.md) and Table S6 describe the sequence of the blocks.
 
 | Record | Blocks |
 |---|---|
@@ -98,23 +115,30 @@ Supplementary Table S6 gives the sets that a specific result prompted):
 | `r1c_amendment10_euclidean_baselines.md` | standard U-Net with learning-rate selection; E/E + down-scaling; E/E + calibrated initialization; more E/E, E/E+aug and CT E/E seeds |
 | `r1c_confirmatory_ct.md` | paired replication on CT: C0 and C1 on five new seeds, the same in both arms |
 | `r1c_replication_jsrt.md` | replication on JSRT: C0, C1, E/E and E/E + down-scaling on five new seeds, the same in all four arms |
+| `r1c_downscaling_ct.md` | down-scaling test on CT: E/E and E/E + down-scaling on the five seeds of the paired replication on CT, whose C0 and C1 runs serve as references |
 | `r1c_deviations.md` | deviations from the written plans (`protocol/study_history.md`, Section 2) |
+| `r1c_downscaling_ct_deviations.md` | deviation of the down-scaling test on CT (`protocol/study_history.md`, Section 2) |
 
 No record numbered 8 was issued.
 
 The follow-up is exploratory. Each block's readings were fixed before its runs, but blocks were added after interim results on the same test sets; the records state what had been seen when each was written.
 
-The two replications, on LoDoPaB-CT and on JSRT, are the only blocks whose seeds, pairing, readings and analysis scripts
-were all fixed before their runs. Each is analysed on its own and reuses the test set of its task. Each record gives the
-SHA-256 of the analysis script as frozen before the runs:
+The two replications, on LoDoPaB-CT and on JSRT, and the down-scaling test on LoDoPaB-CT are the only blocks whose
+seeds, pairing, readings and analysis scripts were all fixed before their runs. Each is analysed on its own and reuses
+the test set of its task; the down-scaling test takes the C0 and C1 runs of the LoDoPaB-CT replication as its reference
+arms. Each record gives the SHA-256 of the analysis script as frozen before the runs:
 - `analysis/r1_controls/analyse_ct_confirm.py` differs from its frozen file only in where it reads the per-run metrics
   and the slice sample, and in one paragraph of its docstring;
 - `analysis/r1_controls/analyse_replication_jsrt.py` differs from its frozen file only in where it reads the per-run
-  metrics and the stored contrast of its self-test, and in the docstring lines that name these places.
+  metrics and the stored contrast of its self-test, and in the docstring lines that name these places;
+- `analysis/r1_controls/analyse_downscaling_ct.py` differs from its frozen file only in where it reads the per-run
+  metrics and the stored results of its self-test, and in the docstring lines that name these places.
 
-Both records say that the block was planned for a revision of the paper and would not be added to the submitted
-manuscript. Both blocks finished before submission, and the submitted paper reports them, whatever they showed: the
-LoDoPaB-CT replication in Section VI-A, the JSRT replication in Section V-B, and both in the supplement.
+The records of the two replications say that the block was planned for a revision of the paper and would not be added
+to the submitted manuscript. Both blocks finished before submission, and the submitted paper reports them, whatever
+they showed: the LoDoPaB-CT replication in Section VI-A, the JSRT replication in Sections VI-A and VI-C, and both in
+the supplement. The record of the down-scaling test fixes that its result replaces the paper's statement that the
+down-scaling was untested on low-dose CT, whatever it shows; the paper reports it in Section VI-C and in the supplement.
 
 The records and the analysis scripts name the verdicts as they were written down; the paper uses one name for each: *retained* for *not necessary* and *suffices*, *lost* for *necessary* and *does not suffice*, *equivalent* for *passes* and *matched*, and *undecided* for *inconclusive*.
 
@@ -126,15 +150,15 @@ control, stalled starts, and the Euclidean generators added after the main resul
 
 | Paper | File in `tables/` or `figures/out/` | Generator in `figures/` |
 |---|---|---|
-| Tables II, III, IV, V | `tab_arms.tex`, `tab_rules.tex`, `tab_contrasts.tex`, `tab_properties.tex` | `make_main_tables.py` |
-| Fig. 2 | `fig_noise_curves.pdf` | `make_fig_noise_curves.py` |
+| Tables II, III, V, VI | `tab_arms.tex`, `tab_rules.tex`, `tab_contrasts.tex`, `tab_properties.tex` | `make_main_tables.py` |
+| Fig. 3 | `fig_noise_curves.pdf` | `make_fig_noise_curves.py` |
 | Supplementary Fig. S1 | `fig_lodopab_seeds.pdf` | `make_figures_tnnls.py` |
 | Table S4 | `supp_tab_lr_selection.tex` | `make_supplement_assembled.py` |
 | Table S6, the four rows of the sets added after all main results were known | `supp_tab_sets_euclid.tex` | `make_supplement_assembled.py` |
 | Table S7 | `supp_tab_levels.tex`, `supp_tab_r2_levels.tex`, `supp_tab_r2_clip.tex` | `make_supplement_tables.py`, `make_supplement_round2.py` |
 | Table S8 | `supp_tab_arms.tex` | `make_supplement_assembled.py` |
-| Tables S9, S10, S11 | `supp_tab_seeds_jsrt.tex`, `supp_tab_seeds_jsrt_a7.tex`, `supp_tab_seeds_lodopab.tex` | `make_supplement_tables.py`; the replication rows of Table S10: `make_jsrt_replication_tables.py`, of Table S11: `make_ct_replication_tables.py` |
-| Table S12 | `supp_tab_comparisons_all.tex` | `make_supplement_assembled.py` (from `supp_tab_comparisons.tex`, `supp_tab_sens_delta.tex`, `ct_repl_contrasts.csv` and `jsrt_repl_contrasts.csv`) |
+| Tables S9, S10, S11 | `supp_tab_seeds_jsrt.tex`, `supp_tab_seeds_jsrt_a7.tex`, `supp_tab_seeds_lodopab.tex` | `make_supplement_tables.py`; the replication rows of Table S10: `make_jsrt_replication_tables.py`, of Table S11: `make_ct_replication_tables.py`; the rows of the down-scaling test in Table S11: `make_ct_downscaling_tables.py` |
+| Table S12 | `supp_tab_comparisons_all.tex` | `make_supplement_assembled.py` (from `supp_tab_comparisons.tex`, `supp_tab_sens_delta.tex`, `ct_repl_contrasts.csv`, `jsrt_repl_contrasts.csv` and `ct_downscaling_contrasts.csv`) |
 | Table S13 | `supp_tab_r2_factorial.tex` | `make_supplement_round2.py` |
 | Tables S14, S15, S16 | `supp_tab_euclid_seeds.tex`, `supp_tab_euclid_more.tex`, `supp_tab_euclid_comp.tex` | `make_euclidean_tables.py`, cut out by `make_supplement_assembled.py` |
 | Tables S17, S18, S19, S20 | `supp_tab_sens_delta.tex`, `supp_tab_sens_collapse.tex`, `supp_tab_sens_secondary.tex`, `supp_tab_sens_bone.tex` | `make_supplement_sensitivity.py` |
@@ -144,12 +168,29 @@ control, stalled starts, and the Euclidean generators added after the main resul
 | Table S24 | `supp_tab_stuck.tex` | `make_supplement_tables.py` |
 
 - Tables S1–S3 and S5 are written by hand in the supplement (data, arm definitions, training settings, numerical checks).
+- Table V of the paper is `tab_contrasts.tex` with one added row, the comparison of C0 with C1 in the replication on JSRT (`jsrt_repl_contrasts.csv`; also in Table S12). Table IV (training and test conditions of the transfer study) is written by hand.
+- Table VII, Fig. 5, Tables S25–S40 and Fig. S3 belong to the transfer study: [transfer guide](../transfer/README.md).
 - `supp_tab_sens_numbers.tex` and `supp_euclid_numbers.tex` define the numbers that the supplement's text quotes.
 - `supp_s_euclid.tex`, `supp_tab_blocks_euclid.tex` and `supp_tab_comparisons.tex` are intermediate files that `make_supplement_assembled.py` reads.
 - `make_complete_tables.py` writes the complete arm summary and comparison rows (`glance_summary.csv`, `keycomp_rows.csv`) from which the main-text and supplement tables select.
 - `make_ct_replication_tables.py` writes the per-seed values and the contrast of the paired replication on LoDoPaB-CT (`ct_repl_runs.csv`, `ct_repl_contrasts.csv`).
 - `make_jsrt_replication_tables.py` writes the per-seed values, the arm summaries and the contrasts of the replication on JSRT (`jsrt_repl_runs.csv`, `jsrt_repl_arms.csv`, `jsrt_repl_contrasts.csv`).
-- The figure PDFs are written without a creation date, so reruns reproduce them.
+- `make_ct_downscaling_tables.py` writes the per-seed values, the arm summaries and the contrasts of the down-scaling test on LoDoPaB-CT (`ct_downscaling_runs.csv`, `ct_downscaling_arms.csv`, `ct_downscaling_contrasts.csv`).
+- The figure PDFs are written without a creation date, so reruns reproduce them. The paper's file of Fig. 3 was rendered from the same script with a newer Matplotlib and shows the same curves.
+
+### Numerical checks
+
+For S5, [summarize.py](../analysis/reduction/summarize.py) reads numeric comparisons from
+`verification_inputs.tar.gz`. The [summary](../results/reduction.csv) separates the maximum global
+parameter-gradient error (1.06 × 10⁻¹⁴) from the largest single-array error (9.83 × 10⁻¹⁴)
+and input-gradient error (3.17 × 10⁻¹⁴). [mp_validation.py](../analysis/reduction/mp_validation.py)
+evaluates the scalar identities independently at 60 and 120 digits. The 60-digit bound
+of 3 × 10⁻⁵⁹ applies to the scores. The tangent output has relative errors up to 6.10 × 10⁻³⁰
+at 60 digits and 6.38 × 10⁻⁹⁰ at 120 digits.
+
+For S22 the replay preserves the paper's rounding. Holm adjustment uses four-decimal intermediate
+values. With unrounded inputs the adjusted CT gain value at σ = 35 rounds to 0.63 (paper 0.64)
+and the CT mid-band ratio at σ = 75 rounds to 1.390 (paper 1.389). Neither decision changes.
 
 ## 7. Analyses that need checkpoints or predictions
 
@@ -164,13 +205,20 @@ control, stalled starts, and the Euclidean generators added after the main resul
 | Bias magnitude | `analysis/bias_magnitude/scripts/` | checkpoints |
 | Stalled starts | `analysis/stalled_starts/scan_saturated_starts_v2.py` | the runs' `training_log.jsonl` |
 
-Set `HYPERGAN_SHARED_ROOT` to a folder with:
-- `evaluation/original_comparison/<run_id>/artifacts/`;
-- `evaluation/followup/<run_id>/artifacts/`;
-- the training folders of the runs.
+The replay uses the [archived inputs](../data/analysis_inputs.txt) for these analyses.
+For extraction from the original measurements, `HYPERGAN_SHARED_ROOT` defaults to `shared/`.
+Under it, evaluation and training outputs follow
+`{evaluation,training}/{original_comparison,followup}/<run_id>/artifacts/`.
+`HGC_DATA` points to the raw data root, defaulting to `data/raw/`. The metadata for a run
+must resolve to the user's own checkpoints and stored predictions. For the bias analysis, store each original
+training-only diagnostic batch in `checkpoint_diagnostics/<run_id>/artifacts/diagnostic_batch.json`
+under the same shared root.
 
-## 8. Archive
+### Image examples
 
-The per-run test metrics, training logs, environment and provenance records, and checkpoints are too large for this repository.
-- The 150 per-run test-metric files are attached to release v1.0.0 of this repository as `per_run_test_metrics.tar` (740 MB); extract it into `data/metrics/`. Training logs and checkpoints are available from the authors on request.
-- `data/metrics_SHA256SUMS.txt` lists the SHA-256 of the 150 metric files the analyses read.
+Figures 4 and S2 require the original images and predictions. Use the first `source_unit_id`
+in lexicographic order in each locked test manifest. Use replicate 0 of the Gaussian axis
+at severity orders 0, 5 and 7 (clean, σ = 35 and σ = 75). For JSRT use seed 1002 with
+E/E, H/E, C0 and C1. For CT use seed 1004 with E/E, C0 and C1. Compute PSNR against the
+target with data range 1 at full resolution, then average non-overlapping 4 × 4 blocks
+for the JSRT display. Keep the CT slice at 362 × 362.

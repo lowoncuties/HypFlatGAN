@@ -36,7 +36,6 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import math
 import os
 import sys
 import time
@@ -44,11 +43,12 @@ from pathlib import Path
 
 import numpy as np
 
-REDUCED_FORM_SCRIPTS = Path(__file__).resolve().parents[3] / "tests" / "reference"
+REPO = Path(__file__).resolve().parents[3]
+REDUCED_FORM_SCRIPTS = REPO / "tests/reference"
 sys.path.insert(0, str(REDUCED_FORM_SCRIPTS))
 import reduced_form_np as rf  # noqa: E402  (validated NumPy reduced form, read-only import)
 
-HYPERJAX_ROOT = Path(__file__).resolve().parents[3] / "third_party" / "hyperjax"
+HYPERJAX_ROOT = Path(os.environ.get("HYPERGAN_HYPERJAX_ROOT", REPO / "third_party/hyperjax"))
 CHECKPOINT = Path("checkpoints/step_0100000/generator_ema.npz")
 BLOCKS = ("E1", "E2", "E3", "E4", "B", "D4", "D3", "D2", "D1")
 CONDITIONS = ("clean", "gauss75")
@@ -56,10 +56,9 @@ BS = 2  # crops per implementation call (memory)
 GIT_SCOPE = ("src", "configs", "scripts", "tests", "pyproject.toml", "uv.lock", "EXPERIMENT_PROTOCOL.md")
 HYPERJAX_SCOPE = ("src", "pyproject.toml", "uv.lock")
 
-ROOT = os.environ.get("HYPERGAN_SHARED_ROOT", "shared")
-ORIG = f"{ROOT}/post-m4-generator-confirmatory-v2/training"
-FLAT = f"{ROOT}/followup_r1/flat_v1/training"
-AUG = f"{ROOT}/followup_r1/noiseaug_v1/training"
+ROOT = os.environ.get("HYPERGAN_SHARED_ROOT", REPO / "shared")
+ORIG = f"{ROOT}/training/original_comparison"
+FLAT = f"{ROOT}/training/followup"
 SEEDS = (1001, 1002, 1003)
 # arm -> [(task, run-root pattern)]
 ARMS = {
@@ -67,7 +66,7 @@ ARMS = {
            ("lodopab_ct", ORIG + "/lodopab_ct_ee_m7_generator_confirmatory_seed{seed}")],
     "HE": [("jsrt_bone", ORIG + "/jsrt_bone_he_m7_generator_confirmatory_fold0_seed{seed}"),
            ("lodopab_ct", ORIG + "/lodopab_ct_he_m7_generator_confirmatory_seed{seed}")],
-    "EE_aug": [("jsrt_bone", AUG + "/jsrt_bone_ee_followup_r1_noiseaug_fold0_seed{seed}")],
+    "EE_aug": [("jsrt_bone", FLAT + "/jsrt_bone_ee_followup_r1_noiseaug_fold0_seed{seed}")],
     "C0": [("jsrt_bone", FLAT + "/jsrt_bone_he_followup_r1c_r0_fold0_seed{seed}")],
     "A1": [("jsrt_bone", FLAT + "/jsrt_bone_he_followup_r1c_a1freebias_fold0_seed{seed}")],
     "HE_aug": [("jsrt_bone", FLAT + "/jsrt_bone_he_followup_r1d_r1reduced_noiseaug_fold0_seed{seed}")],
@@ -503,7 +502,7 @@ def main() -> None:
     import hypergan_exp
     from hypergan_exp.reporting import source_tree_hash
 
-    tree = Path(os.environ["HYPERGAN_EXPERIMENT_ROOT"]).resolve()
+    tree = Path(os.environ.get("HYPERGAN_EXPERIMENT_ROOT", REPO)).resolve()
     if not Path(hypergan_exp.__file__).resolve().is_relative_to(tree):
         raise RuntimeError(f"hypergan_exp imported from {hypergan_exp.__file__}, not {tree}")
     tree_hash = source_tree_hash(tree, GIT_SCOPE)

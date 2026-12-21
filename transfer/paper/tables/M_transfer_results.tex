@@ -1,0 +1,30 @@
+\begin{table}[!t]
+\caption{Transfer Study: Contrasts on the PSNR Lost at the Unseen Levels}
+\label{tab:transfer-results}
+\centering\scriptsize
+\setlength{\tabcolsep}{5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+\textbf{Contrast} & \textbf{Predicted} & \textbf{Abdomen CT} & \textbf{Chest CT} & \textbf{Brain MRI} & \textbf{Radiographs}\\
+\midrule
+Down-scaling in NAFNet & helps & +0.02 [$-$0.06, 0.11] & +0.53 [0.43, 0.64] & +0.19 [$-$0.15, 0.60] & +0.44 [$-$0.16, 1.01]\\
+ &  & \emph{does not help}~$\times$ & \emph{helps}~\checkmark & \emph{undecided} & \emph{does not help}~$\times$\\[2pt]
+Down-scaling with augmentation & helps; none on radiographs & $-$0.53 [$-$0.82, $-$0.20] & $-$0.42 [$-$0.54, $-$0.30] & +0.01 [$-$0.29, 0.33] & +0.09 [$-$0.00, 0.21]\\
+ &  & \emph{undecided} & \emph{does not help}~$\times$ & \emph{undecided} & \emph{does not help}~\checkmark\\[2pt]
+Down-scaling in E/E & helps & +0.05 [0.01, 0.09] & $-$0.34 [$-$0.55, $-$0.11] & $-$0.03 [$-$0.11, 0.07] & +1.02 [0.76, 1.29]\\
+ &  & \emph{undecided} & \emph{does not help}~$\times$ & \emph{does not help}~$\times$ & \emph{helps}~\checkmark\\[2pt]
+Down-scaling in E/E (IN) & none & $-$0.27 [$-$0.51, $-$0.10] & $-$0.00 [$-$0.16, 0.15] & $-$0.74 [$-$1.43, $-$0.06] & $-$0.36 [$-$0.84, 0.10]\\
+ &  & \emph{undecided} & \emph{undecided} & \emph{undecided} & \emph{undecided}\\[2pt]
+Mechanism & positive & +0.34 [0.14, 0.59] & $-$0.34 [$-$0.65, $-$0.05] & +0.73 [0.07, 1.40] & +1.38 [0.86, 1.97]\\
+ &  & \emph{undecided} & \emph{undecided} & \emph{undecided} & \emph{positive}~\checkmark\\[2pt]
+\midrule
+NAFNet against E/E (IN) & positive & +0.33 [0.06, 0.67] & +0.53 [0.34, 0.68] & +0.98 [0.24, 1.91] & +0.81 [$-$0.04, 1.75]\\
+ &  & \emph{undecided} & \emph{positive}~\checkmark & \emph{undecided} & \emph{undecided}\\[2pt]
+\midrule
+Curvature & none & $-$0.03 [$-$0.17, 0.10] & +0.27 [0.01, 0.46] & $-$0.26 [$-$0.63, 0.07] & +0.91 [$-$0.04, 1.82]\\
+ &  & \emph{undecided} & \emph{undecided} & \emph{undecided} & \emph{undecided}\\[2pt]
+\bottomrule
+\end{tabular}}
+\par\smallskip\begin{minipage}{\textwidth}\scriptsize Difference in the PSNR lost at the unseen levels (dB) with its 95\% bootstrap interval; positive values favor the first-named arm (the scaled network, or C1). Second line: verdict by the rules of Section~\ref{sec:transfer-design}, which also use the seed-level interval and the corrected $p$-value; \checkmark: the prediction fixed before the runs was confirmed; $\times$: it was not; no mark: undecided. Arms: down-scaling in NAFNet, NAFNet+scal.\ vs NAFNet; with augmentation, NAFNet+scal.+aug vs NAFNet+aug; in E/E, E/E+scal.\ vs E/E; in E/E (IN), E/E (IN)+scal.\ vs E/E (IN); mechanism, the effect in E/E minus the effect in E/E (IN); NAFNet against E/E (IN), the effect in NAFNet minus the effect in E/E (IN); curvature, C1 vs C0. All statistics: Supplementary Table~\supptab{supp-tr-results}.\end{minipage}
+\end{table}

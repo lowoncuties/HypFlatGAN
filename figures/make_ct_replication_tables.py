@@ -75,7 +75,8 @@ def insert_rows(runs: pd.DataFrame) -> None:
     end_a = next(i for i, ln in enumerate(lines) if "(b) DIV2K and fastMRI" in ln)
     for lab, after in (("C0", "C0 & "), ("C1", "C2 & ")):
         at = max(i for i, ln in enumerate(lines[:end_a]) if ln.startswith(after)) + 1
-        assert lines[at].startswith(r"\bottomrule"), lines[at]
+        # The half ends here, or the rows of the down-scaling test follow (make_ct_downscaling_tables.py).
+        assert lines[at].startswith((r"\bottomrule", r"\addlinespace[2pt]")), lines[at]
         block = [r"\addlinespace[2pt]"] + [row(f"{lab} (repl.)", r) for r in runs[runs.arm == lab].itertuples()]
         lines[at:at] = block
         end_a += len(block)

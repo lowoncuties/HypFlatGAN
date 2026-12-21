@@ -13,7 +13,7 @@ fastMRI (Rician axis, whose levels are already placed at sigma/50).
 
 Check: the primary degradation AUC and the clean PSNR of every row must reproduce the estimate of the all-comparisons
 table's source CSV to 0.005 dB; the script stops otherwise.
-Output: results/supp_alt_measures.csv. Usage: <project .venv>/bin/python supp_alt_measures.py
+Output: results/supp_alt_measures.csv. Usage: python supp_alt_measures.py
 """
 from __future__ import annotations
 

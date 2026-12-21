@@ -19,8 +19,9 @@ Writes into tables/:
   supp_euclid_numbers.tex    the numbers quoted in the supplement text, as macros (euclid_contrasts.csv,
                              euclid_arms.csv)
 The comparisons table also takes the row of the paired LoDoPaB-CT replication from ct_repl_contrasts.csv
-(make_ct_replication_tables.py, run before this script) and the rows of the replication on JSRT from
-jsrt_repl_contrasts.csv (make_jsrt_replication_tables.py, run before this script).
+(make_ct_replication_tables.py, run before this script), the rows of the replication on JSRT from
+jsrt_repl_contrasts.csv (make_jsrt_replication_tables.py, run before this script) and the rows of the down-scaling
+test on LoDoPaB-CT from ct_downscaling_contrasts.csv (make_ct_downscaling_tables.py, run before this script).
 
 glance_summary.csv and keycomp_rows.csv are the complete files that make_complete_tables.py writes.
 Only the standard library is used.
@@ -162,12 +163,24 @@ def comparisons_table() -> None:
                            f"{sgn(r['abs_mean'])} & {sgn(r['clean'])} & {iv(r['clean_boot_lo'], r['clean_boot_hi'])} & "
                            f"{iv(r['clean_re_lo'], r['clean_re_hi'], '()')} & {int(r['n'])}\\\\")
     assert sum("(replication)$^{o}$" in ln for ln in out) == 5
+    # The down-scaling test on LoDoPaB-CT (make_ct_downscaling_tables.py) follows the paired replication, on whose
+    # seeds it was run; its rows are never pooled with the earlier contrasts either.
+    at = max(i for i, ln in enumerate(out) if "C0 vs C1 (replication)$^{n}$" in ln) + 1
+    for j, r in enumerate(rows("ct_downscaling_contrasts.csv")):
+        name = r["contrast"].replace("scal. ", "scal.\\ ")
+        out.insert(at + j, f"LoDoPaB-CT & {name} (new seeds)$^{{p}}$ & {sgn(r['auc'])} & "
+                           f"{iv(r['auc_boot_lo'], r['auc_boot_hi'])} & {iv(r['auc_re_lo'], r['auc_re_hi'], '()')} & -- & "
+                           f"{sgn(r['abs_mean'])} & {sgn(r['clean'])} & {iv(r['clean_boot_lo'], r['clean_boot_hi'])} & "
+                           f"{iv(r['clean_re_lo'], r['clean_re_hi'], '()')} & {int(r['n'])}\\\\")
+    assert sum("(new seeds)$^{p}$" in ln for ln in out) == 5
     note = note.replace("C2: curvature knob $R=2$;",
                         "$^{m}$Post hoc; the arms share no seed. $^{n}$Paired replication on five new seeds, fixed "
                         "before its runs and not pooled with the unpaired contrast of the earlier runs "
                         "(Table~\\ref{tab:supp-seeds-lodopab}(a)). $^{o}$Replication on five new seeds per arm, "
                         "fixed before its runs and not pooled with the earlier runs; paired over the seeds valid in "
-                        "both arms (Table~\\ref{tab:supp-seeds-jsrt-a7}). C2: curvature knob $R=2$;")
+                        "both arms (Table~\\ref{tab:supp-seeds-jsrt-a7}). $^{p}$Test of the down-scaling on the "
+                        "five seeds of the replication$^{n}$, fixed before its runs and not pooled with the earlier "
+                        "runs. C2: curvature knob $R=2$;")
     note = note.replace("JSRT: 50 test radiographs;",
                         "AUC, $\\sigma/75$ and Mean PSNR: the AUC with the levels at the spacing of the written plan and "
                         "the mean absolute PSNR over $\\sigma>0$ (post hoc; intervals in "

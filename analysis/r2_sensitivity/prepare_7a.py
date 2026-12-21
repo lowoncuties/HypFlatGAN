@@ -9,6 +9,7 @@ replacement rule of 7a is exhausted; with --interim it prints a labelled interim
 from __future__ import annotations
 
 import sys
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -44,4 +45,5 @@ if __name__ == "__main__":
     t = run()
     print(("INTERIM (not the Amendment 7a reading)\n" if n_valid < 5 else "") + t.to_string(index=False))
     if n_valid >= 5:
+        Path("results").mkdir(exist_ok=True)
         t.to_csv("results/a7a_c0_vs_c1.csv", index=False, float_format="%.4f")

@@ -1,0 +1,77 @@
+{
+  "features": [
+    32,
+    64,
+    128,
+    256,
+    256
+  ],
+  "input_shape": [
+    2,
+    1,
+    96,
+    80
+  ],
+  "dtype": "float64",
+  "instance_eps_0": {
+    "output_max_abs": 2.088481326682071,
+    "scaled_vs_rescaled_unscaled_relative": 1.2226649690445524e-14,
+    "negative_control_same_kernels_relative": 0.903719253515297,
+    "finite": true
+  },
+  "rescaled_kernels": [
+    {
+      "kernel": "decoder.0.first",
+      "deep_channels": 256,
+      "deep_factor": 0.1976423537605237,
+      "skip_channels": 256,
+      "skip_factor": 0.1976423537605237
+    },
+    {
+      "kernel": "decoder.1.first",
+      "deep_channels": 256,
+      "deep_factor": 0.1976423537605237,
+      "skip_channels": 128,
+      "skip_factor": 0.27950849718747367
+    },
+    {
+      "kernel": "decoder.2.first",
+      "deep_channels": 128,
+      "deep_factor": 0.27950849718747367,
+      "skip_channels": 64,
+      "skip_factor": 0.3952847075210474
+    },
+    {
+      "kernel": "decoder.3.first",
+      "deep_channels": 64,
+      "deep_factor": 0.3952847075210474,
+      "skip_channels": 32,
+      "skip_factor": 0.5590169943749473
+    },
+    {
+      "kernel": "head",
+      "factor": 0.5590169943749473
+    }
+  ],
+  "instance_eps_default_1e-5": {
+    "output_max_abs": 1.5332735061618548,
+    "scaled_vs_rescaled_unscaled_relative": 0.032784310548368154,
+    "negative_control_same_kernels_relative": 0.9335770421382946,
+    "finite": true
+  },
+  "layer_eps_0_with_biases": {
+    "output_max_abs": 0.7506244538822276,
+    "scaled_vs_rescaled_unscaled_relative": 1.247482586485866,
+    "negative_control_same_kernels_relative": 1.9842758435822545,
+    "finite": true
+  },
+  "layer_eps_0_biases_zero": {
+    "output_max_abs": 0.7586639449988068,
+    "scaled_vs_rescaled_unscaled_relative": 2.487767020305327e-15,
+    "negative_control_same_kernels_relative": 1.096684704539078,
+    "finite": true
+  },
+  "claim_1_instance_normalization_absorbs": true,
+  "claim_2_layer_normalization_does_not_absorb": true,
+  "claim_2_absorbed_once_biases_are_zero": true
+}

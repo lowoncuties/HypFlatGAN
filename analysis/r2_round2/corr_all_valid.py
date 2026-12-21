@@ -10,7 +10,7 @@ is the set the main text describes, and the two-cluster split at 34.5 dB on both
 Families (unchanged): JSRT robust family H/E, C0, C1, A1-A3, A12, A13, R=0.5, C0-L1; E/E family E/E, E/E-L1,
 E/E+aug, zero-bias (whose seeds are all invalid); LoDoPaB-CT robust family H/E, C0, C1, R=0.5. Arms run only in the
 last block (C2, E/E with affine normalization) are not members of these families.
-Outputs: results/corr_all_valid.csv, results/two_mode_all_valid.csv. Usage: <project .venv>/bin/python corr_all_valid.py
+Outputs: results/corr_all_valid.csv, results/two_mode_all_valid.csv. Usage: python corr_all_valid.py
 """
 from __future__ import annotations
 

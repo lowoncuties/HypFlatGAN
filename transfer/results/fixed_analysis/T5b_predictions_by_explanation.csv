@@ -1,0 +1,6 @@
+explanation,confirmed,not confirmed,undecided,revived
+expectation,5,5,18,
+hierarchy,0,0,4,False
+input_noise,0,0,4,False
+intensity_range,0,0,4,False
+noise_scale_texture,0,0,4,False

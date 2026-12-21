@@ -1,0 +1,22 @@
+\begin{table}[!htbp]
+\caption{Transfer Study: Invalid Runs}
+\label{tab:supp-tr-invalid}
+\centering\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lllccp{5.0cm}@{}}
+\toprule
+\textbf{Dataset} & \textbf{Arm} & \textbf{Seed} & \textbf{PSNR, trained level} & \textbf{Degraded input} & \textbf{Reason}\\
+\midrule
+Mayo abdomen CT & NAFNet+aug & 4001 & 28.81 & 30.08 & does not beat the identity map at the trained level\\
+Mayo abdomen CT & NAFNet+scal.+aug & 4003 & 29.08 & 30.08 & does not beat the identity map at the trained level\\
+Mayo abdomen CT & E/E (IN) & 4001 & 29.80 & 30.08 & does not beat the identity map at the trained level\\
+Mayo abdomen CT & E/E (IN) & 4005 & 29.60 & 30.08 & does not beat the identity map at the trained level\\
+Mayo abdomen CT & E/E (IN)+scal. & 4001 & 30.01 & 30.08 & does not beat the identity map at the trained level\\
+Mayo abdomen CT & E/E (IN)+scal. & 4002 & 29.30 & 30.08 & does not beat the identity map at the trained level\\
+Mayo abdomen CT & E/E (IN)+scal. & 4005 & 30.01 & 30.08 & does not beat the identity map at the trained level\\
+Mayo chest CT & C1 & 4003 & 4.83 & 20.35 & does not beat the identity map at the trained level\\
+M4Raw & E/E (IN)+scal. & 4005 & 26.96 & 27.08 & does not beat the identity map at the trained level\\
+\bottomrule
+\end{tabular}
+\par\smallskip\begin{minipage}{0.95\linewidth}\scriptsize PSNR in dB at the trained level. A run is valid if it exceeds the degraded input there; invalid runs are not replaced, and their pairs drop out of the contrasts.\end{minipage}
+\end{table}

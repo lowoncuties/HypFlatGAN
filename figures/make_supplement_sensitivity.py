@@ -311,10 +311,6 @@ def collapse_tables(t4: pd.DataFrame, th: pd.DataFrame) -> tuple[str, dict]:
             thr_changes.append(f"{ARMS[arm]} on {TASKS[task]} (" + ", ".join(f"{v} at {t}" for t, v in c75.items()) + ")")
         if kn(b["collapsed_gt0.5"]) != c75["0.5"]:
             s50_changes.append(f"{ARMS[arm]} on {TASKS[task]} ({kn(b['collapsed_gt0.5'])} at $\\sigma=50$ against {c75['0.5']} at $\\sigma=75$)")
-    header = ["& & \\multicolumn{3}{c}{$\\sigma=75$} & \\multicolumn{3}{c}{$\\sigma=50$} &\\\\",
-              "\\cmidrule(lr){3-5}\\cmidrule(lr){6-8}",
-              "\\textbf{Task} & \\textbf{Arm} & $>0.25$ & $>0.5$ & $>0.75$ & $>0.25$ & $>0.5$ & $>0.75$ & "
-              "\\textbf{95\\% bounds}$^{a}$\\\\"]
     tex = wrap(["tab:supp-sens-fisher"], "Two-Sided Fisher Exact Tests of the Collapse Counts (Post Hoc)", [tex])
     f = t4.set_index("test")
     cp3 = re.findall(r"[\d.]+", f.loc["JSRT H/E vs E/E"].cp_second)

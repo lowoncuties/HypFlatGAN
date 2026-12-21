@@ -1,4 +1,4 @@
-"""Regenerate every statistical result, table and figure of the paper from the per-run metrics.
+"""Regenerate the core analyses, tables and figures from the per-run metrics.
 
 Usage (from the repository root):
     python analysis/reproduce_paper.py            # analyses, then tables and figures
@@ -34,11 +34,14 @@ ANALYSES = [
     (A / "r1_controls", "analyse_a9.py"),
     (A / "r1_controls", "analyse_ct_confirm.py"),
     (A / "r1_controls", "analyse_replication_jsrt.py"),
+    (A / "r1_controls", "analyse_downscaling_ct.py"),
     (A / "r2_sensitivity", "prepare_7a.py"),
     (A / "r2_sensitivity", "analyse_r2_sensitivity.py"),
+    (A / "r2_sensitivity", "validate_crossed_unpaired.py"),
     (A / "r2_bone_metric", "analyse_bone_metric.py"),
     (A / "r2_mechanism" / "scripts", "analyse_mech.py"),
     (A / "r2_round2", "analyse_round2.py"),
+    (A / "r2_round2", "validate_round2.py"),
     (A / "r2_round2", "holm_mechanism.py"),
     (A / "r2_round2", "c1_vs_he_ct.py"),
     (A / "r2_round2", "v77_extras.py"),
@@ -58,6 +61,7 @@ TABLES_AND_FIGURES = [
     (REPO / "figures", "make_complete_tables.py"),
     (REPO / "figures", "make_ct_replication_tables.py"),
     (REPO / "figures", "make_jsrt_replication_tables.py"),
+    (REPO / "figures", "make_ct_downscaling_tables.py"),
     (REPO / "figures", "make_main_tables.py"),
     (REPO / "figures", "make_supplement_assembled.py"),
     (REPO / "figures", "make_fig_noise_curves.py"),
@@ -77,12 +81,17 @@ def main() -> None:
     p.add_argument("--quiet", action="store_true", help="hide the per-script output")
     args = p.parse_args()
     steps = ([] if args.tables else ANALYSES) + TABLES_AND_FIGURES
-    metrics = Path(os.environ.get("HGC_METRICS", REPO / "data" / "metrics"))
-    if not any(metrics.glob("*_test_metrics.parquet")):
-        sys.exit(f"no per-run metrics in {metrics}; see data/README.md")
+    metrics = Path(os.environ.get("HGC_METRICS", REPO / "data" / "metrics")).resolve()
+    manifest = REPO / "data" / "metrics_SHA256SUMS.txt"
+    expected = [line.split(maxsplit=1)[1] for line in manifest.read_text().splitlines()]
+    missing = [name for name in expected if not (metrics / name).is_file()]
+    if missing:
+        sys.exit(f"Missing {len(missing)} of {len(expected)} metrics files in {metrics} "
+                 f"(including {missing[0]}). See data/README.md.")
+    os.environ["HGC_METRICS"] = str(metrics)
     for cwd, script in steps:
         run(cwd, script)
-    print("done: compare with the repository versions, e.g. `git status` and `git diff --stat`")
+    print(f"Completed {len(steps)} analysis and rendering steps.")
 
 
 if __name__ == "__main__":

@@ -10,7 +10,7 @@ slice-level metrics locally.
 Sampling as failure_modes_extract.py: all images for JSRT and DIV2K; five evenly spaced slices per
 patient for LoDoPaB-CT.
 
-Usage: PYTHONPATH=<HyperJAX>/src:<code_a2/eval>/src python server_secondary_inputs.py OUTDIR [workers]
+Usage: PYTHONPATH=third_party/hyperjax/src:src python analysis/r2_sensitivity/server_secondary_inputs.py OUTDIR [workers]
 """
 from __future__ import annotations
 
@@ -24,8 +24,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-EVAL = Path(os.environ.get("HYPERGAN_SHARED_ROOT", "shared")) / "evaluation" / "original_comparison"
-FOLLOW = Path(os.environ.get("HYPERGAN_SHARED_ROOT", "shared")) / "evaluation" / "followup"
+EVAL = Path(os.environ.get("HYPERGAN_SHARED_ROOT", Path(__file__).resolve().parents[2] / "shared")) / "evaluation" / "original_comparison"
+FOLLOW = Path(os.environ.get("HYPERGAN_SHARED_ROOT", Path(__file__).resolve().parents[2] / "shared")) / "evaluation" / "followup"
 PREFIX = {"div2k": "div2k", "jsrt_bone": "jsrt_bone", "lodopab_ct_exploratory": "lodopab_ct"}
 FOLLOW_RUN = {"jsrt_bone": "jsrt_bone_he_followup_r1c_r0_fold0_seed1001",
               "lodopab_ct_exploratory": "lodopab_ct_exploratory_he_followup_r1c_r0_seed1001",

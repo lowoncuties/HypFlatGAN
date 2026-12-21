@@ -1,10 +1,12 @@
-"""Fig. 2: test PSNR under Gaussian noise, three panels.
+"""Fig. 2: test PSNR under Gaussian noise, four panels (two rows).
 
   (a) bone suppression, removing curvature: E/E, H/E, C0 (first three seeds per arm);
   (b) low-dose CT, removing curvature: E/E, C1, C0 (all valid seeds per arm of the earlier runs), and C1 and C0 of
       the paired replication on new seeds as separate curves (dotted, open markers; never pooled);
   (c) bone suppression, the three properties: C0, the variants that keep two properties, the variant
-      that keeps none, E/E, and E/E with only the feature down-scaling (first three seeds per arm).
+      that keeps none, E/E, and E/E with only the feature down-scaling (first three seeds per arm);
+  (d) low-dose CT, down-scaling: E/E, E/E with only the feature down-scaling, and C0, each on the five seeds of the
+      paired replication (3001-3005); E/E and E/E+scal. are the runs of the down-scaling test on low-dose CT.
 Mean over seeds of the per-seed mean PSNR; shading: range over seeds. Same inputs, loaders and validity rule as
 figures/make_figures_tnnls.py, which is imported.
 Usage (from the repository root): python figures/make_fig_noise_curves.py   (writes figures/out/)
@@ -72,21 +74,25 @@ def main() -> None:
     c0_r = v(mf.followup("lodopab_ct_exploratory_he_followup_r1c_r0_seed", seeds=REPLICATION_SEEDS), ident_c[0])
     c1_r = v(mf.followup("lodopab_ct_exploratory_he_followup_r1c_r1reduced_seed", seeds=REPLICATION_SEEDS),
              ident_c[0])
+    # Panel (d): the down-scaling test on low-dose CT, on the seeds of the replication.
+    ee_n = v(mf.followup("lodopab_ct_exploratory_ee_followup_r1c_ee_seed", seeds=REPLICATION_SEEDS), ident_c[0])
+    scal_n = v(mf.followup("lodopab_ct_exploratory_ee_followup_r1c_eedownscale_seed", seeds=REPLICATION_SEEDS),
+               ident_c[0])
 
-    fig, axes = plt.subplots(1, 3, figsize=(7.16, 1.75), sharey=True)
-    ax = axes[0]
+    fig, axes = plt.subplots(2, 2, figsize=(7.16, 3.7), sharey=True)
+    ax = axes[0, 0]
     ax.plot(ident_j.index, ident_j.values, color=mf.INK, ls=":", lw=1.0, label="Noisy input")
     for k, t in (("ee", ee_j), ("he", he_j), ("flat", c0_j)):
         draw(ax, k, t)
     ax.set_title("(a) Bone suppression, curvature", loc="left")
-    ax = axes[1]
+    ax = axes[0, 1]
     ax.plot(ident_c.index, ident_c.values, color=mf.INK, ls=":", lw=1.0, label="Noisy input")
     for k, t in (("ee", ee_c), ("r1", c1_c), ("flat", c0_c)):
         draw(ax, k, t)
     for k, t in (("r1_repl", c1_r), ("flat_repl", c0_r)):
         draw(ax, k, t, band=False, lw=0.9, hollow=True)
     ax.set_title("(b) Low-dose CT, curvature", loc="left")
-    ax = axes[2]
+    ax = axes[1, 0]
     ax.plot(ident_j.index, ident_j.values, color=mf.INK, ls=":", lw=1.0, label="Noisy input")
     draw(ax, "eeref", ee_j, band=False)
     draw(ax, "flat", c0_j, band=False)
@@ -95,18 +101,26 @@ def main() -> None:
     draw(ax, "a4", a4)
     draw(ax, "eescal", scal)
     ax.set_title("(c) Bone suppression, properties", loc="left")
-    for i, ax in enumerate(axes):
-        mf.style_axes(ax, ylabel=(i == 0))
-        ax.legend(frameon=False, loc="lower left", ncol=1, handlelength=2.0, fontsize=5.6 if i == 2 else 6.2,
-                  labelspacing=0.25, borderaxespad=0.2)
-    axes[0].set_ylim(0, 38)
-    fig.tight_layout(w_pad=0.8)
+    ax = axes[1, 1]
+    ax.plot(ident_c.index, ident_c.values, color=mf.INK, ls=":", lw=1.0, label="Noisy input")
+    draw(ax, "eeref", ee_n)
+    draw(ax, "flat", c0_r, band=False)
+    draw(ax, "eescal", scal_n)
+    ax.set_title("(d) Low-dose CT, down-scaling", loc="left")
+    for i, ax in enumerate(axes.flat):
+        mf.style_axes(ax, ylabel=(i % 2 == 0))
+        ax.legend(frameon=False, loc="lower left", ncol=1, handlelength=2.0, fontsize=6.2, labelspacing=0.25,
+                  borderaxespad=0.2)
+    for ax in axes[0]:
+        ax.set_xlabel("")
+    axes[0, 0].set_ylim(0, 38)
+    fig.tight_layout(w_pad=0.8, h_pad=0.9)
     out = mf.OUTDIR
     fig.savefig(out / "fig_noise_curves.pdf", metadata={"CreationDate": None})
     fig.savefig(out / "fig_noise_curves.png", dpi=220)
     plt.close(fig)
     seeds = {"ee_j": ee_j, "he_j": he_j, "c0_j": c0_j, "a4": a4, "eescal": scal, "ee_c": ee_c, "c0_c": c0_c,
-             "c1_c": c1_c, "c0_repl": c0_r, "c1_repl": c1_r}
+             "c1_c": c1_c, "c0_repl": c0_r, "c1_repl": c1_r, "ee_new": ee_n, "eescal_new": scal_n}
     print({k: sorted(t.seed.unique().tolist()) for k, t in seeds.items()})
     print("two-kept seeds:", [sorted(t.seed.unique().tolist()) for t in two])
 

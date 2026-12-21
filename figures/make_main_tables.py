@@ -31,7 +31,8 @@ J, C = mt.J, mt.C
 
 # Table II. Arm label -> (configuration, runs). Runs: P planned 28-model comparison; F follow-up runs fixed
 # before any follow-up result; A follow-up runs added after interim results (supplementary table of rules);
-# R the paired replication on low-dose CT, fixed in advance and analysed on its own.
+# R the paired replication on low-dose CT and the down-scaling test on its seeds, each fixed in advance and
+# analysed on its own.
 ARMS = {
     (J, "E/E"): ("Euclidean generator", "P, A"),
     (J, "H/E"): ("hyperbolic generator", "P"),
@@ -47,6 +48,8 @@ ARMS = {
     (C, "C0"): ("flat network, knob $R=0$", "A"),
     (C, "C1 (repl.)"): ("C1, paired replication on new seeds", "R"),
     (C, "C0 (repl.)"): ("C0, paired replication on new seeds", "R"),
+    (C, "E/E (new seeds)"): ("E/E on the seeds of the replication", "R"),
+    (C, "E/E+scal."): ("E/E with the feature down-scaling of C0, same seeds", "R"),
 }
 TASKNAME = {J: "Bone suppression (JSRT)", C: "Low-dose CT (LoDoPaB-CT)"}
 
@@ -85,7 +88,8 @@ def make_arms() -> pd.DataFrame:
               r"of valid seeds (both defined in Section~\ref{sec:tasks}). Degr.\ AUC: "
               r"PSNR lost to noise, averaged over the levels; smaller is more robust. Runs: P, planned 28-model "
               r"comparison; F, follow-up runs fixed before any follow-up result; A, follow-up runs added after "
-              r"interim results; R, paired replication fixed in advance (Section~\ref{sec:stats}). E/E, H/E and the E/E variants use the original "
+              r"interim results; R, paired runs on new seeds, fixed before the runs: the replications and the test of "
+              r"the down-scaling on low-dose CT (Section~\ref{sec:stats}). E/E, H/E and the E/E variants use the original "
               r"trainer, the C arms the reduced-form trainer. $^a$One added seed is invalid. The seven counted "
               r"include one seed of the planned comparison that lies below the identity map and collapsed; it is "
               r"kept because that comparison had no validity rule. Without it, five of six collapsed. "
@@ -101,6 +105,7 @@ def make_arms() -> pd.DataFrame:
 B_J = "Curvature, bone suppression"
 B_C = "Curvature, low-dose CT"
 B_E = "Euclidean generators, bone suppression"
+B_EC = "Euclidean generators, low-dose CT (new seeds)"
 B_K = "Controls, bone suppression"
 CONTRASTS = [
     (B_J, (mt.G_CJ, "C0 vs H/E"), "C0 vs H/E", "retained", r"$^{\dagger}$"),
@@ -113,6 +118,9 @@ CONTRASTS = [
     (B_E, (mt.G_E, "E/E+scal.\\ vs E/E"), "E/E+scal.\\ vs E/E", mt.SCAL_VERDICT, ""),
     (B_E, (mt.G_E, "E/E+scal.\\ vs C0"), "E/E+scal.\\ vs C0", "--", ""),
     (B_E, (mt.G_E, "E/E (std.) vs C0"), "E/E (std.) vs C0", "--", ""),
+    (B_EC, (mt.G_EC, "C0 vs E/E"), "C0 vs E/E", "--", ""),
+    (B_EC, (mt.G_EC, "E/E+scal.\\ vs E/E"), "E/E+scal.\\ vs E/E", "undecided", ""),
+    (B_EC, (mt.G_EC, "E/E+scal.\\ vs C0"), "E/E+scal.\\ vs C0", "undecided", ""),
     (B_K, (mt.G_E, "C0 (L1) vs E/E (L1)"), "C0 vs E/E, $L_1$ only", "--$^b$", ""),
     (B_K, (mt.G_E, "E/E (aff.) vs C0"), "E/E (aff.) vs C0", "--$^b$", ""),
     (B_K, (mt.G_A, "C1+aug vs E/E+aug"), "C1+aug vs E/E+aug", "equivalent", ""),
@@ -206,7 +214,7 @@ def make_rules() -> None:
     """Table III: the decision rules as verdict, condition and use. Static text; the margins are those of the
     protocol (half of the H/E vs E/E difference of the planned comparison)."""
     rows = [("retained", r"lower bound above $-\delta$, and no seed collapses",
-             r"C0 vs H/E or C1; property variants vs C0"),
+             r"C0 vs H/E or C1; property variants vs C0; E/E+scal.\ vs C0 on low-dose CT"),
             ("lost", r"upper bound below $-\delta$, or at least two seeds collapse", "same contrasts"),
             ("undecided", "neither of the two above", "same contrasts"),
             ("equivalent", r"within $\pm\delta$, and no seed collapses", "C1 vs H/E; C1+aug vs E/E+aug"),

@@ -29,7 +29,6 @@ ANALYSIS = HERE.parent
 sys.path[:0] = [str(ANALYSIS / "r1_controls"), str(ANALYSIS / "r2_sensitivity")]
 METRICS = Path(os.environ.get("HGC_METRICS", ANALYSIS.parent / "data" / "metrics"))
 
-import numpy as np
 import pandas as pd
 from scipy.stats import fisher_exact
 

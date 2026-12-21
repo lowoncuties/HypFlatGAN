@@ -260,30 +260,13 @@ def cpb(k: int, n: int) -> str:
     return f"{k} of {n} seeds (exact 95\\% interval {lo:.2f} to {hi:.2f})"
 
 
-def more_section(more: dict, res: pd.DataFrame, check: dict, ident: float, c0_rows: pd.DataFrame) -> tuple[str, str]:
+def more_section(more: dict, check: dict, ident: float) -> tuple[str, str]:
     """Subsection and per-seed table for the seeds added to E/E and E/E+aug (JSRT) and E/E (LoDoPaB-CT)."""
     ee, aug, ct = (more[k][0] for k in ("ee", "eeaug", "eect"))
     nc = lambda d: int((d.below75 > 0.5).sum())  # noqa: E731
     ee_p, aug_p, ct_p = ee[ee.pooled], aug[aug.pooled], ct[ct.pooled]
-    ee_inv = ee.index[~ee.pooled].tolist()
     ee_low = ee.index[ee.original & ~ee.valid].tolist()
-    ee_nc = ee_p.index[ee_p.below75 <= 0.5].tolist()
-    ct_new = ct[~ct.original]
     fis = fisher_pooled(more)
-    ncase = f"{next(iter(check.values()))[0]:,}".replace(",", "{,}")
-    c0_max = c0_rows[c0_rows.valid].auc.max()
-    nc_vs_c0 = ("still lost more PSNR to noise than any C0 seed" if len(ee_nc) and ee_p.loc[ee_nc].auc.min() > c0_max
-                else "lost less PSNR to noise than some C0 seed")
-    share = lambda k, n: ("in no seed" if k == 0 else "in every seed" if k == n else  # noqa: E731
-                          "in half of the seeds" if 2 * k == n else "in most seeds" if 2 * k > n else "in a minority of seeds")
-
-    def ci(r):
-        re_ = iv(r.re_lo, r.re_hi).replace("[", "(").replace("]", ")")
-        return f"{neg(r.estimate)}~dB {iv(r.boot_lo, r.boot_hi)} {re_}"
-
-    c0ee, c0ee_v = get(res, "c0", "ee", "deg_auc"), get(res, "c0", "ee_valid", "deg_auc")
-    c0ct = get(res, "c0ct", "eect", "deg_auc")
-    augee = get(res, "eeaug", "ee", "deg_auc")
     ident_ct = a.identity(C)
     L = [r"\begin{table}[!htbp]",
          r"\caption{Original Euclidean Arms With Added Seeds: Per Seed}\label{tab:supp-euclid-more}",
@@ -458,7 +441,7 @@ def write_section(seeds, arms, res, ident, ee_valid, more, check) -> None:
                  else "The down-scaling alone: no collapse so far." if not scal_done else
                  f"The down-scaling alone: {rd_scal}.")
     cal_invalid_text = "; ".join(cal_bits) if cal_bits else "every seed is valid"
-    more_text, tab_more = more_section(more, res, check, ident, seeds["c0"])
+    more_text, tab_more = more_section(more, check, ident)
     text = rf"""\section{{Euclidean Generators Added Later}}\label{{supp:euclid}}
 
 These arms were added after all main results were known and test two questions: does a

@@ -1,0 +1,9 @@
+contrast,train_dataset,primary_verdict,absolute_gain_under_shift,verdict_for_claim,loss_estimate_db,absolute_estimate_db,standard_test_estimate_db,standard_test_met,standard_test_violated
+Q1,mayo_ldct_abdomen,no,False,no,0.0187457,-0.0880141,-0.10676,False,False
+Q1,mayo_ldct_chest,yes,True,yes,0.526106,0.83966,0.313555,True,False
+Q1,m4raw_denoise,undecided,False,undecided,0.188288,-0.0851928,-0.27348,False,False
+Q1,ct2xr_bone,no,False,no,0.443276,-0.592141,-1.03542,False,True
+Q2,mayo_ldct_abdomen,undecided,False,undecided,-0.529586,-0.142837,0.386749,False,False
+Q2,mayo_ldct_chest,no,False,no,-0.41615,-0.867625,-0.451474,False,True
+Q2,m4raw_denoise,undecided,False,undecided,0.0149041,0.0756649,0.0607608,False,False
+Q2,ct2xr_bone,no,False,no,0.088017,-0.582266,-0.670283,False,True

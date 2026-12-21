@@ -1,0 +1,34 @@
+dataset,contrast,explanation,role,sign,basis,property,value,threshold,borderline
+ct2xr_bone,Q1,expectation,expected,+,additive terms survive the normalization: the scaling acts,,,,
+ct2xr_bone,Q2,expectation,expected,0,augmentation covers the unseen levels,zero_mean;near_white;mean_amplitude,1;1;5.06191,1;1;25,
+ct2xr_bone,QU,expectation,expected,+,convolution biases survive the channel-wise normalization: the scaling acts,,,,
+ct2xr_bone,N,expectation,expected,0,the next normalization absorbs the scaling: no difference expected,,,,
+ct2xr_bone,M,expectation,expected,+,"one U-Net body: the scaling helps where additive terms survive, not where they do not",,,,
+ct2xr_bone,MN,expectation,expected,+,supporting: the effect in NAFNet exceeds the effect in the instance-normalization U-Net,,,,
+ct2xr_bone,Q3,expectation,expected,0,curvature benefit not confirmed in the first paper's replication: no difference beyond the margin,,,,
+ct2xr_bone,Q3,intensity_range,revival pattern,+,benefit above the threshold,input_residual_over_range,0.0640794,0.037506,False
+ct2xr_bone,Q3,noise_scale_texture,revival pattern,0,benefit above the threshold,target_share_1_8_1_4,0.00792332,0.00938627,False
+ct2xr_bone,Q3,input_noise,revival pattern,0,training inputs are not noisy,task type,,,
+ct2xr_bone,Q3,hierarchy,revival pattern,0,benefit below the threshold,delta_rel_patches_mean,0.235189,0.222894,True
+m4raw_denoise,Q1,expectation,expected,+,additive terms survive the normalization: the scaling acts,,,,
+m4raw_denoise,Q2,expectation,expected,+,augmentation does not cover the unseen levels,zero_mean;near_white;mean_amplitude,0;1;14.8055,1;1;25,
+m4raw_denoise,QU,expectation,expected,+,convolution biases survive the channel-wise normalization: the scaling acts,,,,
+m4raw_denoise,N,expectation,expected,0,the next normalization absorbs the scaling: no difference expected,,,,
+m4raw_denoise,M,expectation,expected,+,"one U-Net body: the scaling helps where additive terms survive, not where they do not",,,,
+m4raw_denoise,MN,expectation,expected,+,supporting: the effect in NAFNet exceeds the effect in the instance-normalization U-Net,,,,
+m4raw_denoise,Q3,expectation,expected,0,curvature benefit not confirmed in the first paper's replication: no difference beyond the margin,,,,
+m4raw_denoise,Q3,intensity_range,revival pattern,0,benefit above the threshold,input_residual_over_range,0.0369158,0.037506,True
+m4raw_denoise,Q3,noise_scale_texture,revival pattern,+,benefit above the threshold,target_share_1_8_1_4,0.0592192,0.00938627,False
+m4raw_denoise,Q3,input_noise,revival pattern,+,training inputs are noisy,task type,,,
+m4raw_denoise,Q3,hierarchy,revival pattern,0,benefit below the threshold,delta_rel_patches_mean,0.440643,0.222894,False
+mayo_ldct_abdomen,Q1,expectation,expected,+,additive terms survive the normalization: the scaling acts,,,,
+mayo_ldct_abdomen,Q2,expectation,expected,+,augmentation does not cover the unseen levels,zero_mean;near_white;mean_amplitude,1;0;21.5058,1;1;25,
+mayo_ldct_abdomen,QU,expectation,expected,+,convolution biases survive the channel-wise normalization: the scaling acts,,,,
+mayo_ldct_abdomen,N,expectation,expected,0,the next normalization absorbs the scaling: no difference expected,,,,
+mayo_ldct_abdomen,M,expectation,expected,+,"one U-Net body: the scaling helps where additive terms survive, not where they do not",,,,
+mayo_ldct_abdomen,MN,expectation,expected,+,supporting: the effect in NAFNet exceeds the effect in the instance-normalization U-Net,,,,
+mayo_ldct_abdomen,Q3,expectation,expected,0,curvature benefit not confirmed in the first paper's replication: no difference beyond the margin,,,,
+mayo_ldct_abdomen,Q3,intensity_range,revival pattern,+,benefit above the threshold,input_residual_over_range,0.0389245,0.037506,True
+mayo_ldct_abdomen,Q3,noise_scale_texture,revival pattern,+,benefit above the threshold,target_share_1_8_1_4,0.0410827,0.00938627,False
+mayo_ldct_abdomen,Q3,input_noise,revival pattern,+,training inputs are noisy,task type,,,
+mayo_ldct_abdomen,Q3,hierarchy,revival pattern,0,benefit below the threshold,delta_rel_patches_mean,0.406517,0.222894,False
